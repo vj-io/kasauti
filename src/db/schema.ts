@@ -1,11 +1,11 @@
 import { boolean, customType, doublePrecision, index, integer, jsonb, pgTable, primaryKey, text, timestamp } from "drizzle-orm/pg-core";
 import type { Fingerprint, RecordPayload } from "@/lib/types";
 
-const bytea = customType<{ data: Uint8Array; driverData: Uint8Array }>({
+const bytea = customType<{ data: Uint8Array<ArrayBuffer>; driverData: Uint8Array }>({
   dataType: () => "bytea",
-  // postgres-js wants a Buffer to send bytea; PGlite accepts either.
+  // postgres-js wants a Buffer to send bytea; PGlite accepts either. Reads are copied out of any pool.
   toDriver: (v) => Buffer.from(v.buffer, v.byteOffset, v.byteLength),
-  fromDriver: (v) => new Uint8Array(v),
+  fromDriver: (v) => Uint8Array.from(v),
 });
 
 const createdAt = () => timestamp("created_at", { withTimezone: true }).notNull().defaultNow();

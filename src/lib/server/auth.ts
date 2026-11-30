@@ -7,6 +7,7 @@ import { operators, orgs } from "@/db/schema";
 import { sha256Hex } from "@/lib/records/canonical";
 import type { Operator, Role } from "@/lib/types";
 import { HttpError } from "./http";
+import { toOperator } from "./rows";
 
 /** 401 (no or unknown token) or 403 (role not allowed). route() turns it into `{ error }`. */
 export class AuthError extends HttpError {}
@@ -30,14 +31,5 @@ export async function requireOperator(req: Request, roles?: Role[]): Promise<Ope
     .where(eq(operators.tokenHash, hashToken(m[1])));
   if (!row) throw new AuthError(401, "unknown token");
   if (roles && !roles.includes(row.op.role)) throw new AuthError(403, `role ${row.op.role} may not do this`);
-  return {
-    id: row.op.id,
-    orgId: row.org.id,
-    orgName: row.org.name,
-    orgKind: row.org.kind,
-    branch: row.op.branch ?? undefined,
-    name: row.op.name,
-    role: row.op.role,
-    devicePubKey: row.op.devicePubKey,
-  };
+  return toOperator(row.op, row.org);
 }
