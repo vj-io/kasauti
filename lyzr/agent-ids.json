@@ -1,0 +1,11 @@
+{
+  "agents": {
+    "scale-reader": null,
+    "explainer": null,
+    "policy-qa": null,
+    "risk-analyst": null,
+    "copilot": null
+  },
+  "knowledgeBase": null,
+  "raiPolicy": null
+}
