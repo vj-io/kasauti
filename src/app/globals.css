@@ -1,0 +1,170 @@
+@import "tailwindcss";
+
+/*
+  Kasauti design tokens: Opuscar "midcentury-toon", quiet UI form.
+  Only these tokens exist; Tailwind's default palette, radii, shadows and fonts are reset,
+  so bg-blue-500 and friends render nothing. Contrast ratios are WCAG, computed:
+  ink on paper 13.3:1, ink-2 on paper 6.5:1, each verdict -ink on paper >= 4.6:1.
+  Base verdict hues are for plates, rings and large glyphs only, never body text.
+*/
+@theme {
+  --color-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+  --font-*: initial;
+
+  --color-paper: #f4ead5;
+  --color-cream: #fff8e8;
+  --color-sand: #e8d3a8;
+  --color-ink: #2a2019;
+  --color-ink-2: #5e5046;
+  --color-gold: #e3a92f; /* brand plate colour, never text */
+  --color-gold-ink: #8a5a00; /* gold-family text: 4.96:1 on paper, 5.6:1 on cream */
+
+  /* verdict hues: base / -ink (text on paper or cream) / tint (card ground, ink text only) */
+  --color-ok: #2f9c95;
+  --color-ok-ink: #2d736c;
+  --color-ok-tint: #bcdbcd;
+  --color-plated: #e07b28;
+  --color-plated-ink: #9b5822;
+  --color-plated-tint: #f5d0ab;
+  --color-hollow: #3f72af;
+  --color-hollow-ink: #3d6aa0;
+  --color-hollow-tint: #c2cdd6;
+  --color-notgold: #c8402a;
+  --color-notgold-ink: #bb3d29;
+  --color-notgold-tint: #edbdab;
+  --color-abstain: #7a4b6e;
+  --color-abstain-ink: #7a4b6e;
+  --color-abstain-tint: #d4c1c1;
+  --color-white: #ffffff;
+  --color-transparent: transparent;
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-full: 9999px;
+
+  --shadow-plate: 4px 4px 0 var(--plate, var(--color-gold));
+  --shadow-plate-lg: 6px 6px 0 var(--plate, var(--color-gold));
+  --shadow-none: 0 0 #0000;
+
+  --font-display: var(--font-alfa), "Rockwell", serif;
+  --font-sans: var(--font-jost), var(--font-deva), var(--font-knda), system-ui, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+
+html {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 1.0625rem; /* 17px */
+  line-height: 1.5;
+  min-height: 100dvh;
+}
+
+:lang(hi) body,
+:lang(kn) body,
+body:lang(hi),
+body:lang(kn) {
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+/* Numbers never shift while they update. */
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Two-plate display text (ink over an offset colour plate). Display sizes only (>= 28px). */
+.plate-text {
+  text-shadow: 3px 3px 0 var(--plate, var(--color-gold));
+}
+
+/* Off-register card: ink line, cream fill, colour plate offset down-right. */
+.card {
+  background: var(--color-cream);
+  border: 2.5px solid var(--color-ink);
+  border-radius: var(--radius-md);
+  box-shadow: 4px 4px 0 var(--plate, var(--color-gold));
+}
+
+/* Primary button: pressing closes the plate gap. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 56px;
+  padding: 0 1.25rem;
+  border: 2.5px solid var(--color-ink);
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  font-size: 1.125rem;
+  background: var(--color-ink);
+  color: var(--color-cream);
+  box-shadow: 4px 4px 0 var(--plate, var(--color-gold));
+  transition: transform 80ms ease-out, box-shadow 80ms ease-out;
+  touch-action: manipulation;
+}
+.btn:active {
+  transform: translate(4px, 4px);
+  box-shadow: 0 0 #0000;
+}
+.btn:disabled {
+  opacity: 0.45;
+  box-shadow: 0 0 #0000;
+}
+.btn-secondary {
+  background: var(--color-cream);
+  color: var(--color-ink);
+}
+:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 3px;
+}
+
+/* Sunburst behind the verdict medallion only. */
+.rays {
+  background: repeating-conic-gradient(
+    from 0deg,
+    color-mix(in srgb, var(--plate, var(--color-gold)) 28%, transparent) 0 6deg,
+    transparent 6deg 12deg
+  );
+  border-radius: 9999px;
+}
+
+/* Resting CSS is the final state; motion only when the user allows it. */
+@media (prefers-reduced-motion: no-preference) {
+  .pop {
+    animation: pop 250ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+  .stamp {
+    animation: stamp 200ms ease-out both;
+  }
+  .wipe {
+    animation: wipe 280ms ease-out both;
+  }
+}
+@keyframes pop {
+  from {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+}
+@keyframes stamp {
+  from {
+    transform: scale(1.25) rotate(-4deg);
+    opacity: 0;
+  }
+}
+@keyframes wipe {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+}
