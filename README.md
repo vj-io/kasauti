@@ -1,36 +1,64 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Kasauti — *Physics, not guesswork.*
 
-## Getting Started
+**Fake-gold screening on the jeweller's own 0.01 g scale, and a signed gold record that a family keeps and a lender can trust.**
 
-First, run the development server:
+Tech4Bharat GAVS Hackathon 2026 · Theme: Jeweltech · Problem 2.1 · Applied AI · Team Chutki (Vaibhav Jangid, Jashan Sahasrabudhe)
+
+---
+
+## The problem
+
+Families exchanging or pledging old gold cannot check what they are told. Honest small-town jewellers cannot prove their valuations. Lenders keep accepting fakes and suffer vault swaps. The instrument that settles it, an XRF tester, costs ₹6.8–19 lakh and reads only the surface. Most household gold has no HUID.
+
+## What Kasauti does
+
+| For | Kasauti gives |
+|---|---|
+| **Jeweller** | A counter test designed to take about 90 seconds: guided photos, the scale read from a photo, density from weighing in air and water, an optional eddy-current probe, and one of five honest verdicts with reasons. |
+| **Family** | A signed record (QR / WhatsApp link) with photos, readings and verdict, in Hindi, Kannada or English, read aloud, private by default. |
+| **Lender** | Check a record's signatures, flag a piece already recorded at another lender, block a swapped piece at release, and a branch risk dashboard. |
+
+Five verdicts: **Consistent** · **Likely plated** · **Likely hollow** · **Likely not gold** · **Can't judge — send to XRF**. Kasauti never claims an exact karat.
+
+## How it works
+
+- **Physics in deterministic code**: hydrostatic density with propagated uncertainty, alloy mixture bounds, and a measurement-likelihood verdict that abstains below 90 % confidence. See [docs/METHOD.md](docs/METHOD.md).
+- **Provenance on every number**: read, typed, measured, computed, assumed or simulated.
+- **Fingerprint**: ORB features of a close-up, matched on the phone (OpenCV.js in a web worker).
+- **Signed, append-only records**: Ed25519 on the device, countersigned by the server, hash-chained versions; photos AES-GCM encrypted in the browser with the key only in the share link.
+- **Offline first**: installable PWA; the whole test runs without network and syncs later without overwriting.
+- **Lyzr Studio agents** read the scale photo, explain verdicts in Hindi/Kannada/English, answer BIS/RBI rule questions with citations, and write lender risk briefs. A number guard discards any AI text that introduces a number. See [lyzr/README.md](lyzr/README.md).
+- **Probe hardware**: ESP32 + TI LDC1614 eddy-current probe over Web Bluetooth. See [firmware/README.md](firmware/README.md).
+
+Architecture and module contracts: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+## Run it
+
+Requirements: Node 22+, pnpm 10.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install          # also copies OpenCV.js into public/opencv/
+pnpm dev              # http://localhost:3000, embedded Postgres (PGlite) in .data/
+pnpm test             # unit and integration tests
+pnpm eval             # evaluation report → eval/out/report.html
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Environment variables are listed in [.env.example](.env.example). Without `LYZR_API_KEY`, every AI feature falls back to templates; `LYZR_MOCK=1` gives canned answers for demos and tests.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Deploy: [render.yaml](render.yaml) (one web service + Postgres).
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Evaluation
 
-## Learn More
+`pnpm eval` runs the app's own verdict engine on `eval/data/pieces.csv` (real weighings, captured with [docs/DATA-CAPTURE.md](docs/DATA-CAPTURE.md)) and reports the confusion matrix, fake recall, genuine false-alarm rate, abstention rate and a reliability diagram. Until real data is in, it uses `eval/data/sample-simulated.csv` and the report says **SIMULATED** in red.
 
-To learn more about Next.js, take a look at the following resources:
+## Honest limits
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Density cannot see a density-matched tungsten core; that is what the probe is for.
+- Pieces under about 3 g often get "can't judge" with a 0.01 g scale.
+- Identical machine-made designs can fool the photo fingerprint; release checks also use weight.
+- The probe is a prototype until it passes the team's 20-piece kill test; simulated readings are labelled.
+- Hindi and Kannada text is machine-drafted and under native review.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Licence
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+MIT for the code. Knowledge-base summaries cite their sources.
