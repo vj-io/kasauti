@@ -12,3 +12,9 @@ From W3 (records/server):
 - Send record versions in order; show 409 `stored` as a conflict.
 - Verify in browser: versions.map((v,i)=>verifyRecord(v, serverPubKey, versions[i-1] ?? null)).
 - Render: pnpm on Render (corepack enable), free Postgres expiry before 27 Dec.
+
+From W2 (fingerprint):
+- ORB + homography cannot separate identical-design pieces (synthetic twins 113–233 inliers = "same"). Release check must lean on weight (±0.02 g) + wear close-up; pitch must say so. Test on real pairs; consider aligned-difference check.
+- sw.js: cache-first /opencv/opencv-5.0.0.js and /_next/static/chunks/turbopack-worker-*.js; call fingerprintClient.warmUp() on capture/match screens.
+- First OpenCV load ~1 s on localhost; 13 MB on mobile data may exceed 20 s timeout; precache.
+- Stale .next/dev/types after deleting a page breaks next build: delete .next/dev/types.
