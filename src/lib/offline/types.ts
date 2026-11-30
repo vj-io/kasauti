@@ -1,0 +1,96 @@
+// Shapes persisted on the phone (IndexedDB). Server shapes come from src/lib/types.ts.
+import type {
+  Declaration,
+  Locale,
+  Operator,
+  PhotoKind,
+  ProbeReading,
+  Provenance,
+  Role,
+  SignedRecord,
+  Valuation,
+  Verdict,
+} from "@/lib/types";
+
+/** This phone's operator. `pending` until POST /api/operators succeeds. */
+export interface LocalOperator {
+  localId: string;
+  name: string;
+  role: Role;
+  orgName: string;
+  branch?: string;
+  devicePubKey: string;
+  status: "pending" | "registered";
+  token?: string;
+  operator?: Operator;
+  createdAt: string;
+}
+
+export type SyncState = "queued" | "synced" | "conflict" | "error";
+
+export interface LocalRecord {
+  recordId: string;
+  version: number;
+  signed: SignedRecord;
+  /** Photo key (base64url). Stays on this phone and in the share link fragment only. */
+  keyB64: string;
+  sync: SyncState;
+  error?: string;
+  /** On a 409, whatever the server holds for this id+version. The local copy is never replaced. */
+  serverCopy?: unknown;
+  createdAt: string;
+}
+
+export interface LocalPhoto {
+  id: string;
+  kind: PhotoKind;
+  /** Raw JPEG while the test is in progress; deleted once the record is issued. */
+  testId?: string;
+  blob?: Blob;
+  /** After issue: AES-GCM ciphertext, iv as base64url, sha256 hex of the ciphertext. */
+  recordId?: string;
+  iv?: string;
+  ciphertext?: Uint8Array;
+  sha256?: string;
+  sync?: SyncState;
+}
+
+export interface OutboxItem {
+  key: string; // "record:<id>:<version>" | "photo:<id>"
+  kind: "record" | "photo";
+  ref: string; // recordId (record) or photo id (photo)
+  recordId?: string; // photos: the record they belong to
+  seq: number;
+  tries: number;
+  error?: string;
+}
+
+/** A scale reading being captured: the reader's guess, then what the operator settled on. */
+export interface ScaleEntry {
+  photoId?: string;
+  read?: { valueG: number; confidence: number; raw?: string };
+  value?: number;
+  provenance?: Extract<Provenance, "read" | "typed" | "read+typed">;
+  at?: string;
+}
+
+/** One test in progress. Saved on every change so a reload never loses it. */
+export interface Draft {
+  id: string;
+  startedAt: string;
+  updatedAt: string;
+  step: number;
+  shot: number;
+  consent?: { at: string; method: "tap" | "voice"; registry: boolean; locale: Locale };
+  photos: Partial<Record<PhotoKind, string>>;
+  air: ScaleEntry;
+  water: ScaleEntry & { tempC?: number; tempTyped?: boolean };
+  /** undefined = not done yet, null = skipped. */
+  probe?: ProbeReading | null;
+  declaration?: Partial<Declaration>;
+  verdict?: Verdict;
+  /** undefined = not decided, null = skipped. */
+  valuation?: Valuation | null;
+  issued?: { recordId: string; keyB64: string; at: string };
+  closed?: boolean;
+}

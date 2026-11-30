@@ -1,0 +1,139 @@
+// IndexedDB on the phone: tests in progress, records, photos, outbox, device key, operator.
+import { openDB, type DBSchema, type IDBPDatabase } from "idb";
+import { runSync, type SyncReport, type SyncStore } from "./sync";
+import type { Draft, LocalOperator, LocalPhoto, LocalRecord, OutboxItem } from "./types";
+
+export type { Draft, LocalOperator, LocalPhoto, LocalRecord, OutboxItem, ScaleEntry, SyncState } from "./types";
+
+/** Device key exactly as records/sign generateDeviceKey() returns it (structured-cloned). */
+export type StoredDeviceKey = unknown;
+
+interface KasautiDB extends DBSchema {
+  tests: { key: string; value: Draft; indexes: { updatedAt: string } };
+  records: { key: string; value: LocalRecord };
+  photos: { key: string; value: LocalPhoto; indexes: { testId: string; recordId: string } };
+  outbox: { key: string; value: OutboxItem };
+  deviceKey: { key: string; value: StoredDeviceKey };
+  operator: { key: string; value: LocalOperator };
+}
+
+const DB_NAME = "kasauti";
+const SELF = "self";
+let dbp: Promise<IDBPDatabase<KasautiDB>> | null = null;
+
+function db() {
+  dbp ??= openDB<KasautiDB>(DB_NAME, 1, {
+    upgrade(d) {
+      d.createObjectStore("tests", { keyPath: "id" }).createIndex("updatedAt", "updatedAt");
+      d.createObjectStore("records", { keyPath: "recordId" });
+      const photos = d.createObjectStore("photos", { keyPath: "id" });
+      photos.createIndex("testId", "testId");
+      photos.createIndex("recordId", "recordId");
+      d.createObjectStore("outbox", { keyPath: "key" });
+      d.createObjectStore("deviceKey");
+      d.createObjectStore("operator");
+    },
+  });
+  return dbp;
+}
+
+/** Fired after anything that changes what the sync badge shows. */
+export const SYNC_EVENT = "kasauti:sync";
+const changed = () => typeof window !== "undefined" && window.dispatchEvent(new Event(SYNC_EVENT));
+
+// operator + device key
+export const getOperator = async () => (await db()).get("operator", SELF);
+export async function saveOperator(op: LocalOperator) {
+  await (await db()).put("operator", op, SELF);
+  changed();
+}
+export const getDeviceKey = async () => (await db()).get("deviceKey", SELF);
+export const saveDeviceKey = async (k: StoredDeviceKey) => void (await (await db()).put("deviceKey", k, SELF));
+
+// tests in progress
+export const saveDraft = async (d: Draft) => void (await (await db()).put("tests", d));
+export async function latestOpenDraft(): Promise<Draft | undefined> {
+  const all = await (await db()).getAllFromIndex("tests", "updatedAt");
+  return all.reverse().find((d) => !d.closed);
+}
+export async function closeDraft(d: Draft) {
+  await saveDraft({ ...d, closed: true, updatedAt: new Date().toISOString() });
+}
+
+// photos
+export const putPhoto = async (p: LocalPhoto) => void (await (await db()).put("photos", p));
+export const getPhoto = async (id: string) => (await db()).get("photos", id);
+export const deletePhoto = async (id: string) => (await db()).delete("photos", id);
+
+// records + outbox
+let seqN = 0;
+const nextSeq = () => Date.now() * 1000 + (seqN++ % 1000);
+
+/** Saves an issued record and its encrypted photos, and queues them, in one transaction. */
+export async function saveIssued(rec: LocalRecord, photos: LocalPhoto[], rawPhotoIds: string[]) {
+  const d = await db();
+  const tx = d.transaction(["records", "photos", "outbox"], "readwrite");
+  await tx.objectStore("records").put(rec);
+  await tx.objectStore("outbox").put({ key: `record:${rec.recordId}:${rec.version}`, kind: "record", ref: rec.recordId, seq: nextSeq(), tries: 0 });
+  for (const p of photos) {
+    await tx.objectStore("photos").put(p);
+    await tx.objectStore("outbox").put({ key: `photo:${p.id}`, kind: "photo", ref: p.id, recordId: rec.recordId, seq: nextSeq(), tries: 0 });
+  }
+  for (const id of rawPhotoIds) await tx.objectStore("photos").delete(id);
+  await tx.done;
+  changed();
+}
+
+export async function listRecords(): Promise<LocalRecord[]> {
+  const all = await (await db()).getAll("records");
+  return all.sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+}
+/** Things not yet on the server: records with anything still queued, plus a pending operator sign-up. */
+export async function pendingCount(): Promise<number> {
+  const [items, op] = await Promise.all([(await db()).getAll("outbox"), getOperator()]);
+  return new Set(items.map((o) => o.recordId ?? o.ref)).size + (op?.status === "pending" ? 1 : 0);
+}
+
+export async function clearAll() {
+  const d = await db();
+  d.close();
+  dbp = null;
+  await new Promise<void>((resolve, reject) => {
+    const req = indexedDB.deleteDatabase(DB_NAME);
+    req.onsuccess = () => resolve();
+    req.onerror = () => reject(req.error);
+    req.onblocked = () => resolve();
+  });
+  changed();
+}
+
+export const idbSyncStore: SyncStore = {
+  operator: getOperator,
+  saveOperator,
+  outbox: async () => (await (await db()).getAll("outbox")).sort((a, b) => a.seq - b.seq),
+  putOutbox: async (o) => void (await (await db()).put("outbox", o)),
+  dropOutbox: async (k) => (await db()).delete("outbox", k),
+  record: async (id) => (await db()).get("records", id),
+  putRecord: async (r) => void (await (await db()).put("records", r)),
+  photo: getPhoto,
+  putPhoto,
+};
+
+let running: Promise<SyncReport> | null = null;
+export let syncing = false;
+
+/** Single-flight sync against the real server. Safe to call often. */
+export function syncNow(): Promise<SyncReport> {
+  running ??= (async () => {
+    syncing = true;
+    changed();
+    try {
+      return await runSync(idbSyncStore);
+    } finally {
+      syncing = false;
+      running = null;
+      changed();
+    }
+  })();
+  return running;
+}

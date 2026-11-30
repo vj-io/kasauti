@@ -1,0 +1,132 @@
+import { describe, expect, it } from "vitest";
+import type { Draft, LocalOperator } from "@/lib/offline/types";
+import type { Verdict } from "@/lib/types";
+import {
+  assemblePayload,
+  buildMeasurement,
+  isSimulated,
+  parseNumber,
+  scaleProvenance,
+  shareUrl,
+  stepDone,
+  STEPS,
+  whatsappUrl,
+} from "./logic";
+
+const T = "2026-12-01T10:00:00.000Z";
+
+function draft(over: Partial<Draft> = {}): Draft {
+  return {
+    id: "d1",
+    startedAt: T,
+    updatedAt: T,
+    step: 0,
+    shot: 0,
+    photos: {},
+    air: { value: 10.0, provenance: "read", at: T, photoId: "pa", read: { valueG: 10.0, confidence: 0.93, raw: "10.00" } },
+    water: { value: 9.48, provenance: "typed", at: T },
+    ...over,
+  };
+}
+
+describe("scaleProvenance", () => {
+  it("labels read, typed and agreement", () => {
+    expect(scaleProvenance(12.34, undefined)).toEqual({ value: 12.34, provenance: "read" });
+    expect(scaleProvenance(undefined, 12.34)).toEqual({ value: 12.34, provenance: "typed" });
+    expect(scaleProvenance(12.34, 12.34)).toEqual({ value: 12.34, provenance: "read+typed" });
+    expect(scaleProvenance(12.34, 12.43)).toEqual({ value: 12.43, provenance: "typed" });
+    expect(scaleProvenance(undefined, undefined)).toBeNull();
+  });
+});
+
+describe("parseNumber", () => {
+  it("accepts dot or comma decimals and rejects junk and out-of-range values", () => {
+    expect(parseNumber("12.34")).toBe(12.34);
+    expect(parseNumber(" 12,34 ")).toBe(12.34);
+    expect(parseNumber("")).toBeNull();
+    expect(parseNumber("12.3.4")).toBeNull();
+    expect(parseNumber("-1")).toBeNull();
+    expect(parseNumber("0")).toBeNull();
+    expect(parseNumber("2500", 2000)).toBeNull();
+  });
+});
+
+describe("buildMeasurement", () => {
+  it("defaults water to 25 °C assumed and keeps the reader's evidence", () => {
+    const m = buildMeasurement(draft({ probe: null }), 0.01)!;
+    expect(m.waterTempC).toMatchObject({ value: 25, unit: "degC", provenance: "assumed" });
+    expect(m.weightAir).toMatchObject({ value: 10, unit: "g", provenance: "read", source: { photoId: "pa", confidence: 0.93, raw: "10.00" } });
+    expect(m.weightWater).toMatchObject({ value: 9.48, provenance: "typed" });
+    expect(m.scaleResolutionG).toBe(0.01);
+    expect("probe" in m).toBe(false);
+  });
+  it("marks a typed water temperature as typed", () => {
+    const m = buildMeasurement(draft({ water: { value: 9.48, provenance: "typed", at: T, tempC: 29, tempTyped: true } }), 0.01)!;
+    expect(m.waterTempC).toMatchObject({ value: 29, provenance: "typed" });
+  });
+  it("returns null until both weights exist", () => {
+    expect(buildMeasurement(draft({ water: {} }), 0.01)).toBeNull();
+  });
+});
+
+describe("stepDone", () => {
+  it("needs the water weight to be below the air weight", () => {
+    const water = STEPS.indexOf("water");
+    expect(stepDone(draft(), water)).toBe(true);
+    expect(stepDone(draft({ water: { value: 10.5, provenance: "typed", at: T } }), water)).toBe(false);
+  });
+  it("needs all five photos and a full declaration", () => {
+    expect(stepDone(draft({ photos: { angle1: "a", angle2: "b", angle3: "c", angle4: "d" } }), STEPS.indexOf("photos"))).toBe(false);
+    expect(stepDone(draft({ declaration: { karat: 22, pieceType: "chain", hollowPossible: false } }), STEPS.indexOf("declare"))).toBe(false);
+    expect(stepDone(draft({ declaration: { karat: 22, pieceType: "chain", hollowPossible: false, hasStones: false } }), STEPS.indexOf("declare"))).toBe(true);
+  });
+  it("counts a skipped probe or valuation as done", () => {
+    expect(stepDone(draft({ probe: null }), STEPS.indexOf("probe"))).toBe(true);
+    expect(stepDone(draft(), STEPS.indexOf("probe"))).toBe(false);
+    expect(stepDone(draft({ valuation: null }), STEPS.indexOf("value"))).toBe(true);
+  });
+});
+
+describe("isSimulated", () => {
+  it("is true when any reading is simulated", () => {
+    const m = buildMeasurement(draft({ probe: null }), 0.01)!;
+    expect(isSimulated(m)).toBe(false);
+    expect(isSimulated({ ...m, probe: { surfaceIndex: 0.1, depthIndex: 0.1, ferromagnetic: false, provenance: "simulated", calibratedAt: T } })).toBe(true);
+  });
+});
+
+describe("assemblePayload", () => {
+  const op: LocalOperator = { localId: "L1", name: "Asha", role: "jeweller", orgName: "Kundanvi Jewels (demo)", devicePubKey: "pub", status: "pending", createdAt: T };
+  const verdict = { outcome: "abstain" } as Verdict;
+  const d = draft({
+    probe: null,
+    declaration: { karat: 22, pieceType: "chain", hollowPossible: false, hasStones: false },
+    verdict,
+    valuation: null,
+    consent: { at: T, method: "tap", registry: true, locale: "hi" },
+  });
+
+  it("builds version 1 with no previous hash, a pending org until registered, and no customer fields", () => {
+    const p = assemblePayload({ draft: d, operator: op, scaleResolutionG: 0.01, recordId: "R1", now: T, photos: [{ id: "p1", kind: "closeup", sha256: "ab" }] });
+    expect(p).toMatchObject({ recordId: "R1", version: 1, prevHash: null, createdAt: T, verdict });
+    expect(p.shop).toEqual({ orgId: "pending:L1", name: "Kundanvi Jewels (demo)", operatorName: "Asha" });
+    expect(p.consent).toEqual({ at: T, method: "tap", locale: "hi", registry: true });
+    expect(p.photos).toEqual([{ id: "p1", kind: "closeup", sha256: "ab" }]);
+    expect("valuation" in p).toBe(false);
+    expect("fingerprint" in p).toBe(false);
+  });
+  it("uses the server org once registered", () => {
+    const reg = { ...op, status: "registered" as const, operator: { id: "o", orgId: "org9", orgName: "Kundanvi", orgKind: "jeweller" as const, name: "Asha", role: "jeweller" as const, devicePubKey: "pub" } };
+    const p = assemblePayload({ draft: d, operator: reg, scaleResolutionG: 0.01, recordId: "R1", now: T, photos: [] });
+    expect(p.shop.orgId).toBe("org9");
+  });
+});
+
+describe("share links", () => {
+  it("puts the key only in the fragment", () => {
+    expect(shareUrl("https://kasauti.example", "R1", "abc_-")).toBe("https://kasauti.example/r/R1#k=abc_-");
+  });
+  it("encodes the WhatsApp text", () => {
+    expect(whatsappUrl("Gold record: https://x/r/1#k=a b")).toBe("https://wa.me/?text=Gold%20record%3A%20https%3A%2F%2Fx%2Fr%2F1%23k%3Da%20b");
+  });
+});
