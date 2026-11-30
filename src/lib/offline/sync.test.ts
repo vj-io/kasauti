@@ -1,7 +1,10 @@
 import { describe, expect, it } from "vitest";
-import type { SignedRecord } from "@/lib/types";
+import { generateDeviceKey, signRecord, verifyRecord } from "@/lib/records/sign";
+import type { CheckEvent, RecordPayload, SignedRecord } from "@/lib/types";
 import { runSync, type SyncStore } from "./sync";
 import type { LocalOperator, LocalPhoto, LocalRecord, OutboxItem } from "./types";
+
+const deviceKey = generateDeviceKey();
 
 function memStore(init: { op?: LocalOperator; records?: LocalRecord[]; photos?: LocalPhoto[]; outbox?: OutboxItem[] }) {
   const s = {
@@ -20,6 +23,7 @@ function memStore(init: { op?: LocalOperator; records?: LocalRecord[]; photos?: 
     putRecord: async (r) => void s.records.set(r.recordId, r),
     photo: async (id) => s.photos.get(id),
     putPhoto: async (p) => void s.photos.set(p.id, p),
+    sign: async (payload) => signRecord(payload, deviceKey.privateKey),
   };
   return { s, store };
 }
@@ -171,5 +175,59 @@ describe("runSync", () => {
     expect(s.outbox.get("record:bad:1")?.tries).toBe(1);
     expect(s.records.get("ok")?.sync).toBe("synced");
     expect(report).toMatchObject({ posted: 1, errors: 1 });
+  });
+
+  it("re-signs a record made before registration with the real org, then posts it", async () => {
+    const payload = {
+      recordId: "r1",
+      version: 1,
+      prevHash: null,
+      createdAt: "2026-12-01T10:00:00Z",
+      shop: { orgId: "pending:L1", name: "Kundanvi Jewels (demo)", operatorName: "Asha" },
+      photos: [{ id: "p1", kind: "closeup", sha256: "a".repeat(64) }],
+    } as unknown as RecordPayload;
+    const before = { ...rec("r1"), signed: signRecord(payload, deviceKey.privateKey) };
+    const { s, store } = memStore({ op: { ...pendingOp, devicePubKey: deviceKey.publicKey }, records: [before], outbox: [ob("record", "r1", 1)] });
+    // The server's own checks (POST /api/records): device signature, this operator's key, this operator's org.
+    const { fn } = fakeFetch({
+      "POST /api/operators": () => json(201, { operator: { id: "o1", orgId: "org_demo_kundanvi", orgName: "Kundanvi Jewels (demo)" }, token: "T" }),
+      "POST /api/records": (init) => {
+        const body = JSON.parse(String(init.body)) as SignedRecord;
+        if (!verifyRecord(body).device) return json(422, { error: "invalid device signature" });
+        if (body.devicePubKey !== deviceKey.publicKey) return json(403, { error: "wrong key" });
+        if (body.payload.shop.orgId !== "org_demo_kundanvi") return json(403, { error: "record belongs to another organisation" });
+        return json(201, { ...body, serverSig: "SS", serverSignedAt: "t" });
+      },
+    });
+    const report = await runSync(store, fn);
+
+    expect(report).toMatchObject({ posted: 1, errors: 0 });
+    const after = s.records.get("r1")!;
+    expect(after.sync).toBe("synced");
+    expect(after.signed.payload.shop).toEqual({ orgId: "org_demo_kundanvi", name: "Kundanvi Jewels (demo)", operatorName: "Asha" });
+    expect(after.signed.payload.photos).toEqual(payload.photos);
+    expect(after.signed.payloadHash).not.toBe(before.signed.payloadHash);
+    expect(verifyRecord(after.signed).device).toBe(true);
+  });
+
+  it("posts queued check events, keeps a failed one queued, and survives offline", async () => {
+    const op = { ...pendingOp, status: "registered" as const, token: "T" };
+    const ev = (id: string): CheckEvent => ({ id, orgId: "", kind: "test", recordId: "r1", result: "plated", createdAt: "2026-12-01T10:00:00Z" });
+    const item = (id: string, seq: number): OutboxItem => ({ key: `event:${id}`, kind: "event", ref: id, recordId: "r1", event: ev(id), seq, tries: 0 });
+
+    const offline = memStore({ op, outbox: [item("e1", 1)] });
+    expect((await runSync(offline.store, fakeFetch({}).fn)).offline).toBe(true);
+    expect(offline.s.outbox.size).toBe(1);
+
+    const { s, store } = memStore({ op, outbox: [item("e1", 1), item("e2", 2)] });
+    const { fn, calls } = fakeFetch({
+      "POST /api/events": (init) => (JSON.parse(String(init.body)).id === "e1" ? json(201, {}) : json(500, { error: "db down" })),
+    });
+    const report = await runSync(store, fn);
+    expect(calls.map((c) => JSON.parse(String(c.init.body)).id)).toEqual(["e1", "e2"]);
+    expect((calls[0].init.headers as Record<string, string>).authorization).toBe("Bearer T");
+    expect(report).toMatchObject({ events: 1, errors: 1 });
+    expect([...s.outbox.keys()]).toEqual(["event:e2"]);
+    expect(s.outbox.get("event:e2")?.tries).toBe(1);
   });
 });
