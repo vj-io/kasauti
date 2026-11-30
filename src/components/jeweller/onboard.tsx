@@ -9,6 +9,7 @@ import { getOperator, saveDeviceKey, saveOperator, syncNow, type LocalOperator }
 import type { Role } from "@/lib/types";
 
 const ROLES: Role[] = ["jeweller", "appraiser", "risk"];
+type Org = { id: string; name: string; kind: "jeweller" | "lender" };
 
 export function Onboard() {
   const { locale } = useLocale();
@@ -20,6 +21,14 @@ export function Onboard() {
   const [branch, setBranch] = useState("");
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState<"registered" | "queued" | null>(null);
+  const [orgs, setOrgs] = useState<Org[]>([]);
+
+  useEffect(() => {
+    fetch("/api/orgs", { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j: { orgs?: Org[] } | null) => setOrgs(j?.orgs ?? []))
+      .catch(() => {}); // offline: typing the name still works
+  }, []);
 
   useEffect(() => {
     getOperator().then((op) => {
@@ -33,6 +42,7 @@ export function Onboard() {
   }, []);
 
   const lender = role !== "jeweller";
+  const choices = orgs.filter((o) => o.kind === (lender ? "lender" : "jeweller"));
   const ready = name.trim() && orgName.trim();
 
   async function save() {
@@ -117,6 +127,19 @@ export function Onboard() {
             ))}
           </div>
         </fieldset>
+        {choices.length > 0 && (
+          <fieldset>
+            <legend className="mb-2 font-semibold">{t(locale, "j.onboard.pickOrg")}</legend>
+            <div className="grid gap-2">
+              {choices.map((o) => (
+                <Choice key={o.id} on={orgName === o.name} onClick={() => setOrgName(o.name)} className="!items-start text-left [overflow-wrap:anywhere]">
+                  {o.name}
+                </Choice>
+              ))}
+            </div>
+            <p className="mt-2 text-ink-2">{t(locale, "j.onboard.orNew")}</p>
+          </fieldset>
+        )}
         <Field
           label={t(locale, lender ? "j.onboard.lenderOrg" : "j.onboard.shop")}
           value={orgName}

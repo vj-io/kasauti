@@ -65,9 +65,9 @@ export function StepHeader({ step, of, title, ofLabel }: { step: number; of: num
   return (
     <header className="flex items-center gap-3">
       <Medallion size={52}>{step}</Medallion>
-      <div>
+      <div className="min-w-0">
         <p className="text-sm font-semibold uppercase tracking-[0.14em] text-ink-2">{ofLabel.replace("{n}", String(step)).replace("{total}", String(of))}</p>
-        <h1 className="font-display text-[1.75rem] leading-tight">{title}</h1>
+        <h1 className="font-display text-[min(1.75rem,9.5vw)] leading-tight [overflow-wrap:anywhere]">{title}</h1>
       </div>
     </header>
   );

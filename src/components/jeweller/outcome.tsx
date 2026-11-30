@@ -3,7 +3,7 @@
 // density and karat ranges with provenance, and a customer explanation in their language.
 import { useState } from "react";
 import { Choice, Kicker, Note } from "@/components/jeweller/bits";
-import { speak, t } from "@/components/jeweller/deps";
+import { reasonText as oneReason, speak, t } from "@/components/jeweller/deps";
 import { buildMeasurement, isSimulated } from "@/components/jeweller/logic";
 import { getPref, PREF } from "@/components/jeweller/prefs";
 import { SimulatedLabel, StepFrame, type StepProps } from "@/components/jeweller/steps";
@@ -13,10 +13,20 @@ import type { Locale, Provenance, Reading, Verdict } from "@/lib/types";
 
 type Explanation = { headline: string; explanation: string; nextStep: string; source: "lyzr" | "template"; locale: Locale };
 
-const fmt = (params?: Record<string, number | string>) =>
-  params && Object.fromEntries(Object.entries(params).map(([k, v]) => [k, typeof v === "number" && !Number.isInteger(v) ? num(v) : v]));
+export const reasonText = (v: Verdict, locale: Locale, n = 3) => v.reasons.slice(0, n).map((r) => oneReason(locale, r));
 
-export const reasonText = (v: Verdict, locale: Locale, n = 3) => v.reasons.slice(0, n).map((r) => t(locale, `reason.${r.code}`, fmt(r.params)));
+/** On an uncertainty abstain: the leading and runner-up outcomes the engine weighed (confidence is meaningless there). */
+export function likelyText(v: Verdict, locale: Locale, key: string): string | null {
+  const u = v.outcome === "abstain" ? v.reasons.find((r) => r.code === "uncertainty_wide")?.params : undefined;
+  if (!u) return null;
+  const pct = (x: unknown) => Math.round(Number(x) * 100);
+  return t(locale, key, {
+    lead: t(locale, `outcome.${u.leadingOutcome}`),
+    leadPct: pct(u.leadingProbability),
+    next: t(locale, `outcome.${u.runnerUpOutcome}`),
+    nextPct: pct(u.runnerUpProbability),
+  });
+}
 
 function template(v: Verdict, locale: Locale): Explanation {
   return {
@@ -66,6 +76,13 @@ export function VerdictStep(p: StepProps) {
   const [ex, setEx] = useState<Explanation | "busy" | null>(null);
   const [noVoice, setNoVoice] = useState(false);
   const w = (r: Reading, unit: string, digits = 2) => `${num(r.value, digits)} ${unit}`;
+  const likely = likelyText(v, locale, "j.verdict.likelyValue");
+  const karat =
+    v.outcome === "hollow"
+      ? t(locale, "j.verdict.karatHollow") // density-implied, not the alloy's
+      : v.karatRange
+        ? `${num(v.karatRange.low, 1)}–${num(v.karatRange.high, 1)} K`
+        : t(locale, "j.verdict.noKarat");
 
   async function runExplain(l: Locale) {
     setEx("busy");
@@ -128,12 +145,8 @@ export function VerdictStep(p: StepProps) {
           provenance="computed"
           locale={locale}
         />
-        <Row
-          label={t(locale, "j.verdict.karat")}
-          value={v.karatRange ? `${num(v.karatRange.low, 1)}–${num(v.karatRange.high, 1)} K` : t(locale, "j.verdict.noKarat")}
-          provenance="computed"
-          locale={locale}
-        />
+        <Row label={t(locale, "j.verdict.karat")} value={karat} provenance="computed" locale={locale} />
+        {likely && <Row label={t(locale, "j.verdict.likely")} value={likely} provenance="computed" locale={locale} />}
         <Row label={t(locale, "j.verdict.air")} value={w(m.weightAir, "g")} provenance={m.weightAir.provenance} locale={locale} />
         <Row label={t(locale, "j.verdict.water")} value={w(m.weightWater, "g")} provenance={m.weightWater.provenance} locale={locale} />
         <Row label={t(locale, "j.verdict.temp")} value={w(m.waterTempC, "°C", 0)} provenance={m.waterTempC.provenance} locale={locale} />

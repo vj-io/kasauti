@@ -1,11 +1,13 @@
 "use client";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { AppShell } from "@/components/app-shell";
 import { Card } from "@/components/ui";
-import type { Locale, Operator } from "@/lib/types";
+import type { CheckEvent, Locale, Operator } from "@/lib/types";
 import { DISPLAY } from "@/components/record/parts";
 import { parseRecordLink } from "@/components/record/verify";
-import { assessQuality, getOperator, Shell, t, useLocale } from "./deps";
+import { assessQuality, fingerprintClient, getOperator, logEvent, t, useLocale } from "./deps";
 
 /** JSON call to our API with the operator's Bearer token. Throws the server's `{ error }` text. */
 export async function api<T>(path: string, token: string | null, body?: unknown): Promise<T> {
@@ -42,21 +44,66 @@ export const errText = (e: unknown) => (e instanceof Error ? e.message : String(
 
 export type Session = { operator: Operator; token: string };
 
+/** Logs a pledge or release check through the phone's outbox: sent now when online, else kept until the network is back. */
+export async function logCheck(e: CheckEvent): Promise<true | "queued" | string> {
+  try {
+    return (await logEvent(e)) === "sent" ? true : "queued";
+  } catch (err) {
+    return errText(err);
+  }
+}
+
+const LENDER_TABS = [
+  { href: "/lender/pledge", key: "lender.nav.pledge" },
+  { href: "/lender/release", key: "lender.nav.release" },
+  { href: "/lender/dashboard", key: "lender.nav.dashboard" },
+  { href: "/ask", key: "lender.nav.ask" },
+];
+
+/** The app shell (lender tab) plus the four lender sections. */
+export function Shell({ children }: { children: ReactNode }) {
+  const { locale } = useLocale();
+  const path = usePathname();
+  return (
+    <AppShell tab="lender">
+      <nav aria-label={t(locale, "lender.nav.label")} className="mb-5 grid grid-cols-4 gap-1 rounded-md border-[2.5px] border-ink bg-cream p-1 print:hidden">
+        {LENDER_TABS.map((x) => {
+          const on = path === x.href;
+          return (
+            <Link
+              key={x.href}
+              href={x.href}
+              aria-current={on ? "page" : undefined}
+              className={`flex min-h-12 min-w-0 items-center justify-center rounded-sm px-1 text-center text-[15px] leading-tight font-semibold [overflow-wrap:anywhere] ${on ? "bg-ink text-cream" : "text-ink"}`}
+            >
+              {t(locale, x.key)}
+            </Link>
+          );
+        })}
+      </nav>
+      {children}
+    </AppShell>
+  );
+}
+
 /** Lender page frame: shell + the operator session gate. Children get the session and locale. */
 export function LenderPage({ children }: { children: (s: Session, locale: Locale) => ReactNode }) {
   const { locale } = useLocale();
-  const [session, setSession] = useState<Session | null | undefined>(undefined);
+  const [session, setSession] = useState<Session | "pending" | null | undefined>(undefined);
   useEffect(() => {
-    getOperator().then(setSession, () => setSession(null));
+    getOperator().then(
+      (op) => setSession(op?.status === "registered" && op.token && op.operator ? { operator: op.operator, token: op.token } : op ? "pending" : null),
+      () => setSession(null),
+    );
   }, []);
   return (
     <Shell>
       {session === undefined ? (
         <p aria-live="polite">{t(locale, "lender.loading")}</p>
-      ) : session === null ? (
+      ) : session === null || session === "pending" ? (
         <Card>
           <h1 className="text-xl font-bold">{t(locale, "lender.setup.title")}</h1>
-          <p className="mt-2">{t(locale, "lender.setup.body")}</p>
+          <p className="mt-2">{t(locale, session === "pending" ? "lender.setup.pending" : "lender.setup.body")}</p>
           <Link href="/onboard" className="btn mt-4">
             {t(locale, "lender.setup.action")}
           </Link>
@@ -124,6 +171,9 @@ export type Capture = { blob: Blob; url: string };
 export function CloseupCapture({ locale, value, onChange }: { locale: Locale; value: Capture | null; onChange: (c: Capture | null) => void }) {
   const [issues, setIssues] = useState<string[]>([]);
   const [busy, setBusy] = useState(false);
+  useEffect(() => {
+    fingerprintClient.warmUp().catch(() => {}); // load OpenCV while the photo is being framed
+  }, []);
   async function take(f: File) {
     setBusy(true);
     setIssues([]);

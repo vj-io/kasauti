@@ -4,22 +4,21 @@ import QRCode from "qrcode";
 import { useEffect, useState } from "react";
 import { Choice, Field, Kicker, Note } from "@/components/jeweller/bits";
 import {
-  encryptForUpload,
+  encryptPhoto,
   fingerprintClient,
   keyToB64url,
   newRecordKey,
   sha256Hex,
   signWithStoredKey,
   t,
-  valuate,
 } from "@/components/jeweller/deps";
-import { assemblePayload, parseNumber, shareUrl, whatsappUrl } from "@/components/jeweller/logic";
+import { assemblePayload, isSimulated, parseNumber, safeValuation, shareUrl, whatsappUrl } from "@/components/jeweller/logic";
 import { getPref, PREF } from "@/components/jeweller/prefs";
 import { StepFrame, type StepProps } from "@/components/jeweller/steps";
 import { Card, ProvenanceBadge } from "@/components/ui";
 import { LOCALES, num } from "@/lib/i18n";
 import { getDeviceKey, getOperator, getPhoto, saveIssued, syncNow, type LocalPhoto } from "@/lib/offline/db";
-import type { PhotoKind, RecordPayload } from "@/lib/types";
+import type { CheckEvent, PhotoKind, RecordPayload } from "@/lib/types";
 
 const inr = (n: number) => `₹${Math.round(n).toLocaleString("en-IN")}`;
 
@@ -36,10 +35,11 @@ export function ValueStep(p: StepProps) {
   const canValue = v.outcome === "consistent" && !!v.karatRange;
   const rateN = parseNumber(rate, 1_000_000);
   const dedList = deds.filter((x) => x.label.trim() && parseNumber(x.amount) !== null).map((x) => ({ label: x.label.trim(), amountINR: parseNumber(x.amount)! }));
-  const val =
+  const slip =
     canValue && rateN !== null
-      ? valuate({ value: rateN, unit: "index", provenance: "typed", at: new Date().toISOString() }, net, v.karatRange!, dedList)
+      ? safeValuation({ value: rateN, unit: "INR/g", provenance: "typed", at: new Date().toISOString() }, net, v.karatRange!, v.declared.karat, dedList)
       : null;
+  const val = slip && "valuation" in slip ? slip.valuation : null;
 
   const skip = () => {
     update({ valuation: null });
@@ -107,6 +107,7 @@ export function ValueStep(p: StepProps) {
               {t(locale, "j.value.addDeduction")}
             </button>
           </div>
+          {slip && "error" in slip && <Note tone="bad">{t(locale, "j.value.invalid", { error: slip.error })}</Note>}
           {val && (
             <Card plate="var(--color-ok)">
               <Kicker>{t(locale, "j.value.slip")}</Kicker>
@@ -121,6 +122,7 @@ export function ValueStep(p: StepProps) {
                   rate: inr(val.ratePerGram24k.value),
                 })}
               </p>
+              {v.karatRange!.high > v.declared.karat && <p className="mt-1 text-ink-2">{t(locale, "j.value.capped", { karat: v.declared.karat })}</p>}
               {val.deductions.map((x, i) => (
                 <p key={i} className="tnum">
                   − {x.label}: {inr(x.amountINR)}
@@ -158,8 +160,8 @@ async function issue(p: StepProps) {
     const ph = id ? await getPhoto(id) : undefined;
     if (!ph?.blob) continue;
     if (kind === "closeup") closeup = ph.blob;
-    const { iv, ciphertext } = await encryptForUpload(key, new Uint8Array(await ph.blob.arrayBuffer()));
-    enc.push({ id: crypto.randomUUID(), kind, recordId, iv, ciphertext, sha256: await sha256Hex(ciphertext), sync: "queued" });
+    const { iv, ciphertext } = await encryptPhoto(key, new Uint8Array(await ph.blob.arrayBuffer()));
+    enc.push({ id: crypto.randomUUID(), kind, recordId, iv, ciphertext, sha256: sha256Hex(ciphertext), sync: "queued" });
   }
 
   let fingerprint: RecordPayload["fingerprint"];
@@ -177,9 +179,20 @@ async function issue(p: StepProps) {
     photos: enc.map((x) => ({ id: x.id, kind: x.kind, sha256: x.sha256! })),
     fingerprint,
   });
-  const signed = await signWithStoredKey(payload, deviceKey);
+  const signed = signWithStoredKey(payload, deviceKey);
   const rawIds = [...raw.map(([, id]) => id), d.air.photoId, d.water.photoId].filter((x): x is string => !!x);
-  await saveIssued({ recordId, version: 1, signed, keyB64, sync: "queued", createdAt: now }, enc, rawIds);
+  // One "test" check event per issued record, so lender and shop dashboards count tests. Queued with the record.
+  const event: CheckEvent = {
+    id: crypto.randomUUID(),
+    orgId: op.operator?.orgId ?? "",
+    kind: "test",
+    recordId,
+    pieceWeightG: payload.measurement.weightAir.value,
+    result: payload.verdict.outcome,
+    detail: { engineVersion: payload.verdict.engineVersion, declaredKarat: payload.declaration.karat, pieceType: payload.declaration.pieceType, simulated: isSimulated(payload.measurement) },
+    createdAt: now,
+  };
+  await saveIssued({ recordId, version: 1, signed, keyB64, sync: "queued", createdAt: now }, enc, rawIds, event);
   p.update({ issued: { recordId, keyB64, at: now } });
   if (navigator.onLine) syncNow().catch(() => {});
   return !!fingerprint;

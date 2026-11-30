@@ -5,14 +5,14 @@ import { num } from "@/lib/i18n";
 import type { CheckEvent, Locale, MatchResult, RecordPayload } from "@/lib/types";
 import { Chip, closeupOf, fmtDate, OutcomeChip, PhotoFigure, SealPanel, shortId } from "@/components/record/parts";
 import { usePhotos, useRecord } from "@/components/record/use-record";
-import { api, CloseupCapture, errText, LenderPage, Notice, recallKey, RecordPicker, rememberKey, useStepFocus, type Capture, type Session } from "./common";
+import { api, CloseupCapture, errText, LenderPage, logCheck, Notice, recallKey, RecordPicker, rememberKey, useStepFocus, type Capture, type Session } from "./common";
 import { fingerprintClient, t } from "./deps";
 import { releaseOutcome, weightCheck, type ReleaseProblem, type WeightCheck } from "./logic";
 import { BackButton } from "./pledge";
 import type { DashboardData } from "./dashboard";
 
 type Pick = { id: string; key?: string };
-type Result = { pass: boolean; problems: ReleaseProblem[]; match: MatchResult | null; weight: WeightCheck; logged: true | string };
+type Result = { pass: boolean; problems: ReleaseProblem[]; match: MatchResult | null; weight: WeightCheck; logged: true | "queued" | string };
 
 export function Release() {
   return <LenderPage>{(s, locale) => <ReleaseFlow session={s} locale={locale} />}</LenderPage>;
@@ -46,7 +46,7 @@ function RecentPledges({ session, locale, onChoose }: { session: Session; locale
     api<DashboardData>("/api/dashboard", session.token).then(
       (d) => {
         const seen = new Set<string>();
-        setEvents((d.events ?? []).filter((e) => e.kind === "pledge" && e.recordId && !seen.has(e.recordId) && seen.add(e.recordId)));
+        setEvents((d.recent ?? []).filter((e) => e.kind === "pledge" && e.recordId && !seen.has(e.recordId) && seen.add(e.recordId)));
       },
       (e) => setEvents(errText(e)),
     );
@@ -117,10 +117,7 @@ function ReleaseCheck({ pick, session, locale, onRestart }: { pick: Pick; sessio
         detail: { problems: out.problems, match, recordVersion: payload.version, ...weight, weightProvenance: "typed", branch: session.operator.branch },
         createdAt: new Date().toISOString(),
       };
-      const logged = await api("/api/events", session.token, event).then(
-        () => true as const,
-        (e) => errText(e),
-      );
+      const logged = await logCheck(event);
       setResult({ ...out, match, weight, logged });
     } catch (e) {
       setError(t(locale, "lender.error.check", { error: errText(e) }));
@@ -314,7 +311,11 @@ function ReleaseResultView({
           </tbody>
         </table>
         <p className="mt-3 border-t-[1.5px] border-ink/15 pt-3 font-semibold">
-          {result.logged === true ? L(result.pass ? "logged.pass" : "logged.fail") : t(locale, "lender.pledge.logFailed", { error: result.logged })}
+          {result.logged === true
+            ? L(result.pass ? "logged.pass" : "logged.fail")
+            : result.logged === "queued"
+              ? t(locale, "lender.pledge.queued")
+              : t(locale, "lender.pledge.logFailed", { error: result.logged })}
         </p>
       </Card>
 

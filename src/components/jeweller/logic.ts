@@ -1,6 +1,33 @@
 // Pure helpers for the test flow. No browser APIs here, so vitest covers them.
 import type { Draft, LocalOperator, ScaleEntry } from "@/lib/offline/types";
-import type { Declaration, Measurement, PhotoKind, RecordPayload, Valuation } from "@/lib/types";
+import type { Declaration, Measurement, PhotoKind, Reading, RecordPayload, Valuation, Verdict } from "@/lib/types";
+import { valuate } from "@/lib/valuation";
+import { decide } from "@/lib/verdict/fuse";
+
+/** The engine throws RangeError on readings it cannot use (temperature outside 0–40 °C, water ≥ air…). */
+function guard<T>(fn: () => T): T | { error: string } {
+  try {
+    return fn();
+  } catch (e) {
+    if (e instanceof RangeError) return { error: e.message };
+    throw e;
+  }
+}
+
+export const decideSafely = (m: Measurement, d: Declaration): { verdict: Verdict } | { error: string } =>
+  guard(() => ({ verdict: decide(m, d) }));
+
+/** Valuation slip with the karat range capped at the declared karat: a shop never pays above what was declared. */
+export function safeValuation(
+  rate: Reading,
+  netWeightG: number,
+  karatRange: { low: number; high: number },
+  declaredKarat: number,
+  deductions: { label: string; amountINR: number }[],
+): { valuation: Valuation } | { error: string } {
+  const high = Math.min(karatRange.high, declaredKarat);
+  return guard(() => ({ valuation: valuate(rate, netWeightG, { low: Math.min(karatRange.low, high), high }, deductions) }));
+}
 
 export const STEPS = ["consent", "photos", "air", "water", "probe", "declare", "verdict", "value", "issue"] as const;
 export type StepName = (typeof STEPS)[number];

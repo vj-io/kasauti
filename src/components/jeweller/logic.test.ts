@@ -4,8 +4,10 @@ import type { Verdict } from "@/lib/types";
 import {
   assemblePayload,
   buildMeasurement,
+  decideSafely,
   isSimulated,
   parseNumber,
+  safeValuation,
   scaleProvenance,
   shareUrl,
   stepDone,
@@ -128,5 +130,28 @@ describe("share links", () => {
   });
   it("encodes the WhatsApp text", () => {
     expect(whatsappUrl("Gold record: https://x/r/1#k=a b")).toBe("https://wa.me/?text=Gold%20record%3A%20https%3A%2F%2Fx%2Fr%2F1%23k%3Da%20b");
+  });
+});
+
+describe("engine guards", () => {
+  const decl = { karat: 22, pieceType: "ring", hollowPossible: false, hasStones: false } as const;
+  const rate = { value: 7000, unit: "INR/g", provenance: "typed", at: T } as const;
+
+  it("decideSafely returns the real engine's verdict, or a message instead of a RangeError", () => {
+    const ok = decideSafely(buildMeasurement(draft(), 0.01)!, decl);
+    expect("verdict" in ok && ok.verdict.engineVersion).toMatch(/^kasauti-engine@/);
+    const hot = buildMeasurement(draft({ water: { value: 9.48, provenance: "typed", at: T, tempC: 55, tempTyped: true } }), 0.01)!;
+    const bad = decideSafely(hot, decl);
+    expect(bad).toEqual({ error: expect.stringContaining("0–40") });
+  });
+
+  it("safeValuation caps the high karat at the declared karat and turns RangeError into a message", () => {
+    const v = safeValuation(rate, 10, { low: 21.4, high: 23.2 }, 22, []);
+    expect("valuation" in v && v.valuation.purityHigh).toBeCloseTo(22 / 24, 10);
+    expect("valuation" in v && v.valuation.purityLow).toBeCloseTo(21.4 / 24, 10);
+    expect("valuation" in v && v.valuation.ratePerGram24k.unit).toBe("INR/g");
+    const above = safeValuation(rate, 10, { low: 23.0, high: 23.5 }, 22, []);
+    expect("valuation" in above && [above.valuation.purityLow, above.valuation.purityHigh]).toEqual([22 / 24, 22 / 24]);
+    expect(safeValuation({ ...rate, value: 0 }, 10, { low: 21, high: 22 }, 22, [])).toEqual({ error: expect.stringContaining("rate") });
   });
 });
