@@ -26,3 +26,12 @@ From W5b (lender UI):
 - /onboard must support lender roles (appraiser/risk) and org picker via /api/orgs.
 - Pledge events not queued offline.
 - Recheck screenshots after @layer components change (utilities now override .card/.btn).
+
+From W4 (AI/i18n/probe):
+- Render reasons with reasonText(locale, reason) from @/lib/i18n/reasons (not t("reason.<code>")).
+- Probe calibration statuses: air, place_brass, remove, place_cu, ok, fail via connectBleProbe({onCal}). PROFILE_VALUES supersede W5a stub values. hollow22 depth = 0.04 (my 0.08 didn't cross the 0.15 threshold); W1's simulated eval uses 0.08 → depth mismatch never fires in eval.
+- render.yaml: LYZR_MAX_CALLS_PER_DAY=100; never LYZR_MOCK in prod.
+- /api/ai/explain has no auth: daily cap exposure; cache softens. Consider per-IP limit.
+- Lyzr unconfirmed until live smoke test (lyzr/README.md: 8 calls, <0.5 credits): assets upload, KB/RAI attachment in features, RAI PII keys.
+- docs/METHOD.md must align with lyzr/knowledge/kasauti-method.md (probe scale; plating invisible to probe).
+- Firmware never flashed; LDC1614 register values from memory: check datasheet.
