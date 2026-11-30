@@ -29,6 +29,12 @@ describe("toCase", () => {
     expect((one({}) as Case).measurement.waterTempC).toMatchObject({ value: 25, provenance: "assumed" });
     expect((one({ water_temp_c: "28.5" }) as Case).measurement.waterTempC).toMatchObject({ value: 28.5, provenance: "measured" });
   });
+  it("temp_assumed = 1 (DATA-CAPTURE.md) marks a written room temperature as assumed", () => {
+    const tempRow = (over: Record<string, string>) => toCase(parseCsv(`${HEADER},temp_assumed,consent,notes\n${row(over)},${over.temp_assumed ?? ""},tap,HUID ABC123`)[0]) as Case;
+    expect(tempRow({ water_temp_c: "29", temp_assumed: "1" }).measurement.waterTempC).toMatchObject({ value: 29, provenance: "assumed" });
+    expect(tempRow({ water_temp_c: "29", temp_assumed: "0" }).measurement.waterTempC).toMatchObject({ value: 29, provenance: "measured" });
+    expect(tempRow({ water_temp_c: "", temp_assumed: "1" }).measurement.waterTempC).toMatchObject({ value: 25, provenance: "assumed" });
+  });
   it("parses a probe reading", () => {
     const c = one({ probe_surface: "0.22", probe_depth: "0.2", probe_ferro: "1", probe_provenance: "simulated" }) as Case;
     expect(c.measurement.probe).toMatchObject({ surfaceIndex: 0.22, depthIndex: 0.2, ferromagnetic: true, provenance: "simulated" });

@@ -1,4 +1,4 @@
-// Fingerprint evaluation over a folder of close-ups named <pieceId>_<session>.jpg (.jpeg/.png).
+// Fingerprint evaluation over a folder of close-ups named <pieceId>_<session>.jpg or <pieceId>_<session>_close.jpg (.jpeg/.png).
 //
 //   pnpm tsx scripts/eval-fingerprint.ts <folder>                 → eval/out/fingerprint.json
 //   pnpm tsx scripts/eval-fingerprint.ts --make-synthetic <folder> → writes a SYNTHETIC sample set
@@ -36,7 +36,10 @@ const req = createRequire(import.meta.url);
 const sharp = createRequire(req.resolve("next/package.json"))("sharp") as (input: string | Buffer, o?: object) => SharpChain;
 
 const MARKER = "SYNTHETIC-README.txt";
-const NAME = /^(.+)_([^_]+)\.(jpe?g|png)$/i;
+// <pieceId>_<session>.jpg, or the capture guide's <pieceId>_<session>_close.jpg (docs/DATA-CAPTURE.md);
+// the guide's angle shots (<pieceId>_<session>_a1…a4) are not close-ups and are skipped.
+const NAME = /^(.+?)_([^_]+?)(?:_close)?\.(jpe?g|png)$/i;
+const ANGLE = /_a\d\.(jpe?g|png)$/i;
 
 async function makeSynthetic(dir: string) {
   mkdirSync(dir, { recursive: true });
@@ -58,7 +61,7 @@ async function makeSynthetic(dir: string) {
 }
 
 async function evaluate(dir: string) {
-  const files = readdirSync(dir).filter((f) => NAME.test(f)).sort();
+  const files = readdirSync(dir).filter((f) => NAME.test(f) && !ANGLE.test(f)).sort();
   if (files.length < 2) throw new Error(`need at least 2 images named <pieceId>_<session>.jpg in ${dir}`);
   setOpenCv(await loadOpenCvNode());
   const fps: { file: string; piece: string; session: string; fp: Fingerprint }[] = [];

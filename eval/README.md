@@ -35,6 +35,10 @@ One row per weighing (a piece weighed in two sessions is two rows with the same 
 | `probe_ferro` | `0` / `1` | Ferromagnetic response. |
 | `probe_provenance` | `measured` / `simulated` | |
 | `closeup_path` | path, or blank | Close-up photo for the fingerprint eval; not used here. |
+| `temp_assumed` | `0` / `1`, optional | From `docs/DATA-CAPTURE.md`: `1` = `water_temp_c` holds a room temperature, not a water reading; the engine then treats it as assumed (±2 °C). |
+| `consent`, `notes` | text, optional | From `docs/DATA-CAPTURE.md` (consent method and date, HUID, remarks). Ignored by the engine; never put names or phone numbers here. |
+
+Columns beyond these are allowed and ignored. `truth_source` may be any non-empty text (the capture guide's `hallmark-HUID`, `xrf-slip`, `assay-certificate`, `jeweller-stock`, `purchase-receipt` all work); only `simulated` changes the report. The capture guide's cup method gives the displaced water; write `w_water_g = w_air_g − displaced` as it says. For the fingerprint eval (`scripts/eval-fingerprint.ts`), close-ups named `<pieceId>_<session>_close.jpg` (the guide's names) or `<pieceId>_<session>.jpg` are read; the guide's angle shots `_a1`…`_a4` are skipped.
 
 Every row is weighed on a 0.01 g scale (`SCALE_RESOLUTION_G` in `metrics.ts`); weights are treated as typed. Rows with invalid values are excluded and listed with the reason; they are never silently dropped.
 
