@@ -1,6 +1,7 @@
 "use client";
 import { useId, useRef, useState } from "react";
 import type { Locale } from "@/lib/types";
+import { EYEBROW } from "@/components/record/parts";
 import { api, errText, LenderPage, Notice, PageTitle, type Session } from "./common";
 import { t } from "./deps";
 
@@ -79,7 +80,7 @@ function AskBody({ session, locale }: { session: Session; locale: Locale }) {
 
       {msgs.length === 0 && (
         <section className="mb-5">
-          <h2 className="mb-2 text-sm font-semibold tracking-[0.14em] text-ink-2 uppercase">{L("suggest")}</h2>
+          <h2 className={`mb-2 ${EYEBROW}`}>{L("suggest")}</h2>
           <ul className="flex flex-col gap-2">
             {SUGGESTED.map((k) => (
               <li key={k}>

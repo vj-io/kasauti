@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { Card, StepHeader } from "@/components/ui";
 import { num } from "@/lib/i18n";
-import type { CheckEvent, Fingerprint, Locale, RecordPayload } from "@/lib/types";
+import type { CheckEvent, Fingerprint, Locale, MatchResult, RecordPayload } from "@/lib/types";
 import { Chip, closeupOf, fmtDate, PhotoFigure, ReadingsTable, SealPanel, shortId, VerdictBlock } from "@/components/record/parts";
 import { usePhotos, useRecord } from "@/components/record/use-record";
 import { api, CloseupCapture, errText, LenderPage, Notice, RecordPicker, rememberKey, type Capture, type Session } from "./common";
@@ -12,7 +12,7 @@ import { pledgeOutcome, type CandidateMatch, type PledgeOutcome } from "./logic"
 
 type Pick = { id: string; key?: string };
 type Candidate = { recordId: string; version: number; orgName: string; createdAt: string; fingerprint: Fingerprint };
-type Result = { outcome: PledgeOutcome; compared: number; logged: true | string };
+type Result = { outcome: PledgeOutcome; self: MatchResult | null; compared: number; logged: true | string };
 
 export function Pledge() {
   return <LenderPage>{(s, locale) => <PledgeFlow session={s} locale={locale} />}</LenderPage>;
@@ -92,7 +92,7 @@ function PledgeRecord({ pick, session, locale, onRestart }: { pick: Pick; sessio
         () => true as const,
         (e) => errText(e),
       );
-      setResult({ outcome, compared: matched.length, logged });
+      setResult({ outcome, self, compared: matched.length, logged });
     } catch (e) {
       setError(t(locale, "lender.error.check", { error: errText(e) }));
     }
@@ -126,7 +126,7 @@ function PledgeRecord({ pick, session, locale, onRestart }: { pick: Pick; sessio
         <div className="wipe mt-5 space-y-5">
           <SealPanel seal={state.seal} versions={state.versions} locale={locale} />
           <div className="grid gap-5 md:grid-cols-2">
-            <VerdictBlock payload={latest} locale={locale} />
+            <VerdictBlock payload={latest} locale={locale} untrusted={state.seal === "tampered"} />
             <ReadingsTable payload={latest} locale={locale} />
           </div>
           <p>
@@ -212,11 +212,11 @@ function PledgeResultView({
     <div className="max-w-2xl space-y-5">
       <Card tint={look.tint} plate={look.plate}>
         <div role="status" className="flex items-start gap-3">
-          <span aria-hidden className="grid size-12 shrink-0 place-items-center rounded-full border-[2.5px] border-ink bg-cream text-2xl font-bold">
+          <span aria-hidden className="grid size-[48px] shrink-0 place-items-center rounded-full border-[2.5px] border-ink bg-cream text-[24px] font-bold">
             {look.glyph}
           </span>
           <div className="min-w-0">
-            <h1 className="font-display text-[1.625rem] leading-tight break-words">{title}</h1>
+            <h1 className="text-[1.5rem] leading-tight font-bold break-words">{title}</h1>
             <p className="mt-1">{body}</p>
           </div>
         </div>
@@ -236,6 +236,10 @@ function PledgeResultView({
           <div className="flex flex-wrap justify-between gap-x-4 py-2">
             <dt className="font-medium">{L("detail.record")}</dt>
             <dd className="tnum font-mono">{shortId(payload.recordId)}</dd>
+          </div>
+          <div className="flex flex-wrap justify-between gap-x-4 py-2">
+            <dt className="font-medium">{L("detail.self")}</dt>
+            <dd className="tnum font-semibold">{result.self ? t(locale, `lender.release.match.${result.self.decision}`, { score: score(result.self.score) }) : t(locale, "lender.release.match.none")}</dd>
           </div>
           <div className="flex flex-wrap justify-between gap-x-4 py-2">
             <dt className="font-medium">{L("detail.registry")}</dt>

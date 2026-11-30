@@ -22,7 +22,7 @@ const TONE_BG: Record<Tone, string> = {
 /** Status chip: glyph + word on a tint, ink text. The only place colour appears in tables. */
 export function Chip({ tone, glyph, children }: { tone: Tone; glyph: string; children: ReactNode }) {
   return (
-    <span className={`inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-ink px-2.5 py-0.5 text-sm font-semibold whitespace-nowrap ${TONE_BG[tone]}`}>
+    <span className={`inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-ink px-2.5 py-0.5 text-sm font-semibold ${TONE_BG[tone]}`}>
       <span aria-hidden>{glyph}</span>
       {children}
     </span>
@@ -37,8 +37,12 @@ export function OutcomeChip({ outcome, locale }: { outcome: Outcome; locale: Loc
   );
 }
 
+/** Alfa Slab has no Devanagari or Kannada glyphs, and letter-spacing breaks Indic conjuncts: both apply to English only. */
+export const DISPLAY = "font-display [&:lang(hi)]:font-sans [&:lang(hi)]:font-bold [&:lang(kn)]:font-sans [&:lang(kn)]:font-bold";
+export const EYEBROW = "text-sm font-semibold text-ink-2 [&:lang(en)]:uppercase [&:lang(en)]:tracking-[0.14em]";
+
 export function Eyebrow({ children }: { children: ReactNode }) {
-  return <p className="text-sm font-semibold tracking-[0.14em] text-ink-2 uppercase">{children}</p>;
+  return <p className={EYEBROW}>{children}</p>;
 }
 
 export function SectionTitle({ children }: { children: ReactNode }) {
@@ -47,6 +51,9 @@ export function SectionTitle({ children }: { children: ReactNode }) {
 
 export const fmtDate = (iso: string, locale: Locale, withTime = true) =>
   new Date(iso).toLocaleString(`${locale}-IN`, withTime ? { dateStyle: "medium", timeStyle: "short" } : { dateStyle: "medium" });
+/** Day, month and time, no year: for event lists. */
+export const fmtShort = (iso: string, locale: Locale) =>
+  new Date(iso).toLocaleString(`${locale}-IN`, { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
 
 export const shortId = (id: string) => id.slice(0, 8);
 
@@ -54,22 +61,24 @@ const prov = (locale: Locale, p: Provenance) => <ProvenanceBadge provenance={p} 
 
 // ── Verdict ────────────────────────────────────────────────────────────────
 
-export function VerdictBlock({ payload, locale }: { payload: RecordPayload; locale: Locale }) {
+/** The one bold element. `untrusted` (tampered record): no rays, no colour plate, and the eyebrow says it is unverified. */
+export function VerdictBlock({ payload, locale, untrusted }: { payload: RecordPayload; locale: Locale; untrusted?: boolean }) {
   const v = payload.verdict;
   const s = OUTCOME_STYLE[v.outcome];
   const d = payload.declaration;
-  const plate = { "--plate": s.base } as CSSProperties;
+  const base = untrusted ? "var(--color-ink-2)" : s.base;
+  const plate = { "--plate": base } as CSSProperties;
   return (
-    <Card plate={s.base}>
+    <Card plate={base}>
       <div className="flex flex-col items-center gap-4 text-center sm:flex-row sm:text-left">
-        <div className="rays grid size-36 shrink-0 place-items-center print:size-24" style={plate}>
-          <Medallion size={84} plate={s.base} className="pop">
+        <div className={`grid size-[144px] shrink-0 place-items-center print:size-24 ${untrusted ? "" : "rays"}`} style={plate}>
+          <Medallion size={84} plate={base} className={untrusted ? "opacity-60" : "pop"}>
             {s.glyph}
           </Medallion>
         </div>
         <div className="min-w-0">
-          <Eyebrow>{t(locale, "lender.rec.verdict")}</Eyebrow>
-          <h2 className="stamp plate-text font-display text-[clamp(1.75rem,7vw,2.25rem)] leading-tight break-words" style={plate}>
+          <Eyebrow>{t(locale, untrusted ? "lender.rec.verdictUntrusted" : "lender.rec.verdict")}</Eyebrow>
+          <h2 className={`${untrusted ? "" : "stamp plate-text"} ${DISPLAY} text-[length:min(2.25rem,9vw)] leading-tight [overflow-wrap:anywhere]`} style={plate}>
             {t(locale, `outcome.${v.outcome}`)}
           </h2>
           <p className="mt-1 text-ink-2">{t(locale, `outcome.${v.outcome}.meaning`)}</p>
@@ -107,24 +116,28 @@ export function VerdictBlock({ payload, locale }: { payload: RecordPayload; loca
 
 // ── Readings ───────────────────────────────────────────────────────────────
 
+/** One reading: label, value, provenance. A wrapping row, not a table: at 360 px and 200 % text the value drops under its label. */
 function Row({ label, at, value, sub, p, locale }: { label: string; at?: string; value: ReactNode; sub?: ReactNode; p: Provenance; locale: Locale }) {
   return (
-    <tr className="border-t-[1.5px] border-ink/15 align-top first:border-t-0">
-      <th scope="row" className="py-2 pr-3 text-left font-medium">
+    <div className="flex flex-wrap items-start gap-x-3 gap-y-1 border-t-[1.5px] border-ink/15 py-2 first:border-t-0">
+      <dt className="min-w-0 flex-1 basis-[120px] font-medium">
         {label}
         {at && <span className="block text-sm text-ink-2">{fmtDate(at, locale)}</span>}
-      </th>
-      <td className="tnum py-2 text-right font-semibold">
+      </dt>
+      <dd className="tnum ml-auto text-right font-semibold">
         {value}
         {sub && <span className="block text-sm font-medium text-ink-2">{sub}</span>}
         <span className="mt-1 block sm:hidden">{prov(locale, p)}</span>
-      </td>
-      <td className="hidden py-2 pl-3 text-right sm:table-cell">{prov(locale, p)}</td>
-    </tr>
+      </dd>
+      <dd className="hidden w-[9.5rem] text-right sm:block">{prov(locale, p)}</dd>
+    </div>
   );
 }
 
-const reading = (r: Reading, digits: number, unit: string) => `${num(r.value, digits)} ${unit}`;
+// Numbers keep their unit (no-break space) and ranges never split at the dash (word joiners); a long range may still wrap before its unit.
+const NB = "\u00a0";
+const range = (a: string, b: string) => `${a}\u2060–\u2060${b}`;
+const reading = (r: Reading, digits: number, unit: string) => `${num(r.value, digits)}${NB}${unit}`;
 
 export function ReadingsTable({ payload, locale }: { payload: RecordPayload; locale: Locale }) {
   const m = payload.measurement;
@@ -133,28 +146,20 @@ export function ReadingsTable({ payload, locale }: { payload: RecordPayload; loc
   return (
     <Card>
       <SectionTitle>{L("readings")}</SectionTitle>
-      <table className="w-full border-collapse">
-        <thead className="sr-only">
-          <tr>
-            <th>{L("col.item")}</th>
-            <th>{L("col.value")}</th>
-            <th>{L("col.source")}</th>
-          </tr>
-        </thead>
-        <tbody>
+      <dl>
           <Row label={L("weightAir")} at={m.weightAir.at} value={reading(m.weightAir, 2, "g")} p={m.weightAir.provenance} locale={locale} />
           <Row label={L("weightWater")} at={m.weightWater.at} value={reading(m.weightWater, 2, "g")} p={m.weightWater.provenance} locale={locale} />
           <Row label={L("waterTemp")} value={reading(m.waterTempC, 1, "°C")} p={m.waterTempC.provenance} locale={locale} />
           <Row
             label={L("density")}
-            value={`${num(v.density.low, 2)}–${num(v.density.high, 2)} g/cm³`}
+            value={`${range(num(v.density.low, 2), num(v.density.high, 2))} g/cm³`}
             sub={t(locale, "lender.rec.densityCentre", { value: num(v.density.value, 3) })}
             p="computed"
             locale={locale}
           />
           <Row
             label={L("karatRange")}
-            value={v.karatRange ? `${num(v.karatRange.low, 1)}–${num(v.karatRange.high, 1)} K` : L("karatNone")}
+            value={v.karatRange ? `${range(num(v.karatRange.low, 1), num(v.karatRange.high, 1))}${NB}K` : L("karatNone")}
             p="computed"
             locale={locale}
           />
@@ -167,8 +172,7 @@ export function ReadingsTable({ payload, locale }: { payload: RecordPayload; loc
             </>
           )}
           <Row label={L("scaleRes")} value={`${num(m.scaleResolutionG, 2)} g`} p="assumed" locale={locale} />
-        </tbody>
-      </table>
+      </dl>
       <p className="mt-3 text-sm text-ink-2">{t(locale, "lender.rec.engine", { v: v.engineVersion })}</p>
     </Card>
   );
@@ -182,17 +186,15 @@ export function ValuationTable({ payload, locale }: { payload: RecordPayload; lo
   return (
     <Card>
       <SectionTitle>{L("valuation")}</SectionTitle>
-      <table className="w-full border-collapse">
-        <tbody>
+      <dl>
           <Row label={L("rate")} at={val.ratePerGram24k.at} value={`${inr(val.ratePerGram24k.value)} /g`} p={val.ratePerGram24k.provenance} locale={locale} />
           <Row label={L("netWeight")} value={`${num(val.netWeightG, 2)} g`} p="computed" locale={locale} />
-          <Row label={L("purity")} value={`${num(val.purityLow * 100, 1)}–${num(val.purityHigh * 100, 1)} %`} p="computed" locale={locale} />
+          <Row label={L("purity")} value={`${range(num(val.purityLow * 100, 1), num(val.purityHigh * 100, 1))}${NB}%`} p="computed" locale={locale} />
           {val.deductions.map((d, i) => (
             <Row key={i} label={d.label} value={`− ${inr(d.amountINR)}`} p="typed" locale={locale} />
           ))}
-          <Row label={L("value")} value={`${inr(val.valueLowINR)} – ${inr(val.valueHighINR)}`} p="computed" locale={locale} />
-        </tbody>
-      </table>
+          <Row label={L("value")} value={`${inr(val.valueLowINR)} –${NB}${inr(val.valueHighINR)}`} p="computed" locale={locale} />
+      </dl>
       <p className="mt-3 text-sm text-ink-2">{L("valuationNote")}</p>
     </Card>
   );
@@ -203,12 +205,12 @@ export function ValuationTable({ payload, locale }: { payload: RecordPayload; lo
 export function PhotoFigure({ caption, state, empty }: { caption: string; state?: PhotoState | { status: "ok"; url: string }; empty?: string }) {
   return (
     <figure className="min-w-0">
-      <div className="grid aspect-square place-items-center overflow-hidden rounded-sm border-2 border-ink bg-sand p-2 text-center text-sm text-ink">
+      <div className="grid aspect-square place-items-center overflow-hidden rounded-sm border-2 border-ink bg-sand text-center text-sm text-ink">
         {state?.status === "ok" ? (
           // eslint-disable-next-line @next/next/no-img-element -- blob: URL of a photo decrypted in the browser
           <img src={state.url} alt={caption} className="size-full object-cover" />
         ) : (
-          <span>{empty}</span>
+          <span className="p-2">{empty}</span>
         )}
       </div>
       <figcaption className="mt-1 text-sm text-ink-2">{caption}</figcaption>
@@ -274,11 +276,11 @@ export function SealPanel({ seal, versions, locale }: { seal: Seal; versions: Ch
   ];
   return (
     <Card tint={s.tint} plate={s.plate}>
-      <div role="status" className="flex items-start gap-3">
-        <span aria-hidden className="grid size-11 shrink-0 place-items-center rounded-full border-[2.5px] border-ink bg-cream text-xl font-bold">
+      <div role="status" className="flex flex-wrap items-start gap-3">
+        <span aria-hidden className="grid size-[44px] shrink-0 place-items-center rounded-full border-[2.5px] border-ink bg-cream text-[22px] font-bold">
           {s.glyph}
         </span>
-        <div className="min-w-0">
+        <div className="min-w-0 flex-1 basis-[180px]">
           <h2 className="text-[1.375rem] leading-tight font-bold">{L(`seal.${seal}`)}</h2>
           <p className="mt-1">{L(`seal.${seal}.body`)}</p>
         </div>

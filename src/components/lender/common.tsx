@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useEffect, useId, useState, useSyncExternalStore, type ReactNode } from "react";
 import { Card } from "@/components/ui";
 import type { Locale, Operator } from "@/lib/types";
+import { DISPLAY } from "@/components/record/parts";
 import { parseRecordLink } from "@/components/record/verify";
 import { assessQuality, getOperator, Shell, t, useLocale } from "./deps";
 
@@ -52,7 +53,7 @@ export function LenderPage({ children }: { children: (s: Session, locale: Locale
 export function PageTitle({ title, sub }: { title: string; sub?: string }) {
   return (
     <div className="mb-5">
-      <h1 className="font-display text-[1.75rem] leading-tight">{title}</h1>
+      <h1 className={`${DISPLAY} text-[1.75rem] leading-tight`}>{title}</h1>
       {sub && <p className="mt-1 text-ink-2">{sub}</p>}
     </div>
   );

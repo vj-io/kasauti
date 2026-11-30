@@ -33,7 +33,7 @@ export function RecordPage({ id }: { id: string }) {
             {L("title")} <span className="tnum font-mono text-[1rem] font-medium text-ink-2">{id}</span>
           </h1>
         </div>
-        <div className="flex items-center gap-2 print:hidden">
+        <div className="flex flex-wrap items-center gap-2 print:hidden">
           <label>
             <span className="sr-only">{t(locale, "lender.lang")}</span>
             <select value={locale} onChange={(e) => setLocale(e.target.value as Locale)} className="min-h-12 rounded-sm border-2 border-ink bg-cream px-2 font-semibold">
@@ -80,7 +80,7 @@ export function RecordPage({ id }: { id: string }) {
             )}
             <div className="grid gap-5 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] print:block print:space-y-3">
               <div className="space-y-5 print:space-y-3">
-                <VerdictBlock payload={payload} locale={locale} />
+                <VerdictBlock payload={payload} locale={locale} untrusted={state.seal === "tampered"} />
                 <ReadingsTable payload={payload} locale={locale} />
                 <ValuationTable payload={payload} locale={locale} />
               </div>
@@ -115,22 +115,21 @@ function Versions({ versions, shown, onShow, locale }: { versions: import("./ver
           const p = v.record.payload;
           const ok = v.device && v.chain && v.server !== false;
           return (
-            <li key={p.version} className="flex flex-wrap items-center gap-x-3 gap-y-1 py-2">
-              <div className="mr-auto min-w-0">
-                <p className="font-semibold">
-                  {L("versionN", { n: p.version })}
-                  {i === 0 && <span className="ml-2 text-sm text-ink-2">{L("latest")}</span>}
-                </p>
-                <p className="text-sm text-ink-2">
-                  {fmtDate(p.createdAt, locale)} · <span className="tnum font-mono">{v.record.payloadHash.slice(0, 12)}</span>
-                </p>
-                {p.note && <p className="text-sm">{p.note}</p>}
-              </div>
+            <li key={p.version} className="py-2">
+              <p className="font-semibold">
+                {L("versionN", { n: p.version })}
+                {i === 0 && <span className="ml-2 text-sm text-ink-2">{L("latest")}</span>}
+              </p>
+              <p className="text-sm text-ink-2">
+                {fmtDate(p.createdAt, locale)} · <span className="tnum font-mono">{v.record.payloadHash.slice(0, 12)}</span>
+              </p>
+              {p.note && <p className="text-sm">{p.note}</p>}
+              <div className="mt-1 flex flex-wrap items-center gap-2">
               <OutcomeChip outcome={p.verdict.outcome} locale={locale} />
               <Chip tone={ok ? (v.server === null ? "neutral" : "consistent") : "not_gold"} glyph={ok ? (v.server === null ? "◌" : "✓") : "✕"}>
-                {ok ? (v.server === null ? L("check.none") : L("check.ok")) : L("check.fail")}
+                {ok ? (v.server === null ? L("sig.pending") : L("sig.ok")) : L("sig.fail")}
               </Chip>
-              <span className="print:hidden">
+              <span className="ml-auto print:hidden">
                 {p.version === shown ? (
                   <span className="inline-flex min-h-12 items-center px-2 text-sm font-semibold text-ink-2">{L("showing")}</span>
                 ) : (
@@ -139,6 +138,7 @@ function Versions({ versions, shown, onShow, locale }: { versions: import("./ver
                   </button>
                 )}
               </span>
+              </div>
             </li>
           );
         })}
@@ -155,9 +155,9 @@ function QrCard({ hasKey, locale }: { hasKey: boolean; locale: Locale }) {
   const L = (k: string) => t(locale, `lender.rec.${k}`);
   return (
     <Card>
-      <div className="flex items-center gap-4">
-        <div className="size-32 shrink-0 print:size-28" role="img" aria-label={L("qr")} dangerouslySetInnerHTML={{ __html: svg }} />
-        <div>
+      <div className="flex flex-wrap items-center gap-4">
+        <div className="size-[128px] shrink-0 print:size-[104px]" role="img" aria-label={L("qr")} dangerouslySetInnerHTML={{ __html: svg }} />
+        <div className="min-w-0 flex-1 basis-[160px]">
           <p className="font-semibold">{L("qr")}</p>
           <p className="mt-1 text-sm text-ink-2">{L(hasKey ? "qrKey" : "qrNoKey")}</p>
         </div>

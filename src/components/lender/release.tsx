@@ -234,11 +234,11 @@ function ReleaseResultView({
       <StepHeader step={3} of={3} title={L("step3")} ofLabel={t(locale, "lender.stepOf")} />
       <Card tint={tone.tint} plate={tone.plate}>
         <div role="status" className="flex items-start gap-3">
-          <span aria-hidden className="grid size-12 shrink-0 place-items-center rounded-full border-[2.5px] border-ink bg-cream text-2xl font-bold">
+          <span aria-hidden className="grid size-[48px] shrink-0 place-items-center rounded-full border-[2.5px] border-ink bg-cream text-[24px] font-bold">
             {tone.glyph}
           </span>
           <div className="min-w-0">
-            <h1 className="font-display text-[1.625rem] leading-tight break-words">{L(result.pass ? "pass" : "fail")}</h1>
+            <h1 className="text-[1.5rem] leading-tight font-bold break-words">{L(result.pass ? "pass" : "fail")}</h1>
             <p className="mt-1">{L(result.pass ? "pass.body" : "fail.body")}</p>
           </div>
         </div>

@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { Card } from "@/components/ui";
 import { num } from "@/lib/i18n";
 import type { CheckEvent, Locale, Outcome } from "@/lib/types";
-import { Chip, fmtDate, OutcomeChip, shortId, type Tone } from "@/components/record/parts";
+import { Chip, fmtShort, OutcomeChip, shortId, type Tone } from "@/components/record/parts";
 import { api, errText, LenderPage, Notice, PageTitle, type Session } from "./common";
 import { t } from "./deps";
 
@@ -108,8 +108,8 @@ function BranchTable({ rows, locale }: { rows: BranchRow[]; locale: Locale }) {
       <Count key="r" n={r.releaseFailures} tone="not_gold" glyph="✕" />,
     ];
     return (
-      <tr key={r.branch} className={`border-t-[1.5px] border-ink/15 max-md:block max-md:py-2 ${foot ? "border-t-[2.5px] border-ink font-bold" : ""}`}>
-        <th scope="row" className="py-2 pr-3 text-left font-semibold max-md:block max-md:text-lg">
+      <tr key={r.branch} className={`border-t-[1.5px] border-ink/15 max-md:grid max-md:grid-cols-2 max-md:gap-x-6 max-md:py-2 ${foot ? "border-t-[2.5px] border-ink font-bold" : ""}`}>
+        <th scope="row" className="py-2 pr-3 text-left font-semibold max-md:col-span-2 max-md:text-lg">
           {r.branch}
         </th>
         {cells.map((c, i) => (
@@ -197,7 +197,7 @@ function EventsTable({ events, locale }: { events: CheckEvent[]; locale: Locale 
           <tbody className="max-md:block">
             {events.map((e) => (
               <tr key={e.id} className="border-t-[1.5px] border-ink/15 max-md:grid max-md:grid-cols-[1fr_auto] max-md:gap-x-3 max-md:py-2">
-                <td className="py-2 pr-3 text-ink-2 max-md:col-span-2 max-md:py-0 max-md:text-sm">{fmtDate(e.createdAt, locale)}</td>
+                <td className="py-2 pr-3 whitespace-nowrap text-ink-2 max-md:col-span-2 max-md:py-0 max-md:text-sm">{fmtShort(e.createdAt, locale)}</td>
                 <td className="py-2 pr-3 font-semibold max-md:py-0">{t(locale, `lender.kind.${e.kind}`)}</td>
                 <td className="tnum py-2 pr-3 font-mono max-md:row-start-3 max-md:py-0">
                   {e.recordId ? (
@@ -208,7 +208,7 @@ function EventsTable({ events, locale }: { events: CheckEvent[]; locale: Locale 
                     "–"
                   )}
                 </td>
-                <td className="tnum py-2 pr-3 text-right max-md:row-start-3 max-md:py-0">{e.pieceWeightG !== undefined ? `${num(e.pieceWeightG, 2)} g` : "–"}</td>
+                <td className="tnum py-2 pr-3 text-right max-md:row-start-3 max-md:py-0">{e.pieceWeightG !== undefined ? `${num(e.pieceWeightG, 2)}\u00a0g` : "–"}</td>
                 <td className="py-2 text-right max-md:col-start-2 max-md:row-start-2 max-md:py-0">
                   <ResultChip e={e} locale={locale} />
                 </td>
