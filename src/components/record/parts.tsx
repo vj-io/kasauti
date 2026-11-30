@@ -124,12 +124,13 @@ function Row({ label, at, value, sub, p, locale }: { label: string; at?: string;
         {label}
         {at && <span className="block text-sm text-ink-2">{fmtDate(at, locale)}</span>}
       </dt>
-      <dd className="tnum ml-auto text-right font-semibold">
-        {value}
-        {sub && <span className="block text-sm font-medium text-ink-2">{sub}</span>}
-        <span className="mt-1 block sm:hidden">{prov(locale, p)}</span>
+      <dd className="ml-auto flex flex-col items-end gap-1 text-right sm:flex-row sm:items-start sm:gap-3 print:flex-row print:items-start print:gap-3">
+        <span className="tnum font-semibold">
+          {value}
+          {sub && <span className="block text-sm font-medium text-ink-2">{sub}</span>}
+        </span>
+        <span className="sm:w-[9.5rem] print:w-[9rem]">{prov(locale, p)}</span>
       </dd>
-      <dd className="hidden w-[9.5rem] text-right sm:block">{prov(locale, p)}</dd>
     </div>
   );
 }
@@ -231,7 +232,7 @@ export function PhotoGrid({ payload, photos, hasKey, locale }: { payload: Record
           {L("photosPrivate")}
         </p>
       ) : (
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 print:grid-cols-4">
           {payload.photos.map((p) => {
             const s = photos[p.id];
             const empty = !s ? L("photoLoading") : s.status === "mismatch" ? L("photoBad") : L("photoFailed");

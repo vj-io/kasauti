@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useId, useState, useSyncExternalStore, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { Card } from "@/components/ui";
 import type { Locale, Operator } from "@/lib/types";
 import { DISPLAY } from "@/components/record/parts";
@@ -18,6 +18,24 @@ export async function api<T>(path: string, token: string | null, body?: unknown)
   const data = await res.json().catch(() => null);
   if (!res.ok) throw new Error((data as { error?: string } | null)?.error ?? `HTTP ${res.status}`);
   return data as T;
+}
+
+/** On a step change (not the first render): scroll to the top and move focus to the new step's heading. */
+export function useStepFocus(step: unknown) {
+  const first = useRef(true);
+  useEffect(() => {
+    if (first.current) {
+      first.current = false;
+      return;
+    }
+    window.scrollTo({ top: 0 });
+    const h = document.querySelector<HTMLElement>("main h1");
+    if (h) {
+      h.tabIndex = -1;
+      h.style.outline = "none";
+      h.focus({ preventScroll: true });
+    }
+  }, [step]);
 }
 
 export const errText = (e: unknown) => (e instanceof Error ? e.message : String(e));

@@ -5,7 +5,7 @@ import { num } from "@/lib/i18n";
 import type { CheckEvent, Locale, MatchResult, RecordPayload } from "@/lib/types";
 import { Chip, closeupOf, fmtDate, OutcomeChip, PhotoFigure, SealPanel, shortId } from "@/components/record/parts";
 import { usePhotos, useRecord } from "@/components/record/use-record";
-import { api, CloseupCapture, errText, LenderPage, Notice, recallKey, RecordPicker, rememberKey, type Capture, type Session } from "./common";
+import { api, CloseupCapture, errText, LenderPage, Notice, recallKey, RecordPicker, rememberKey, useStepFocus, type Capture, type Session } from "./common";
 import { fingerprintClient, t } from "./deps";
 import { releaseOutcome, weightCheck, type ReleaseProblem, type WeightCheck } from "./logic";
 import { BackButton } from "./pledge";
@@ -20,6 +20,7 @@ export function Release() {
 
 function ReleaseFlow({ session, locale }: { session: Session; locale: Locale }) {
   const [pick, setPick] = useState<Pick | null>(null);
+  useStepFocus(pick);
   if (pick) return <ReleaseCheck key={pick.id} pick={pick} session={session} locale={locale} onRestart={() => setPick(null)} />;
   const choose = (p: Pick) => {
     rememberKey(p.id, p.key);
@@ -90,6 +91,7 @@ function ReleaseCheck({ pick, session, locale, onRestart }: { pick: Pick; sessio
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<Result | null>(null);
+  useStepFocus(!!result);
   const latest = state.status === "ready" ? (state.versions[0]?.record.payload ?? null) : null;
   const photos = usePhotos(latest, pick.key ?? null);
   const weightId = useId();

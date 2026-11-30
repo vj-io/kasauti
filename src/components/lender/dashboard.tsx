@@ -73,7 +73,7 @@ function DashboardBody({ session, locale }: { session: Session; locale: Locale }
 }
 
 // Below md the table re-flows into one block per branch; each cell carries its column name.
-const cellLabel = "max-md:flex max-md:justify-between max-md:gap-4 max-md:py-1 max-md:before:font-medium max-md:before:text-ink-2 max-md:before:content-[attr(data-label)]";
+const cellLabel = "max-md:flex max-md:items-center max-md:justify-between max-md:gap-4 max-md:py-1 max-md:before:font-medium max-md:before:text-ink-2 max-md:before:content-[attr(data-label)]";
 
 function Count({ n, tone, glyph }: { n: number; tone?: Tone; glyph?: string }) {
   return tone && n > 0 ? (
@@ -113,7 +113,7 @@ function BranchTable({ rows, locale }: { rows: BranchRow[]; locale: Locale }) {
           {r.branch}
         </th>
         {cells.map((c, i) => (
-          <td key={i} data-label={head[i]} className={`tnum py-2 text-right md:px-2 ${cellLabel}`}>
+          <td key={i} data-label={head[i]} className={`tnum py-2 text-right md:px-2 ${cellLabel} ${i >= cells.length - 2 ? "max-md:col-span-2" : ""}`}>
             {c}
           </td>
         ))}

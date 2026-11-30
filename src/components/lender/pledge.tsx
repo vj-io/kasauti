@@ -6,7 +6,7 @@ import { num } from "@/lib/i18n";
 import type { CheckEvent, Fingerprint, Locale, MatchResult, RecordPayload } from "@/lib/types";
 import { Chip, closeupOf, fmtDate, PhotoFigure, ReadingsTable, SealPanel, shortId, VerdictBlock } from "@/components/record/parts";
 import { usePhotos, useRecord } from "@/components/record/use-record";
-import { api, CloseupCapture, errText, LenderPage, Notice, RecordPicker, rememberKey, type Capture, type Session } from "./common";
+import { api, CloseupCapture, errText, LenderPage, Notice, RecordPicker, rememberKey, useStepFocus, type Capture, type Session } from "./common";
 import { fingerprintClient, t } from "./deps";
 import { pledgeOutcome, type CandidateMatch, type PledgeOutcome } from "./logic";
 
@@ -20,6 +20,7 @@ export function Pledge() {
 
 function PledgeFlow({ session, locale }: { session: Session; locale: Locale }) {
   const [pick, setPick] = useState<Pick | null>(null);
+  useStepFocus(pick);
   if (pick) return <PledgeRecord key={pick.id} pick={pick} session={session} locale={locale} onRestart={() => setPick(null)} />;
   return (
     <div className="max-w-xl">
@@ -53,6 +54,7 @@ function PledgeRecord({ pick, session, locale, onRestart }: { pick: Pick; sessio
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<Result | null>(null);
+  useStepFocus(`${step}${result ? "r" : ""}`);
   const latest = state.status === "ready" ? (state.versions[0]?.record.payload ?? null) : null;
   const photos = usePhotos(latest, pick.key ?? null);
   const L = (k: string, p?: Record<string, string | number>) => t(locale, `lender.pledge.${k}`, p);
