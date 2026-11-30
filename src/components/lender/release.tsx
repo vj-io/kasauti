@@ -201,9 +201,16 @@ function ReleaseCheck({ pick, session, locale, onRestart }: { pick: Pick; sessio
             {L("checking")}
           </p>
         ) : (
-          <button type="button" className="btn w-full" disabled={!capture || !gramsOk} onClick={() => capture && check(latest, capture)}>
-            {L("check")}
-          </button>
+          <div className="space-y-2">
+            <button type="button" className="btn w-full" disabled={!capture || !gramsOk} aria-describedby={`${weightId}-needs`} onClick={() => capture && check(latest, capture)}>
+              {L("check")}
+            </button>
+            {(!capture || !gramsOk) && (
+              <p id={`${weightId}-needs`} className="text-ink-2">
+                {L("needs")}
+              </p>
+            )}
+          </div>
         )}
       </div>
     </div>
