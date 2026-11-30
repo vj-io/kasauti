@@ -3,7 +3,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AppShell } from "@/components/app-shell";
 import { Actions, Choice, Field, Note } from "@/components/jeweller/bits";
-import { newDeviceKey, t } from "@/components/jeweller/deps";
+import { fingerprintClient, newDeviceKey, t } from "@/components/jeweller/deps";
 import { useLocale } from "@/lib/locale-context";
 import { getOperator, saveDeviceKey, saveOperator, syncNow, type LocalOperator } from "@/lib/offline/db";
 import type { Role } from "@/lib/types";
@@ -24,6 +24,9 @@ export function Onboard() {
   const [orgs, setOrgs] = useState<Org[]>([]);
 
   useEffect(() => {
+    // Setting up the phone is the one visit sure to be online: fetch the fingerprint engine now
+    // (the service worker keeps it), so the first test can run with no network.
+    fingerprintClient.warmUp().catch(() => {});
     fetch("/api/orgs", { cache: "no-store" })
       .then((r) => (r.ok ? r.json() : null))
       .then((j: { orgs?: Org[] } | null) => setOrgs(j?.orgs ?? []))
