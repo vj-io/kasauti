@@ -3,10 +3,11 @@
 //
 // GATT contract (must match firmware/kasauti-probe/kasauti-probe.ino):
 //   service  6f1a0001-4b61-7361-7574-692d70726f62
-//   0002     notify, UTF-8 JSON, one object per notification:
+//   0002     notify + read, UTF-8 JSON, one object per notification:
 //              reading {"s":surfaceIndex,"d":depthIndex,"f":0|1,"t":msSinceBoot,"c":msSinceBootAtCalibration}
-//              status  {"cal":"air"|"place_brass"|"place_cu"|"ok"|"fail","why"?:string}
-//            readings stream (~5 Hz) only while the probe is calibrated.
+//              status  {"cal":"air"|"place_brass"|"remove"|"place_cu"|"ok"|"fail","why"?:string}
+//            readings stream (~5 Hz) only while the probe is calibrated. A notification cut short by
+//            a 23-byte ATT MTU (older Android) is re-read in full with a long read.
 //   0003     write, UTF-8 command "cal": recalibrate (air, brass coupon, copper coupon).
 import type { ProbeReading } from "@/lib/types";
 import type { ProbeSource } from "./index";
@@ -60,6 +61,7 @@ export function summarise(burst: ReadingPacket[], nowMs: number, deviceId: strin
 // Minimal Web Bluetooth shapes (TypeScript's DOM lib does not ship them).
 interface BtChar extends EventTarget {
   value?: DataView;
+  readValue(): Promise<DataView>;
   startNotifications(): Promise<BtChar>;
   writeValue(v: BufferSource): Promise<void>;
 }
@@ -85,8 +87,9 @@ export async function connectBleProbe(opts: { onCal?: (status: string) => void }
   const command = await service.getCharacteristic(PROBE_UUIDS.command);
 
   const listeners = new Set<(p: Packet) => void>();
-  notify.addEventListener("characteristicvaluechanged", () => {
-    const p = parsePacket(new TextDecoder().decode(notify.value));
+  notify.addEventListener("characteristicvaluechanged", async () => {
+    const dec = (v?: DataView) => new TextDecoder().decode(v);
+    const p = parsePacket(dec(notify.value)) ?? parsePacket(dec(await notify.readValue().catch(() => undefined)));
     if (!p) return;
     if (p.kind === "cal") opts.onCal?.(p.status);
     for (const l of listeners) l(p);
