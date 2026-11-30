@@ -76,6 +76,26 @@ body:lang(kn) {
   line-height: 1.6;
 }
 
+/* Indic scripts: the display face has no Devanagari/Kannada glyphs, and tracking or
+   uppercase breaks conjuncts. */
+:lang(hi) .font-display,
+:lang(kn) .font-display {
+  font-family: var(--font-sans);
+  font-weight: 700;
+}
+:lang(hi) .uppercase,
+:lang(kn) .uppercase {
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 3px;
+}
+
+/* Component classes sit in the components layer so Tailwind utilities can override them. */
+@layer components {
 /* Numbers never shift while they update. */
 .tnum {
   font-variant-numeric: tabular-nums;
@@ -124,10 +144,6 @@ body:lang(kn) {
   background: var(--color-cream);
   color: var(--color-ink);
 }
-:focus-visible {
-  outline: 3px solid var(--color-ink);
-  outline-offset: 3px;
-}
 
 /* Sunburst behind the verdict medallion only. */
 .rays {
@@ -137,6 +153,7 @@ body:lang(kn) {
     transparent 6deg 12deg
   );
   border-radius: 9999px;
+}
 }
 
 /* Resting CSS is the final state; motion only when the user allows it. */
