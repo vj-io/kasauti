@@ -123,13 +123,13 @@ export function decide(m: Measurement, d: Declaration): Verdict {
     (probe.surfaceIndex >= PROBE_MODEL.goldSurfaceLowIndex && probe.surfaceIndex <= PROBE_MODEL.goldSurfaceHighIndex);
   const mismatch = !!probe && Math.abs(probe.depthIndex - probe.surfaceIndex) > PROBE_MODEL.depthMismatchIndex;
   if (probe) {
-    const window = {
+    const surfaceParams = {
       surfaceIndex: r2(probe.surfaceIndex),
       goldSurfaceLowIndex: PROBE_MODEL.goldSurfaceLowIndex,
       goldSurfaceHighIndex: PROBE_MODEL.goldSurfaceHighIndex,
     };
-    if (surfaceGold) add("probe_surface_gold", 0.4, window);
-    else add("probe_surface_not_gold", 0.85, window);
+    if (surfaceGold) add("probe_surface_gold", 0.4, surfaceParams);
+    else add("probe_surface_not_gold", 0.85, surfaceParams);
     if (mismatch) add("probe_depth_mismatch", 0.6, { surfaceIndex: r2(probe.surfaceIndex), depthIndex: r2(probe.depthIndex) });
     if (probe.ferromagnetic) add("probe_ferromagnetic", 0.9);
     if (probe.provenance === "simulated") add("probe_simulated", 0.2);
