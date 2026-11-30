@@ -39,6 +39,8 @@ type Piece = { id: string; op: Op; profile: ProbeProfile; karat: Karat; pieceTyp
 const PIECES: Piece[] = [
   { id: "demo-ring-22k-genuine", op: OPS[0], profile: "genuine22", karat: 22, pieceType: "ring", hollow: false, airG: 8.46, rho: 17.85, texture: 101, registry: true, rate: 7400 },
   { id: "demo-chain-plated-brass", op: OPS[0], profile: "plated_brass", karat: 22, pieceType: "chain", hollow: false, airG: 15.2, rho: 8.5, texture: 102, registry: false },
+  // Too light for a confident call: the engine abstains and names the leading and runner-up outcomes.
+  { id: "demo-ring-22k-too-light", op: OPS[0], profile: "genuine22", karat: 22, pieceType: "ring", hollow: false, airG: 1.6, rho: 17.73, texture: 106, registry: false },
   { id: "demo-bangle-hollow-22k", op: OPS[0], profile: "hollow22", karat: 22, pieceType: "bangle", hollow: true, airG: 21.6, rho: 12.9, texture: 103, registry: false },
   { id: "demo-coin-tungsten-core", op: OPS[1], profile: "tungsten_core", karat: 24, pieceType: "coin", hollow: false, airG: 10.02, rho: 19.3, texture: 104, registry: false },
   { id: "demo-pendant-18k-genuine", op: OPS[1], profile: "genuine18", karat: 18, pieceType: "pendant", hollow: false, airG: 6.38, rho: 15.45, texture: 105, registry: true },

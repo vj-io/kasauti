@@ -147,9 +147,19 @@ export function ReadingsTable({ payload, locale }: { payload: RecordPayload; loc
   // Abstain: the probability of "abstain" means nothing; show what the engine weighed instead.
   const u = v.outcome === "abstain" ? v.reasons.find((r) => r.code === "uncertainty_wide")?.params : undefined;
   const pct = (x: unknown) => Math.round(Number(x) * 100);
+  const simulated = [m.weightAir, m.weightWater, m.waterTempC].some((r) => r.provenance === "simulated") || m.probe?.provenance === "simulated";
   return (
     <Card>
       <SectionTitle>{L("readings")}</SectionTitle>
+      {simulated && (
+        <p className="mb-3 rounded-sm border-2 border-ink bg-sand p-2">
+          <span className="mr-2 font-bold tracking-[0.08em]">
+            <span aria-hidden>◇ </span>
+            {t(locale, "j.simulated")}
+          </span>
+          {t(locale, "j.verdict.simulatedNote")}
+        </p>
+      )}
       <dl>
           <Row label={L("weightAir")} at={m.weightAir.at} value={reading(m.weightAir, 2, "g")} p={m.weightAir.provenance} locale={locale} />
           <Row label={L("weightWater")} at={m.weightWater.at} value={reading(m.weightWater, 2, "g")} p={m.weightWater.provenance} locale={locale} />

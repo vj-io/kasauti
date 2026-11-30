@@ -66,7 +66,7 @@ export function Shell({ children }: { children: ReactNode }) {
   const path = usePathname();
   return (
     <AppShell tab="lender">
-      <nav aria-label={t(locale, "lender.nav.label")} className="mb-5 grid grid-cols-4 gap-1 rounded-md border-[2.5px] border-ink bg-cream p-1 print:hidden">
+      <nav aria-label={t(locale, "lender.nav.label")} className="mb-5 flex flex-wrap gap-1 rounded-md border-[2.5px] border-ink bg-cream p-1 print:hidden">
         {LENDER_TABS.map((x) => {
           const on = path === x.href;
           return (
@@ -74,7 +74,7 @@ export function Shell({ children }: { children: ReactNode }) {
               key={x.href}
               href={x.href}
               aria-current={on ? "page" : undefined}
-              className={`flex min-h-12 min-w-0 items-center justify-center rounded-sm px-1 text-center text-[15px] leading-tight font-semibold [overflow-wrap:anywhere] ${on ? "bg-ink text-cream" : "text-ink"}`}
+              className={`flex min-h-12 flex-auto items-center justify-center rounded-sm px-2 text-center text-[15px] leading-tight font-semibold ${on ? "bg-ink text-cream" : "text-ink"}`}
             >
               {t(locale, x.key)}
             </Link>
