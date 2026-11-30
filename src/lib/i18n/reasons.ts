@@ -4,7 +4,8 @@
 // lists them and src/lib/i18n/dicts.test.ts fails if a template uses any other name.
 // Render reasons with reasonText(), not t() directly: it localises params that hold an Outcome code.
 import type { Locale, Reason } from "@/lib/types";
-import { t, type Dicts } from "./index";
+import { common } from "./common";
+import type { Dicts } from "./index"; // type only: a runtime import of ./index would be a cycle (index imports this file)
 
 type Code = Reason["code"];
 const DENSITY = ["densityGcm3", "densityLowGcm3", "densityHighGcm3", "rangeLowGcm3", "rangeHighGcm3", "baseLowGcm3", "baseHighGcm3", "declaredKarat"];
@@ -33,8 +34,14 @@ const OUTCOME_PARAMS = ["leadingOutcome", "runnerUpOutcome"];
 /** One reason as text in the locale; Outcome-code params become localised outcome names. */
 export function reasonText(locale: Locale, r: Pick<Reason, "code" | "params">): string {
   const params = { ...r.params };
-  for (const k of OUTCOME_PARAMS) if (typeof params[k] === "string") params[k] = t(locale, `outcome.${params[k]}`);
-  return t(locale, `reason.${r.code}`, params);
+  for (const k of OUTCOME_PARAMS) {
+    const key = `outcome.${params[k]}`;
+    if (typeof params[k] === "string") params[k] = common[locale][key] ?? common.en[key] ?? params[k];
+  }
+  const key = `reason.${r.code}`;
+  let s = reasons[locale][key] ?? reasons.en[key] ?? key; // same fallback and fill as t() in ./index
+  for (const [k, v] of Object.entries(params)) s = s.replaceAll(`{${k}}`, String(v));
+  return s;
 }
 
 export const reasons: Dicts = {
