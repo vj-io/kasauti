@@ -4,7 +4,7 @@
 // Image input uses Lyzr's asset upload + `assets` chat field, which is UNCONFIRMED (lyzr/README.md):
 // if it fails live, this route answers reader_unavailable and nothing else breaks.
 import { callAgent, LyzrError, lyzrReady, uploadAsset } from "@/lib/lyzr/client";
-import { requireOperator } from "@/lib/lyzr/auth-stub"; // integration: "@/lib/server/auth"
+import { requireOperator } from "@/lib/server/auth";
 import { handle, httpError, json } from "@/lib/lyzr/http";
 import { parseScaleReading, SCALE_PROMPT } from "@/lib/lyzr/tasks";
 

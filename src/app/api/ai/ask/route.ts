@@ -2,7 +2,7 @@
 // The copilot routes policy questions to policy-qa (BIS, RBI, Kasauti method knowledge base).
 import { z } from "zod";
 import { callAgent, LyzrError, lyzrReady } from "@/lib/lyzr/client";
-import { requireOperator } from "@/lib/lyzr/auth-stub"; // integration: "@/lib/server/auth"
+import { requireOperator } from "@/lib/server/auth";
 import { handle, json, readJsonBody } from "@/lib/lyzr/http";
 import { askMessage, parseAnswer } from "@/lib/lyzr/tasks";
 

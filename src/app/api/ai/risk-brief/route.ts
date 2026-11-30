@@ -4,7 +4,7 @@
 import { z } from "zod";
 import { t } from "@/lib/i18n";
 import { callAgent, LyzrError, lyzrReady } from "@/lib/lyzr/client";
-import { requireOperator } from "@/lib/lyzr/auth-stub"; // integration: "@/lib/server/auth"
+import { requireOperator } from "@/lib/server/auth";
 import { handle, httpError, json, readJsonBody } from "@/lib/lyzr/http";
 import { acceptBrief, stripPersonal } from "@/lib/lyzr/tasks";
 

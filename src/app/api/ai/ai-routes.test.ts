@@ -8,6 +8,17 @@ import { POST as explain } from "./explain/route";
 import { POST as readScale } from "./read-scale/route";
 import { POST as riskBrief } from "./risk-brief/route";
 
+// Auth itself is tested in src/lib/server/auth.test.ts; here any well-formed bearer is an appraiser.
+vi.mock("@/lib/server/auth", async () => {
+  const { HttpError } = await import("@/lib/server/http");
+  return {
+    requireOperator: async (req: Request) => {
+      if (!/^Bearer [A-Za-z0-9_-]{43}$/.test(req.headers.get("authorization") ?? "")) throw new HttpError(401, "unauthorised");
+      return { id: "op_test", orgId: "org_demo_lender_a", orgName: "Lender A", orgKind: "lender", name: "T", role: "appraiser", devicePubKey: "00" };
+    },
+  };
+});
+
 const TOKEN = "Bearer " + "a".repeat(43);
 const post = (body: unknown, auth = true) =>
   new Request("http://x/api", {
