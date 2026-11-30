@@ -16,6 +16,7 @@ const candidatesRoute = await import("@/app/api/registry/candidates/route");
 const eventsRoute = await import("@/app/api/events/route");
 const dashboardRoute = await import("@/app/api/dashboard/route");
 const healthRoute = await import("@/app/api/health/route");
+const orgsRoute = await import("@/app/api/orgs/route");
 
 type Handler = (req: Request, ctx: { params: Promise<{ id: string }> }) => Promise<Response>;
 
@@ -81,6 +82,35 @@ describe("API flow", () => {
     expect((await register({ orgName: "Lender A — Co-op Bank (demo)", orgKind: "jeweller" })).status).toBe(409);
     expect((await register({ devicePubKey: "nothex" })).status).toBe(400);
     expect((await callJson(operatorsRoute.POST, { raw: "{not json", headers: { "content-type": "application/json" } })).status).toBe(400);
+  });
+
+  it("GET /api/orgs lists org names and kinds for the onboarding picker, nothing else", async () => {
+    const r = await callJson(orgsRoute.GET as unknown as Handler);
+    expect(r.status).toBe(200);
+    const byName = Object.fromEntries((r.body.orgs as { id: string; name: string; kind: string }[]).map((o) => [o.name, o]));
+    expect(byName["Kundanvi Jewels (demo)"]).toEqual({ id: "org_demo_kundanvi", name: "Kundanvi Jewels (demo)", kind: "jeweller" });
+    expect(byName["Lender A — Co-op Bank (demo)"]).toEqual({ id: "org_demo_lender_a", name: "Lender A — Co-op Bank (demo)", kind: "lender" });
+    expect(byName["Lender B — NBFC (demo)"]?.kind).toBe("lender");
+    expect(byName["Sona Jewellers"]?.kind).toBe("jeweller"); // registered above
+    expect(r.body.orgs.every((o: object) => Object.keys(o).sort().join() === "id,kind,name")).toBe(true);
+  });
+
+  it("accepts a valuation whose day's rate is in INR/g", async () => {
+    const payload = payloadFor({
+      recordId: "rec_flow_val1",
+      consent: { at: "2026-12-01T10:00:00.000Z", method: "tap", locale: "en", registry: false }, // keep it out of the candidate tests below
+      valuation: {
+        ratePerGram24k: { value: 7400, unit: "INR/g", provenance: "typed", at: "2026-12-01T10:00:00.000Z" },
+        netWeightG: 12.34,
+        purityLow: 0.875,
+        purityHigh: 0.9167,
+        valueLowINR: 79900,
+        valueHighINR: 83700,
+        deductions: [],
+      },
+    });
+    const r = await callJson(recordsRoute.POST, { token: shop.token, body: signRecord(payload, shopKey.privateKey) });
+    expect(r.status).toBe(201);
   });
 
   it("POST /api/records needs a token and countersigns v1", async () => {
