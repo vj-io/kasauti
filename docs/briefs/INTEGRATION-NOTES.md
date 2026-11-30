@@ -35,3 +35,14 @@ From W4 (AI/i18n/probe):
 - Lyzr unconfirmed until live smoke test (lyzr/README.md: 8 calls, <0.5 credits): assets upload, KB/RAI attachment in features, RAI PII keys.
 - docs/METHOD.md must align with lyzr/knowledge/kasauti-method.md (probe scale; plating invisible to probe).
 - Firmware never flashed; LDC1614 register values from memory: check datasheet.
+
+From W5a (jeweller UI):
+- Swap jeweller deps.ts to real modules; adapters newDeviceKey, signWithStoredKey, encryptForUpload, probe API.
+- shop.orgId "pending:<localId>" before registration: server 403s; re-sign on first sync.
+- Rate Reading used unit "index"; types now has "INR/g".
+- POST /api/records success body: W3 returns the countersigned SignedRecord directly (201); 409 body {error, stored}.
+- Photo PUT: identical re-upload 200, different bytes 409.
+- No "test" CheckEvent posted on issue.
+- /opencv/ not precached; BLE pairing not kept between screens; registration retry no backoff.
+- read-scale returned 409 in W5a worktree (no route) — recheck now route exists.
+- StepHeader needs min-w-0 + wrapping h1 (ui.tsx); layout icons; sw.js no-cache header.
