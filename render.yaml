@@ -6,10 +6,12 @@ services:
     runtime: node
     plan: free
     region: singapore
-    # pnpm ships with Render's native Node runtime. If its version ever disagrees with package.json's
-    # packageManager pin, prefix the build with `corepack enable &&`.
-    buildCommand: pnpm install --frozen-lockfile && pnpm build
-    startCommand: pnpm start
+    # corepack: use the pnpm version pinned in package.json's packageManager.
+    buildCommand: corepack enable && pnpm install --frozen-lockfile && pnpm build
+    # The demo seed is idempotent (fixed ids): demo operators, records and lender events, so a judge
+    # sees a non-empty dashboard and working sample /r/ links. tsx is a devDependency: keep
+    # NODE_ENV unset at build so pnpm installs it.
+    startCommand: pnpm seed:demo && pnpm start
     healthCheckPath: /api/health
     envVars:
       - key: NODE_VERSION
@@ -23,6 +25,9 @@ services:
         sync: false
       - key: LYZR_API_KEY
         sync: false
+      # Credits cap (120 credits total). Never set LYZR_MOCK here.
+      - key: LYZR_MAX_CALLS_PER_DAY
+        value: "100"
 
 databases:
   - name: kasauti-db
