@@ -5,9 +5,9 @@
 //   service  6f1a0001-4b61-7361-7574-692d70726f62
 //   0002     notify, UTF-8 JSON, one object per notification:
 //              reading {"s":surfaceIndex,"d":depthIndex,"f":0|1,"t":msSinceBoot,"c":msSinceBootAtCalibration}
-//              status  {"cal":"air"|"place_cu"|"ok"|"fail","why"?:string}
+//              status  {"cal":"air"|"place_brass"|"place_cu"|"ok"|"fail","why"?:string}
 //            readings stream (~5 Hz) only while the probe is calibrated.
-//   0003     write, UTF-8 command "cal": recalibrate (air, then copper coupon).
+//   0003     write, UTF-8 command "cal": recalibrate (air, brass coupon, copper coupon).
 import type { ProbeReading } from "@/lib/types";
 import type { ProbeSource } from "./index";
 
@@ -16,7 +16,7 @@ export const PROBE_UUIDS = { service: uuid("0001"), reading: uuid("0002"), comma
 
 const BURST = 5;
 const READ_TIMEOUT_MS = 5_000;
-const CAL_TIMEOUT_MS = 90_000; // the operator has to place the copper coupon
+const CAL_TIMEOUT_MS = 120_000; // the operator places two coupons
 
 type ReadingPacket = { kind: "reading"; s: number; d: number; f: boolean; t: number; c: number };
 type Packet = ReadingPacket | { kind: "cal"; status: string; why?: string };
@@ -131,7 +131,7 @@ export async function connectBleProbe(opts: { onCal?: (status: string) => void }
           return p.kind === "cal" && p.status === "ok";
         },
         CAL_TIMEOUT_MS,
-        "Calibration timed out. Place the copper coupon on the tip.",
+        "Calibration timed out. Place each coupon on the tip when asked.",
       );
       await command.writeValue(new TextEncoder().encode("cal"));
       await done;

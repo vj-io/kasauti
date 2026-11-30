@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { parsePacket, summarise } from "./ble";
-import { MATERIALS, PROBE_PROFILES, simulatedProbe, type ProbeProfile } from "./index";
+import { PROBE_PROFILES, PROFILE_VALUES, simulatedProbe, type ProbeProfile } from "./index";
 
 async function readN(profile: ProbeProfile, n = 20, seed = 7) {
   const p = simulatedProbe(profile, seed);
@@ -30,53 +30,55 @@ describe("simulated probe", () => {
     }
   });
 
-  it("material table follows handbook conductivity relative to copper", () => {
-    expect(MATERIALS.gold.index).toBeGreaterThanOrEqual(0.7);
-    expect(MATERIALS.gold.index).toBeLessThanOrEqual(0.75);
-    expect(MATERIALS.brass.index).toBeGreaterThanOrEqual(0.26);
-    expect(MATERIALS.brass.index).toBeLessThanOrEqual(0.28);
-    expect(MATERIALS.silver.index).toBeCloseTo(1.05, 2);
+  it("profiles match the engine's scale (conductivity / copper) within small noise", async () => {
+    for (const profile of PROBE_PROFILES) {
+      const rs = await readN(profile);
+      const want = PROFILE_VALUES[profile];
+      expect([profile, Math.abs(mean(rs.map((r) => r.surfaceIndex)) - want.surface) < 0.005]).toEqual([profile, true]);
+      expect([profile, Math.abs(mean(rs.map((r) => r.depthIndex)) - want.depth) < 0.005]).toEqual([profile, true]);
+    }
+    expect(PROFILE_VALUES.genuine22).toMatchObject({ surface: 0.22, depth: 0.22 });
+    expect(PROFILE_VALUES.genuine18).toMatchObject({ surface: 0.15, depth: 0.15 });
   });
 
-  it("genuine gold reads 0.70–0.75 of copper on surface and depth, not magnetic", async () => {
+  it("genuine gold always lands inside the engine's gold-like window 0.10–0.80, no depth mismatch", async () => {
     for (const profile of ["genuine22", "genuine18"] as const) {
-      for (const r of await readN(profile)) {
-        expect(r.surfaceIndex).toBeGreaterThanOrEqual(0.7);
-        expect(r.surfaceIndex).toBeLessThanOrEqual(0.75);
-        expect(Math.abs(r.depthIndex - r.surfaceIndex)).toBeLessThan(0.05);
-        expect(r.ferromagnetic).toBe(false);
+      for (const seed of [1, 2, 3, 99]) {
+        for (const r of await readN(profile, 50, seed)) {
+          expect(r.surfaceIndex).toBeGreaterThanOrEqual(0.1);
+          expect(r.surfaceIndex).toBeLessThanOrEqual(0.8);
+          expect(Math.abs(r.depthIndex - r.surfaceIndex)).toBeLessThanOrEqual(0.15);
+          expect(r.ferromagnetic).toBe(false);
+        }
       }
     }
   });
 
-  it("plated brass: gold-like surface, depth pulled to brass", async () => {
+  it("plated brass reads as brass on both channels (plating too thin to see)", async () => {
     const rs = await readN("plated_brass");
-    const s = mean(rs.map((r) => r.surfaceIndex));
-    const d = mean(rs.map((r) => r.depthIndex));
-    expect(s).toBeGreaterThan(0.7);
-    expect(Math.abs(d - MATERIALS.brass.index)).toBeLessThan(Math.abs(d - MATERIALS.gold.index));
-    expect(s - d).toBeGreaterThan(0.15);
+    expect(mean(rs.map((r) => r.surfaceIndex))).toBeCloseTo(0.28, 2);
+    expect(rs.every((r) => Math.abs(r.depthIndex - r.surfaceIndex) <= 0.15)).toBe(true);
   });
 
   it("silver core reads deeper than the surface (silver conducts better than gold)", async () => {
     const rs = await readN("silver_core");
-    expect(mean(rs.map((r) => r.depthIndex)) - mean(rs.map((r) => r.surfaceIndex))).toBeGreaterThan(0.15);
-    expect(rs.every((r) => !r.ferromagnetic)).toBe(true);
+    expect(rs.every((r) => r.depthIndex - r.surfaceIndex > 0.15)).toBe(true);
   });
 
   it("tungsten core (W-Ni-Fe binder) is ferromagnetic; no other profile is", async () => {
-    expect(MATERIALS.tungstenNiFe.ferromagnetic).toBe(true);
     for (const profile of PROBE_PROFILES) {
       const rs = await readN(profile, 3);
       expect([profile, rs.every((r) => r.ferromagnetic === (profile === "tungsten_core"))]).toEqual([profile, true]);
     }
+    const w = await readN("tungsten_core");
+    expect(mean(w.map((r) => r.depthIndex))).toBeLessThan(mean(w.map((r) => r.surfaceIndex)));
   });
 
-  it("hollow: same surface as genuine, lower depth index", async () => {
+  it("hollow: same surface as genuine, depth lower by more than the 0.15 mismatch threshold", async () => {
     const g = await readN("genuine22");
     const h = await readN("hollow22");
     expect(Math.abs(mean(h.map((r) => r.surfaceIndex)) - mean(g.map((r) => r.surfaceIndex)))).toBeLessThan(0.01);
-    expect(mean(g.map((r) => r.depthIndex)) - mean(h.map((r) => r.depthIndex))).toBeGreaterThan(0.15);
+    expect(h.every((r) => r.surfaceIndex - r.depthIndex > 0.15)).toBe(true);
   });
 });
 

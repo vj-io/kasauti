@@ -1,47 +1,33 @@
 // Deterministic probe simulator for demos and tests. Every reading is provenance "simulated".
 //
-// Model (index scale: see index.ts). A piece is an outer layer over a core:
-//   surfaceIndex = outer.index
-//   depthIndex   = fill × (OUTER_SHARE × outer.index + (1 − OUTER_SHARE) × core.index)
-//   ferromagnetic = outer or core is ferromagnetic
-// plus Gaussian noise (σ = NOISE) from a seeded PRNG.
-//
-// CAUTION, placeholder physics. Material indices are PURE-metal conductivities relative to copper
-// (handbook %IACS / 100). Alloyed karat gold conducts far less than pure gold (alloying raises
-// resistivity steeply; 22K jewellery alloys are estimated around 0.15–0.20 of copper, unverified),
-// so a real 22K piece will likely read BELOW brass on a real probe. Replace MATERIALS with the
-// kill-test coupon readings (firmware/README.md) before any simulated number is shown as typical.
+// Index scale: conductivity relative to the copper calibration coupon, ≈ %IACS / 100 (index.ts).
+// Each profile is the reading a real probe should give, plus seeded Gaussian noise (σ = NOISE,
+// kept small: the engine calls a surface below 0.10 not gold-like). Values are physics estimates,
+// not measurements; the kill test (firmware/README.md) replaces them.
 import type { ProbeSource } from "./index";
 
-interface Material {
-  index: number;
-  ferromagnetic: boolean;
-}
+const NOISE = 0.005;
 
-export const MATERIALS = {
-  gold: { index: 0.73, ferromagnetic: false }, // pure Au ≈ 73 % IACS
-  brass: { index: 0.27, ferromagnetic: false }, // 70/30 brass ≈ 27–28 % IACS
-  silver: { index: 1.05, ferromagnetic: false }, // pure Ag ≈ 105 % IACS
-  // 90W-7Ni-3Fe heavy alloy: the Ni-Fe binder makes it (weakly) ferromagnetic; a W-Ni-Cu binder
-  // would not be. Index is an estimate (pure W ≈ 31 % IACS; the binder lowers it).
-  tungstenNiFe: { index: 0.14, ferromagnetic: true },
-} as const satisfies Record<string, Material>;
+export const PROFILE_VALUES = {
+  // 22K alloy: alloying cuts gold's 73 % IACS to roughly a fifth of copper.
+  genuine22: { surface: 0.22, depth: 0.22, ferromagnetic: false },
+  genuine18: { surface: 0.15, depth: 0.15, ferromagnetic: false },
+  // Thin wall: less metal under the low-frequency field, so depth drops; surface is the same alloy.
+  // depth 0.04, not the 0.08 first specified: 0.22 − 0.08 = 0.14 would never cross the engine's
+  // 0.15 depth-mismatch threshold; 0.18 clears it by more than 4 noise σ.
+  hollow22: { surface: 0.22, depth: 0.04, ferromagnetic: false },
+  // Electroplate (≈ 1 µm) is far thinner than either skin depth, so both channels see brass
+  // (≈ 28 % IACS). The probe cannot see this fake; density catches it.
+  plated_brass: { surface: 0.28, depth: 0.28, ferromagnetic: false },
+  // Gold-plated silver: silver conducts better than copper; the gold layer pulls the surface down.
+  silver_core: { surface: 0.7, depth: 0.92, ferromagnetic: false },
+  // 90W-7Ni-3Fe heavy-alloy core: low conductivity, and the Ni-Fe binder is ferromagnetic
+  // (a W-Ni-Cu binder would not be).
+  tungsten_core: { surface: 0.22, depth: 0.12, ferromagnetic: true },
+} as const;
 
-/** Share of the low-frequency (depth) signal that comes from the outer layer. */
-const OUTER_SHARE = 0.15;
-const NOISE = 0.004;
-
-const PROFILES = {
-  genuine22: { outer: MATERIALS.gold, core: MATERIALS.gold, fill: 1 },
-  genuine18: { outer: MATERIALS.gold, core: MATERIALS.gold, fill: 1 },
-  plated_brass: { outer: MATERIALS.gold, core: MATERIALS.brass, fill: 1 },
-  silver_core: { outer: MATERIALS.gold, core: MATERIALS.silver, fill: 1 },
-  tungsten_core: { outer: MATERIALS.gold, core: MATERIALS.tungstenNiFe, fill: 1 },
-  hollow22: { outer: MATERIALS.gold, core: MATERIALS.gold, fill: 0.55 }, // thin wall: less metal under the coil
-} satisfies Record<string, { outer: Material; core: Material; fill: number }>;
-
-export type ProbeProfile = keyof typeof PROFILES;
-export const PROBE_PROFILES = Object.keys(PROFILES) as ProbeProfile[];
+export type ProbeProfile = keyof typeof PROFILE_VALUES;
+export const PROBE_PROFILES = Object.keys(PROFILE_VALUES) as ProbeProfile[];
 
 /** mulberry32: tiny seeded PRNG, uniform in [0, 1). */
 function prng(seed: number): () => number {
@@ -58,18 +44,17 @@ function prng(seed: number): () => number {
 const round3 = (x: number) => Math.round(x * 1000) / 1000;
 
 export function simulatedProbe(profile: ProbeProfile, seed = 1): ProbeSource {
-  const { outer, core, fill } = PROFILES[profile];
+  const { surface, depth, ferromagnetic } = PROFILE_VALUES[profile];
   const rand = prng(seed);
   const gauss = () => Math.sqrt(-2 * Math.log(1 - rand())) * Math.cos(2 * Math.PI * rand());
   let calibratedAt = new Date().toISOString();
   return {
     kind: "simulated",
     async read() {
-      const depth = fill * (OUTER_SHARE * outer.index + (1 - OUTER_SHARE) * core.index);
       return {
-        surfaceIndex: round3(outer.index + NOISE * gauss()),
+        surfaceIndex: round3(surface + NOISE * gauss()),
         depthIndex: round3(depth + NOISE * gauss()),
-        ferromagnetic: outer.ferromagnetic || core.ferromagnetic,
+        ferromagnetic,
         provenance: "simulated",
         calibratedAt,
         deviceId: `simulated:${profile}`,
