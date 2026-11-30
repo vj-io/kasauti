@@ -2,8 +2,9 @@
 // Hindi and Kannada are machine-drafted, spoken register, and need native review before launch.
 // Slots use the param names the verdict engine (src/lib/verdict/fuse.ts) sends; REASON_PARAMS
 // lists them and src/lib/i18n/dicts.test.ts fails if a template uses any other name.
-import type { Reason } from "@/lib/types";
-import type { Dicts } from "./index";
+// Render reasons with reasonText(), not t() directly: it localises params that hold an Outcome code.
+import type { Locale, Reason } from "@/lib/types";
+import { t, type Dicts } from "./index";
 
 type Code = Reason["code"];
 const DENSITY = ["densityGcm3", "densityLowGcm3", "densityHighGcm3", "rangeLowGcm3", "rangeHighGcm3", "baseLowGcm3", "baseHighGcm3", "declaredKarat"];
@@ -21,12 +22,20 @@ export const REASON_PARAMS: Record<Code, string[]> = {
   probe_ferromagnetic: [],
   stones_declared: [],
   too_light: ["weightAirG", "minWeightG"],
-  uncertainty_wide: ["twoSigmaGcm3", "gapGcm3", "leadingProbability", "runnerUpProbability", "thresholdProbability"],
+  uncertainty_wide: ["twoSigmaGcm3", "gapGcm3", "leadingOutcome", "leadingProbability", "runnerUpOutcome", "runnerUpProbability", "thresholdProbability"],
   hollow_declared: [],
   probe_simulated: [],
   weight_typed: [],
 };
 export const REASON_CODES = Object.keys(REASON_PARAMS) as Code[];
+const OUTCOME_PARAMS = ["leadingOutcome", "runnerUpOutcome"];
+
+/** One reason as text in the locale; Outcome-code params become localised outcome names. */
+export function reasonText(locale: Locale, r: Pick<Reason, "code" | "params">): string {
+  const params = { ...r.params };
+  for (const k of OUTCOME_PARAMS) if (typeof params[k] === "string") params[k] = t(locale, `outcome.${params[k]}`);
+  return t(locale, `reason.${r.code}`, params);
+}
 
 export const reasons: Dicts = {
   en: {
@@ -41,7 +50,7 @@ export const reasons: Dicts = {
     "reason.probe_ferromagnetic": "Probe: the core is magnetic. Karat gold never is.",
     "reason.stones_declared": "Stones or other non-metal parts make density meaningless.",
     "reason.too_light": "Weighs {weightAirG} g, under {minWeightG} g: too light to judge by density.",
-    "reason.uncertainty_wide": "Not sure enough to decide (density uncertainty ±{twoSigmaGcm3} g/cm³).",
+    "reason.uncertainty_wide": "Not sure enough to decide. Most likely: {leadingOutcome}; next: {runnerUpOutcome} (density uncertainty ±{twoSigmaGcm3} g/cm³).",
     "reason.hollow_declared": "The piece was declared possibly hollow.",
     "reason.probe_simulated": "The probe reading is simulated, not measured.",
     "reason.weight_typed": "A weight was typed by hand, not read from the scale photo.",
@@ -58,7 +67,7 @@ export const reasons: Dicts = {
     "reason.probe_ferromagnetic": "प्रोब: अंदर चुंबकीय धातु है। कैरेट सोना कभी चुंबकीय नहीं होता।",
     "reason.stones_declared": "नग या दूसरी गैर-धातु चीज़ों के कारण घनत्व से कुछ पता नहीं चलता।",
     "reason.too_light": "वज़न {weightAirG} g है, {minWeightG} g से कम: घनत्व से जाँचने के लिए बहुत हल्का।",
-    "reason.uncertainty_wide": "पक्का कहने लायक भरोसा नहीं (घनत्व में ±{twoSigmaGcm3} g/cm³ का फ़र्क हो सकता है)।",
+    "reason.uncertainty_wide": "पक्का कहने लायक भरोसा नहीं। सबसे ज़्यादा संभावना: {leadingOutcome}; उसके बाद: {runnerUpOutcome} (घनत्व में ±{twoSigmaGcm3} g/cm³ का फ़र्क हो सकता है)।",
     "reason.hollow_declared": "बताया गया था कि यह खोखला हो सकता है।",
     "reason.probe_simulated": "प्रोब की रीडिंग सिम्युलेटेड है, असली माप नहीं।",
     "reason.weight_typed": "एक वज़न हाथ से टाइप किया गया, स्केल की फ़ोटो से नहीं पढ़ा गया।",
@@ -75,7 +84,7 @@ export const reasons: Dicts = {
     "reason.probe_ferromagnetic": "ಪ್ರೋಬ್: ಒಳಗೆ ಕಾಂತೀಯ ಲೋಹ ಇದೆ. ಕ್ಯಾರೆಟ್ ಚಿನ್ನ ಎಂದೂ ಕಾಂತೀಯವಲ್ಲ.",
     "reason.stones_declared": "ಕಲ್ಲು ಅಥವಾ ಲೋಹವಲ್ಲದ ಭಾಗಗಳಿಂದ ಸಾಂದ್ರತೆಗೆ ಅರ್ಥವಿಲ್ಲ.",
     "reason.too_light": "ತೂಕ {weightAirG} g, {minWeightG} g ಗಿಂತ ಕಡಿಮೆ: ಸಾಂದ್ರತೆಯಿಂದ ಪರೀಕ್ಷಿಸಲು ತುಂಬಾ ಹಗುರ.",
-    "reason.uncertainty_wide": "ತೀರ್ಮಾನಕ್ಕೆ ಸಾಕಷ್ಟು ಖಚಿತತೆ ಇಲ್ಲ (ಸಾಂದ್ರತೆಯಲ್ಲಿ ±{twoSigmaGcm3} g/cm³ ಅನಿಶ್ಚಿತತೆ).",
+    "reason.uncertainty_wide": "ತೀರ್ಮಾನಕ್ಕೆ ಸಾಕಷ್ಟು ಖಚಿತತೆ ಇಲ್ಲ. ಹೆಚ್ಚು ಸಾಧ್ಯತೆ: {leadingOutcome}; ನಂತರ: {runnerUpOutcome} (ಸಾಂದ್ರತೆಯಲ್ಲಿ ±{twoSigmaGcm3} g/cm³ ಅನಿಶ್ಚಿತತೆ).",
     "reason.hollow_declared": "ಇದು ಟೊಳ್ಳಾಗಿರಬಹುದು ಎಂದು ಹೇಳಲಾಗಿತ್ತು.",
     "reason.probe_simulated": "ಪ್ರೋಬ್ ರೀಡಿಂಗ್ ಸಿಮ್ಯುಲೇಟೆಡ್, ನಿಜವಾದ ಅಳತೆ ಅಲ್ಲ.",
     "reason.weight_typed": "ಒಂದು ತೂಕವನ್ನು ಕೈಯಿಂದ ಟೈಪ್ ಮಾಡಲಾಗಿದೆ, ತಕ್ಕಡಿ ಫೋಟೋದಿಂದ ಓದಿಲ್ಲ.",

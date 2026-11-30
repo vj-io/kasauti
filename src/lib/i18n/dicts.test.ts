@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { Locale } from "@/lib/types";
 import { common, NEXT_STEP_KEYS, OUTCOMES, PROVENANCES } from "./common";
 import { t } from "./index";
-import { REASON_CODES, REASON_PARAMS, reasons } from "./reasons";
+import { REASON_CODES, REASON_PARAMS, reasons, reasonText } from "./reasons";
 
 const LOCALES: Locale[] = ["en", "hi", "kn"];
 const slots = (s: string) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort();
@@ -48,5 +48,13 @@ describe("W4 dictionaries", () => {
   it("t() fills params through the shared index", () => {
     expect(t("en", "reason.density_in_range", { densityGcm3: 17.82, rangeLowGcm3: 17.52, rangeHighGcm3: 18.15, declaredKarat: 22 })).not.toMatch(/\{/);
     expect(t("hi", "outcome.abstain")).not.toBe("outcome.abstain");
+  });
+
+  it("reasonText() localises Outcome-code params", () => {
+    const params = { twoSigmaGcm3: 0.4, gapGcm3: 6.5, leadingOutcome: "plated", leadingProbability: 0.6, runnerUpOutcome: "consistent", runnerUpProbability: 0.3, thresholdProbability: 0.9 };
+    const s = reasonText("hi", { code: "uncertainty_wide", params });
+    expect(s).toContain(t("hi", "outcome.plated"));
+    expect(s).toContain(t("hi", "outcome.consistent"));
+    expect(s).not.toMatch(/plated|\{/);
   });
 });
