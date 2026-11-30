@@ -1,0 +1,219 @@
+"use client";
+import Link from "next/link";
+import { useEffect, useId, useState, useSyncExternalStore, type ReactNode } from "react";
+import { Card } from "@/components/ui";
+import type { Locale, Operator } from "@/lib/types";
+import { parseRecordLink } from "@/components/record/verify";
+import { assessQuality, getOperator, Shell, t, useLocale } from "./deps";
+
+/** JSON call to our API with the operator's Bearer token. Throws the server's `{ error }` text. */
+export async function api<T>(path: string, token: string | null, body?: unknown): Promise<T> {
+  const res = await fetch(path, {
+    method: body === undefined ? "GET" : "POST",
+    headers: { ...(body !== undefined && { "content-type": "application/json" }), ...(token && { authorization: `Bearer ${token}` }) },
+    body: body === undefined ? undefined : JSON.stringify(body),
+    cache: "no-store",
+  });
+  const data = await res.json().catch(() => null);
+  if (!res.ok) throw new Error((data as { error?: string } | null)?.error ?? `HTTP ${res.status}`);
+  return data as T;
+}
+
+export const errText = (e: unknown) => (e instanceof Error ? e.message : String(e));
+
+export type Session = { operator: Operator; token: string };
+
+/** Lender page frame: shell + the operator session gate. Children get the session and locale. */
+export function LenderPage({ children }: { children: (s: Session, locale: Locale) => ReactNode }) {
+  const { locale } = useLocale();
+  const [session, setSession] = useState<Session | null | undefined>(undefined);
+  useEffect(() => {
+    getOperator().then(setSession, () => setSession(null));
+  }, []);
+  return (
+    <Shell>
+      {session === undefined ? (
+        <p aria-live="polite">{t(locale, "lender.loading")}</p>
+      ) : session === null ? (
+        <Card>
+          <h1 className="text-xl font-bold">{t(locale, "lender.setup.title")}</h1>
+          <p className="mt-2">{t(locale, "lender.setup.body")}</p>
+          <Link href="/onboard" className="btn mt-4">
+            {t(locale, "lender.setup.action")}
+          </Link>
+        </Card>
+      ) : (
+        children(session, locale)
+      )}
+    </Shell>
+  );
+}
+
+export function PageTitle({ title, sub }: { title: string; sub?: string }) {
+  return (
+    <div className="mb-5">
+      <h1 className="font-display text-[1.75rem] leading-tight">{title}</h1>
+      {sub && <p className="mt-1 text-ink-2">{sub}</p>}
+    </div>
+  );
+}
+
+export function Notice({ tone = "neutral", children }: { tone?: "neutral" | "bad"; children: ReactNode }) {
+  return (
+    <p role={tone === "bad" ? "alert" : "status"} className={`rounded-sm border-2 border-ink p-3 font-semibold ${tone === "bad" ? "bg-notgold-tint" : "bg-sand"}`}>
+      {children}
+    </p>
+  );
+}
+
+/** A file input that opens the rear camera, styled as a button. */
+export function CameraButton({ label, onFile, secondary }: { label: string; onFile: (f: File) => void; secondary?: boolean }) {
+  return (
+    <label className={`btn w-full cursor-pointer has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-offset-[3px] has-[:focus-visible]:outline-ink has-[:focus-visible]:outline-solid ${secondary ? "btn-secondary" : ""}`}>
+      <span aria-hidden>◉</span>
+      {label}
+      <input
+        type="file"
+        accept="image/*"
+        capture="environment"
+        className="sr-only"
+        onChange={(e) => {
+          const f = e.target.files?.[0];
+          e.target.value = "";
+          if (f) onFile(f);
+        }}
+      />
+    </label>
+  );
+}
+
+async function toImageData(file: Blob, longSide = 640): Promise<ImageData> {
+  const bmp = await createImageBitmap(file);
+  const s = Math.min(1, longSide / Math.max(bmp.width, bmp.height));
+  const c = document.createElement("canvas");
+  c.width = Math.round(bmp.width * s);
+  c.height = Math.round(bmp.height * s);
+  const ctx = c.getContext("2d", { willReadFrequently: true })!;
+  ctx.drawImage(bmp, 0, 0, c.width, c.height);
+  bmp.close();
+  return ctx.getImageData(0, 0, c.width, c.height);
+}
+
+export type Capture = { blob: Blob; url: string };
+
+/** Close-up capture with the quality gate. Calls onChange(null) on retake. */
+export function CloseupCapture({ locale, value, onChange }: { locale: Locale; value: Capture | null; onChange: (c: Capture | null) => void }) {
+  const [issues, setIssues] = useState<string[]>([]);
+  const [busy, setBusy] = useState(false);
+  async function take(f: File) {
+    setBusy(true);
+    setIssues([]);
+    onChange(null);
+    try {
+      const q = assessQuality(await toImageData(f));
+      if (!q.ok) setIssues(q.issues);
+      else onChange({ blob: f, url: URL.createObjectURL(f) });
+    } catch {
+      setIssues(["unreadable"]);
+    }
+    setBusy(false);
+  }
+  // ponytail: blob URLs are not revoked (a few photos per session); the result screens keep showing them.
+  return (
+    <div className="space-y-3">
+      <p>{t(locale, "lender.capture.help")}</p>
+      {value && (
+        // eslint-disable-next-line @next/next/no-img-element -- local blob: preview of the photo just taken
+        <img src={value.url} alt={t(locale, "lender.capture.yours")} className="aspect-square w-full max-w-xs rounded-sm border-2 border-ink object-cover" />
+      )}
+      {issues.map((i) => (
+        <Notice key={i} tone="bad">
+          {t(locale, `lender.capture.issue.${i}`)}
+        </Notice>
+      ))}
+      {busy ? (
+        <p aria-live="polite">{t(locale, "lender.capture.checking")}</p>
+      ) : (
+        <CameraButton label={t(locale, value || issues.length ? "lender.capture.retake" : "lender.capture.take")} onFile={take} secondary={!!value} />
+      )}
+    </div>
+  );
+}
+
+type BarcodeDetectorCtor = new (o: { formats: string[] }) => { detect(src: ImageBitmapSource): Promise<{ rawValue: string }[]> };
+const subscribeNever = () => () => {};
+
+/** Open a record: QR photo (BarcodeDetector when the browser has it) or a pasted link / ID. */
+export function RecordPicker({ locale, onPick }: { locale: Locale; onPick: (p: { id: string; key?: string }) => void }) {
+  const hasDetector = useSyncExternalStore(subscribeNever, () => "BarcodeDetector" in window, () => true);
+  const [text, setText] = useState("");
+  const [error, setError] = useState<string | null>(null);
+  const inputId = useId();
+  async function scan(f: File) {
+    setError(null);
+    try {
+      const Detector = (window as unknown as { BarcodeDetector: BarcodeDetectorCtor }).BarcodeDetector;
+      const codes = await new Detector({ formats: ["qr_code"] }).detect(await createImageBitmap(f));
+      const hit = codes.map((c) => parseRecordLink(c.rawValue)).find(Boolean);
+      if (hit) onPick(hit);
+      else setError(t(locale, "lender.pick.scanNone"));
+    } catch {
+      setError(t(locale, "lender.pick.scanNone"));
+    }
+  }
+  return (
+    <div className="space-y-4">
+      {hasDetector ? (
+        <div className="space-y-2">
+          <CameraButton label={t(locale, "lender.pick.scan")} onFile={scan} />
+          <p className="text-ink-2">{t(locale, "lender.pick.scanHelp")}</p>
+        </div>
+      ) : (
+        <Notice>{t(locale, "lender.pick.noDetector")}</Notice>
+      )}
+      <form
+        className="space-y-2"
+        onSubmit={(e) => {
+          e.preventDefault();
+          const p = parseRecordLink(text);
+          if (p) onPick(p);
+          else setError(t(locale, "lender.pick.badLink"));
+        }}
+      >
+        <label htmlFor={inputId} className="block font-semibold">
+          {t(locale, "lender.pick.linkLabel")}
+        </label>
+        <input
+          id={inputId}
+          value={text}
+          onChange={(e) => setText(e.target.value)}
+          inputMode="url"
+          autoComplete="off"
+          spellCheck={false}
+          placeholder="https://…/r/…#k=…"
+          className="min-h-14 w-full rounded-sm border-2 border-ink bg-cream px-3"
+        />
+        <button type="submit" className="btn btn-secondary w-full">
+          {t(locale, "lender.pick.open")}
+        </button>
+      </form>
+      {error && <Notice tone="bad">{error}</Notice>}
+    </div>
+  );
+}
+
+/** Links with #k seen on this device, so the release check can show the pledge photo. Device-local only. */
+const LINKS = "kasauti.lender.keys";
+export function rememberKey(id: string, key: string | undefined) {
+  if (!key) return;
+  try {
+    localStorage.setItem(LINKS, JSON.stringify({ ...JSON.parse(localStorage.getItem(LINKS) ?? "{}"), [id]: key }));
+  } catch {}
+}
+export function recallKey(id: string): string | undefined {
+  try {
+    return JSON.parse(localStorage.getItem(LINKS) ?? "{}")[id];
+  } catch {
+    return undefined;
+  }
+}
