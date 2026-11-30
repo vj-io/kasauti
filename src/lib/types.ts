@@ -15,7 +15,7 @@ export type Provenance =
 
 export interface Reading {
   value: number;
-  unit: "g" | "degC" | "g/cm3" | "index";
+  unit: "g" | "degC" | "g/cm3" | "index" | "INR/g";
   provenance: Provenance;
   at: string; // ISO timestamp
   /** Display-reader confidence 0..1, photo id, agent name; optional. */
