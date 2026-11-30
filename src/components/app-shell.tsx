@@ -6,7 +6,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { LOCALES } from "@/lib/i18n";
 import { t } from "@/components/jeweller/deps";
 import { useLocale } from "@/lib/locale-context";
-import { getOperator, listRecords, outboxCount, SYNC_EVENT, syncing, syncNow } from "@/lib/offline/db";
+import { listRecords, pendingCount, SYNC_EVENT, syncing, syncNow } from "@/lib/offline/db";
 import type { Locale } from "@/lib/types";
 
 export type Tab = "test" | "records" | "lender" | "settings";
@@ -38,29 +38,35 @@ const TABS: { id: Tab; href: string; icon: ReactNode }[] = [
 
 type SyncView = { online: boolean; waiting: number; conflicts: number; busy: boolean };
 
+// Screens remount the shell on every step; keep the last reading so the badge never blinks,
+// and sync once per page load (plus on every `online` event), not once per mount.
+let lastView: SyncView | null = null;
+let kicked = false;
+
 function useSyncView(): SyncView | null {
-  const [v, setV] = useState<SyncView | null>(null);
+  const [v, setV] = useState<SyncView | null>(lastView);
   useEffect(() => {
     let live = true;
     const refresh = async () => {
+      let next: SyncView;
       try {
-        const [n, recs, op] = await Promise.all([outboxCount(), listRecords(), getOperator()]);
-        if (live)
-          setV({
-            online: navigator.onLine,
-            waiting: n + (op?.status === "pending" ? 1 : 0),
-            conflicts: recs.filter((r) => r.sync === "conflict").length,
-            busy: syncing,
-          });
+        const [waiting, recs] = await Promise.all([pendingCount(), listRecords()]);
+        next = { online: navigator.onLine, waiting, conflicts: recs.filter((r) => r.sync === "conflict").length, busy: syncing };
       } catch {
-        if (live) setV({ online: navigator.onLine, waiting: 0, conflicts: 0, busy: false });
+        next = { online: navigator.onLine, waiting: 0, conflicts: 0, busy: false };
       }
+      lastView = next;
+      if (live) setV(next);
     };
     const kick = () => {
       refresh();
       if (navigator.onLine) syncNow().catch(() => {});
     };
-    kick();
+    if (kicked) refresh();
+    else {
+      kicked = true;
+      kick();
+    }
     window.addEventListener(SYNC_EVENT, refresh);
     window.addEventListener("online", kick);
     window.addEventListener("offline", refresh);
@@ -81,14 +87,14 @@ function SyncBadge({ v, locale }: { v: SyncView | null; locale: Locale }) {
     : v.busy
       ? ["↻", t(locale, "j.sync.busy")]
       : !v.online
-        ? ["◌", v.waiting ? t(locale, "j.sync.offlineWaiting", { n: v.waiting }) : t(locale, "j.sync.offline")]
+        ? ["◌", t(locale, "j.sync.offline")]
         : v.waiting
-          ? ["…", t(locale, "j.sync.waiting", { n: v.waiting })]
+          ? ["↑", t(locale, "j.sync.waiting", { n: v.waiting })]
           : ["✓", t(locale, "j.sync.done")];
   return (
     <Link
       href="/records"
-      className={`inline-flex min-h-12 items-center gap-1.5 rounded-full border-[2px] border-ink px-3 text-sm font-semibold ${v.conflicts ? "bg-notgold-tint" : !v.online ? "bg-sand" : "bg-cream"}`}
+      className={`inline-flex min-h-[48px] items-center gap-[4px] rounded-full border-[2px] border-ink px-[10px] text-[14px] font-semibold ${v.conflicts ? "bg-notgold-tint" : !v.online ? "bg-sand" : "bg-cream"}`}
       aria-live="polite"
     >
       <span aria-hidden>{glyph}</span>
@@ -97,6 +103,8 @@ function SyncBadge({ v, locale }: { v: SyncView | null; locale: Locale }) {
   );
 }
 
+// The header and tab bar are system chrome: fixed sizes, like a native tab bar, so they stay one row
+// at 200 % text while the content scales.
 export function AppShell({ tab, actions, children }: { tab?: Tab; actions?: ReactNode; children: ReactNode }) {
   const { locale, setLocale } = useLocale();
   const sync = useSyncView();
@@ -110,8 +118,8 @@ export function AppShell({ tab, actions, children }: { tab?: Tab; actions?: Reac
   return (
     <div className="flex min-h-dvh flex-col">
       <header className="sticky top-0 z-20 border-b-[2.5px] border-ink bg-paper">
-        <div className="mx-auto flex max-w-md flex-wrap items-center gap-x-3 gap-y-1 px-4 py-1.5">
-          <Link href="/" className="mr-auto flex min-h-12 items-center font-display text-[1.625rem] leading-none plate-text">
+        <div className="mx-auto flex max-w-md flex-wrap items-center gap-x-[8px] gap-y-[4px] px-[16px] py-[6px]">
+          <Link href="/" className="mr-auto flex min-h-[48px] items-center font-display text-[22px] leading-none plate-text">
             Kasauti
           </Link>
           <SyncBadge v={sync} locale={locale} />
@@ -122,7 +130,7 @@ export function AppShell({ tab, actions, children }: { tab?: Tab; actions?: Reac
             id="locale-select"
             value={locale}
             onChange={(e) => setLocale(e.target.value as Locale)}
-            className="min-h-12 rounded-full border-[2px] border-ink bg-cream px-3 text-base font-semibold"
+            className="min-h-[48px] rounded-full border-[2px] border-ink bg-cream px-[10px] text-[16px] font-semibold"
           >
             {LOCALES.map((l) => (
               <option key={l.code} value={l.code} lang={l.code}>
@@ -146,12 +154,12 @@ export function AppShell({ tab, actions, children }: { tab?: Tab; actions?: Reac
                   <Link
                     href={x.href}
                     aria-current={on ? "page" : undefined}
-                    className={`flex min-h-14 flex-col items-center justify-center gap-0.5 px-1 py-1.5 text-center text-sm leading-tight [overflow-wrap:anywhere] ${on ? "font-bold" : "font-medium text-ink-2"}`}
+                    className={`flex min-h-[56px] flex-col items-center justify-center gap-0.5 px-1 py-1.5 text-center text-[14px] leading-tight [overflow-wrap:anywhere] ${on ? "font-bold" : "font-medium text-ink-2"}`}
                   >
                     <svg
                       aria-hidden
                       viewBox="0 0 24 24"
-                      className={`h-6 w-6 rounded-full ${on ? "bg-gold" : ""}`}
+                      className={`h-[24px] w-[24px] rounded-full ${on ? "bg-gold" : ""}`}
                       fill="none"
                       stroke="currentColor"
                       strokeWidth="2"

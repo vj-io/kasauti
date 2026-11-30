@@ -59,6 +59,7 @@ export interface OutboxItem {
   key: string; // "record:<id>:<version>" | "photo:<id>"
   kind: "record" | "photo";
   ref: string; // recordId (record) or photo id (photo)
+  recordId?: string; // photos: the record they belong to
   seq: number;
   tries: number;
   error?: string;

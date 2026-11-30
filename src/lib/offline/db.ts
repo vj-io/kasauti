@@ -77,7 +77,7 @@ export async function saveIssued(rec: LocalRecord, photos: LocalPhoto[], rawPhot
   await tx.objectStore("outbox").put({ key: `record:${rec.recordId}:${rec.version}`, kind: "record", ref: rec.recordId, seq: nextSeq(), tries: 0 });
   for (const p of photos) {
     await tx.objectStore("photos").put(p);
-    await tx.objectStore("outbox").put({ key: `photo:${p.id}`, kind: "photo", ref: p.id, seq: nextSeq(), tries: 0 });
+    await tx.objectStore("outbox").put({ key: `photo:${p.id}`, kind: "photo", ref: p.id, recordId: rec.recordId, seq: nextSeq(), tries: 0 });
   }
   for (const id of rawPhotoIds) await tx.objectStore("photos").delete(id);
   await tx.done;
@@ -88,7 +88,11 @@ export async function listRecords(): Promise<LocalRecord[]> {
   const all = await (await db()).getAll("records");
   return all.sort((a, b) => b.createdAt.localeCompare(a.createdAt));
 }
-export const outboxCount = async () => (await db()).count("outbox");
+/** Things not yet on the server: records with anything still queued, plus a pending operator sign-up. */
+export async function pendingCount(): Promise<number> {
+  const [items, op] = await Promise.all([(await db()).getAll("outbox"), getOperator()]);
+  return new Set(items.map((o) => o.recordId ?? o.ref)).size + (op?.status === "pending" ? 1 : 0);
+}
 
 export async function clearAll() {
   const d = await db();

@@ -3,16 +3,39 @@
 import type { InputHTMLAttributes, ReactNode } from "react";
 
 /** A toggle chip (≥ 48 px). Selected = ink fill + check, so the state never relies on colour. */
-export function Choice({ on, onClick, children, className = "" }: { on: boolean; onClick: () => void; children: ReactNode; className?: string }) {
+export function Choice({
+  on,
+  onClick,
+  children,
+  icon,
+  corner = false,
+  className = "",
+}: {
+  on: boolean;
+  onClick: () => void;
+  children: ReactNode;
+  icon?: ReactNode;
+  /** Put the check in a corner badge, for tight grids where an inline check would not fit. */
+  corner?: boolean;
+  className?: string;
+}) {
   return (
     <button
       type="button"
       aria-pressed={on}
       onClick={onClick}
-      className={`inline-flex min-h-12 items-center justify-center gap-1.5 rounded-md border-[2.5px] border-ink px-3 py-1.5 font-semibold ${on ? "bg-ink text-cream" : "bg-cream text-ink"} ${className}`}
+      className={`relative inline-flex min-h-12 flex-col items-center justify-center rounded-md border-[2.5px] border-ink px-3 py-1.5 font-semibold ${on ? "bg-ink text-cream" : "bg-cream text-ink"} ${className}`}
     >
-      {on && <span aria-hidden>✓</span>}
-      {children}
+      {icon}
+      <span className="inline-flex items-center gap-1.5">
+        {on && !corner && <span aria-hidden>✓</span>}
+        {children}
+      </span>
+      {on && corner && (
+        <span aria-hidden className="absolute -right-2 -top-2 grid h-6 w-6 place-items-center rounded-full border-[2px] border-ink bg-gold font-sans text-sm text-ink">
+          ✓
+        </span>
+      )}
     </button>
   );
 }
@@ -35,12 +58,12 @@ export function Actions({ back, next }: { back?: { label: string; onClick: () =>
   return (
     <div className="flex flex-wrap gap-3">
       {back && (
-        <button type="button" className="btn btn-secondary min-w-[7rem] flex-1" onClick={back.onClick}>
+        <button type="button" className="btn btn-secondary flex-none px-4" onClick={back.onClick}>
           <span aria-hidden>←</span>
           {back.label}
         </button>
       )}
-      {next && <div className="flex min-w-[10rem] flex-[2] [&>*]:w-full">{next}</div>}
+      {next && <div className="flex min-w-[min(10rem,100%)] flex-1 [&>*]:w-full">{next}</div>}
     </div>
   );
 }

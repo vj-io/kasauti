@@ -10,7 +10,7 @@ import { useLocale } from "@/lib/locale-context";
 import { listRecords, SYNC_EVENT, syncNow, type LocalRecord, type SyncState } from "@/lib/offline/db";
 import type { Locale } from "@/lib/types";
 
-const SYNC_GLYPH: Record<SyncState, string> = { queued: "…", synced: "✓", conflict: "!", error: "✕" };
+const SYNC_GLYPH: Record<SyncState, string> = { queued: "↑", synced: "✓", conflict: "!", error: "✕" };
 
 export function RecordRow({ r, locale }: { r: LocalRecord; locale: Locale }) {
   const p = r.signed.payload;
@@ -87,7 +87,7 @@ export function Records() {
           <Actions
             next={
               <button type="button" className="btn" disabled={!online} onClick={() => syncNow().catch(() => {})}>
-                {online ? t(locale, "j.records.syncNow") : t(locale, "j.sync.offline")}
+                {online ? t(locale, "j.records.syncNow") : t(locale, "j.records.syncWhenOnline")}
               </button>
             }
           />

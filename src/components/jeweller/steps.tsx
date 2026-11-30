@@ -24,7 +24,10 @@ export function StepFrame({ d, locale, title, next, back, children }: Pick<StepP
   return (
     <AppShell tab="test" actions={<Actions back={back && { label: t(locale, "j.back"), onClick: back }} next={next} />}>
       <div className="space-y-5">
-        <StepHeader step={d.step + 1} of={STEPS.length} title={title} ofLabel={t(locale, "j.stepOf")} />
+        {/* ui.tsx's StepHeader has no min-width guard; at 200 % text a long title word pushed it past 360 px. */}
+        <div className="[&_h1]:text-[min(1.75rem,9.5vw)] [&_h1]:[overflow-wrap:anywhere] [&_header>div]:min-w-0">
+          <StepHeader step={d.step + 1} of={STEPS.length} title={title} ofLabel={t(locale, "j.stepOf")} />
+        </div>
         <div key={`${d.step}.${d.shot}`} className="wipe space-y-5">
           {children}
         </div>
@@ -36,7 +39,6 @@ export function StepFrame({ d, locale, title, next, back, children }: Pick<StepP
 const nextBtn = (label: string, enabled: boolean, onClick: () => void) => (
   <button type="button" className="btn" disabled={!enabled} onClick={onClick}>
     {label}
-    <span aria-hidden>→</span>
   </button>
 );
 
@@ -86,7 +88,7 @@ export function ConsentStep(p: StepProps) {
       </Card>
       <label className="flex min-h-12 cursor-pointer items-start gap-3">
         <input type="checkbox" checked={registry} onChange={(e) => setRegistry(e.target.checked)} className="mt-1 h-6 w-6 shrink-0 accent-[var(--color-ink)]" />
-        <span>
+        <span className="min-w-0 [overflow-wrap:anywhere]">
           <span className="font-semibold">{t(locale, "j.consent.registry")}</span>
           <span className="block text-ink-2">{t(locale, "j.consent.registryHint")}</span>
         </span>
@@ -218,6 +220,7 @@ export function ScaleStep(p: StepProps & { which: "air" | "water" }) {
   const [typed, setTyped] = useState(e.provenance === "typed" || e.provenance === "read+typed" ? String(e.value) : "");
   const [temp, setTemp] = useState(String(d.water.tempC ?? 25));
   const [reading, setReading] = useState<"idle" | "busy" | "offline" | "unread">("idle");
+  const [retake, setRetake] = useState(false);
   const photoUrl = useObjectUrls([e.photoId])[e.photoId ?? ""];
 
   const set = (patch: Partial<ScaleEntry & { tempC: number; tempTyped: boolean }>) => update({ [which]: { ...e, ...patch } } as Partial<Draft>);
@@ -232,6 +235,7 @@ export function ScaleStep(p: StepProps & { which: "air" | "water" }) {
     const photoId = await storeRaw(d, which === "air" ? "scale_air" : "scale_water", jpeg, e.photoId);
     set({ photoId, read: undefined, value: undefined, provenance: undefined });
     setTyped("");
+    setRetake(false);
     setReading("busy");
     const r = await readScale(jpeg);
     if (r && "error" in r) {
@@ -255,11 +259,17 @@ export function ScaleStep(p: StepProps & { which: "air" | "water" }) {
       next={nextBtn(t(locale, "j.next"), ok, () => go(1))}
     >
       <p className="text-ink-2">{t(locale, `j.scale.${which}.hint`)}</p>
-      {photoUrl ? (
-        // eslint-disable-next-line @next/next/no-img-element -- local object URL
-        <img src={photoUrl} alt={t(locale, "j.scale.photoAlt")} className="max-h-48 w-full rounded-md border-[2.5px] border-ink object-cover" />
-      ) : null}
-      <Camera key={e.photoId ?? "none"} shape="display" locale={locale} onAccepted={photo} />
+      {e.photoId && !retake ? (
+        <div className="space-y-3">
+          {/* eslint-disable-next-line @next/next/no-img-element -- local object URL */}
+          {photoUrl && <img src={photoUrl} alt={t(locale, "j.scale.photoAlt")} className="max-h-48 w-full rounded-md border-[2.5px] border-ink object-cover" />}
+          <button type="button" className="btn btn-secondary w-full" onClick={() => setRetake(true)}>
+            {t(locale, "j.cam.retake")}
+          </button>
+        </div>
+      ) : (
+        <Camera shape="display" locale={locale} onAccepted={photo} />
+      )}
 
       {reading === "busy" && <Note>{t(locale, "j.scale.reading")}</Note>}
       {reading === "offline" && <Note tone="warn">{t(locale, "j.scale.offline")}</Note>}
@@ -400,7 +410,7 @@ export function ProbeStep(p: StepProps) {
       {r && (
         <Card plate={r.provenance === "simulated" ? "var(--color-abstain)" : undefined} tint={r.provenance === "simulated" ? "var(--color-sand)" : undefined}>
           {r.provenance === "simulated" && <SimulatedLabel locale={locale} />}
-          <dl className="grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-2">
+          <dl className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 [overflow-wrap:anywhere]">
             <dt>{t(locale, "j.probe.surface")}</dt>
             <dd className="font-display text-xl tnum">{num(r.surfaceIndex)}</dd>
             <dt>{t(locale, "j.probe.depth")}</dt>
@@ -430,7 +440,7 @@ export function ProbeStep(p: StepProps) {
 
 export function SimulatedLabel({ locale }: { locale: Locale }) {
   return (
-    <p className="mb-3 inline-flex items-center gap-2 rounded-md border-[2.5px] border-ink bg-cream px-3 py-1 font-display text-lg tracking-[0.08em]">
+    <p className="mb-3 inline-flex max-w-full items-center gap-2 rounded-md border-[2.5px] border-ink bg-cream px-3 py-1 text-[min(1.125rem,6vw)] font-bold tracking-[0.08em] [overflow-wrap:anywhere]">
       <span aria-hidden>◇</span>
       {t(locale, "j.simulated")}
     </p>
@@ -496,9 +506,9 @@ export function DeclareStep(p: StepProps) {
   }
 
   const yesNo = (key: "hollowPossible" | "hasStones") => (
-    <div className="flex gap-2">
+    <div className="grid grid-cols-2 gap-2">
       {[true, false].map((v) => (
-        <Choice key={String(v)} on={x[key] === v} onClick={() => set({ [key]: v })} className="flex-1">
+        <Choice key={String(v)} on={x[key] === v} onClick={() => set({ [key]: v })} className="min-w-0">
           {t(locale, v ? "j.yes" : "j.no")}
         </Choice>
       ))}
@@ -507,34 +517,42 @@ export function DeclareStep(p: StepProps) {
 
   return (
     <StepFrame d={d} locale={locale} title={t(locale, "j.declare.title")} back={() => go(-1)} next={nextBtn(t(locale, "j.declare.decide"), ok, decideNow)}>
-      <fieldset>
+      <fieldset className="min-w-0 [overflow-wrap:anywhere]">
         <legend className="mb-2 font-semibold">{t(locale, "j.declare.karat")}</legend>
-        <div className="grid grid-cols-5 gap-2">
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(3.5rem,1fr))] gap-2">
           {KARATS.map((k) => (
-            <Choice key={k} on={x.karat === k} onClick={() => set({ karat: k })} className="px-1 font-display">
-              {k}K
+            <Choice key={k} corner on={x.karat === k} onClick={() => set({ karat: k })} className="whitespace-nowrap px-1 font-display">
+              {`${k}K`}
             </Choice>
           ))}
         </div>
       </fieldset>
-      <fieldset>
+      <fieldset className="min-w-0 [overflow-wrap:anywhere]">
         <legend className="mb-2 font-semibold">{t(locale, "j.declare.piece")}</legend>
-        <div className="grid grid-cols-2 gap-2 min-[400px]:grid-cols-4">
+        <div className="grid grid-cols-[repeat(auto-fill,minmax(6.5rem,1fr))] gap-2">
           {PIECES.map((pt) => (
-            <Choice key={pt} on={x.pieceType === pt} onClick={() => set({ pieceType: pt })} className="!flex-col px-1 py-2 text-base [overflow-wrap:anywhere]">
-              <svg aria-hidden viewBox="0 0 24 24" className="h-8 w-8" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                {PICTO[pt]}
-              </svg>
+            <Choice
+              key={pt}
+              corner
+              on={x.pieceType === pt}
+              onClick={() => set({ pieceType: pt })}
+              className="px-1 py-2 text-base [overflow-wrap:anywhere]"
+              icon={
+                <svg aria-hidden viewBox="0 0 24 24" className="h-8 w-8" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                  {PICTO[pt]}
+                </svg>
+              }
+            >
               {t(locale, `j.piece.${pt}`)}
             </Choice>
           ))}
         </div>
       </fieldset>
-      <fieldset>
+      <fieldset className="min-w-0 [overflow-wrap:anywhere]">
         <legend className="mb-2 font-semibold">{t(locale, "j.declare.hollow")}</legend>
         {yesNo("hollowPossible")}
       </fieldset>
-      <fieldset>
+      <fieldset className="min-w-0 [overflow-wrap:anywhere]">
         <legend className="font-semibold">{t(locale, "j.declare.stones")}</legend>
         <p className="mb-2 text-ink-2">{t(locale, "j.declare.stonesHint")}</p>
         {yesNo("hasStones")}

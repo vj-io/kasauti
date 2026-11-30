@@ -77,7 +77,7 @@ export function Settings() {
                   {op.branch ? ` · ${op.branch}` : ""}
                 </p>
                 <p className="mt-1 font-semibold">
-                  <span aria-hidden>{op.status === "registered" ? "✓ " : "… "}</span>
+                  <span aria-hidden>{op.status === "registered" ? "✓ " : "↑ "}</span>
                   {t(locale, op.status === "registered" ? "j.settings.registered" : "j.settings.pending")}
                 </p>
               </>
@@ -139,12 +139,17 @@ export function Settings() {
             <Card plate="var(--color-notgold)">
               <p className="font-semibold">{t(locale, "j.settings.clearConfirm")}</p>
               {confirm > 0 && <p className="mt-1">{t(locale, "j.settings.clearUnsynced", { n: confirm })}</p>}
-              <div className="mt-3 flex flex-wrap gap-3">
-                <button type="button" className="btn btn-secondary flex-1" onClick={() => setConfirm(null)}>
-                  {t(locale, "j.cancel")}
-                </button>
-                <button type="button" className="btn flex-1" style={{ ["--plate" as string]: "var(--color-notgold)" }} onClick={clear}>
+              <div className="mt-3 grid gap-3">
+                <button
+                  type="button"
+                  className="btn btn-secondary"
+                  style={{ ["--plate" as string]: "var(--color-notgold)", color: "var(--color-notgold-ink)" }}
+                  onClick={clear}
+                >
                   {t(locale, "j.settings.clearYes")}
+                </button>
+                <button type="button" className="btn btn-secondary" onClick={() => setConfirm(null)}>
+                  {t(locale, "j.cancel")}
                 </button>
               </div>
             </Card>

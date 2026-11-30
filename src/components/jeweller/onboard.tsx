@@ -108,7 +108,7 @@ export function Onboard() {
           <legend className="mb-2 font-semibold">{t(locale, "j.onboard.role")}</legend>
           <div className="grid gap-2">
             {ROLES.map((r) => (
-              <Choice key={r} on={role === r} onClick={() => setRole(r)} className="!justify-start text-left">
+              <Choice key={r} on={role === r} onClick={() => setRole(r)} className="!items-start text-left">
                 <span>
                   {t(locale, `j.role.${r}`)}
                   <span className={`block text-sm font-medium ${role === r ? "" : "text-ink-2"}`}>{t(locale, `j.role.${r}.hint`)}</span>

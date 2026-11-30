@@ -85,7 +85,6 @@ export function VerdictStep(p: StepProps) {
       next={
         <button type="button" className="btn" onClick={() => go(1)}>
           {t(locale, "j.next")}
-          <span aria-hidden>→</span>
         </button>
       }
     >

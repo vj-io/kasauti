@@ -9,7 +9,7 @@ import { STEPS } from "@/components/jeweller/logic";
 import { RecordRow } from "@/components/jeweller/records";
 import { Card } from "@/components/ui";
 import { useLocale } from "@/lib/locale-context";
-import { closeDraft, getOperator, latestOpenDraft, listRecords, outboxCount, type Draft, type LocalOperator, type LocalRecord } from "@/lib/offline/db";
+import { closeDraft, getOperator, latestOpenDraft, listRecords, pendingCount, type Draft, type LocalOperator, type LocalRecord } from "@/lib/offline/db";
 
 type HomeData = { op?: LocalOperator; draft?: Draft; records: LocalRecord[]; waiting: number };
 
@@ -19,7 +19,7 @@ export function Home() {
   const [d, setD] = useState<HomeData | null>(null);
 
   useEffect(() => {
-    Promise.all([getOperator(), latestOpenDraft(), listRecords(), outboxCount()])
+    Promise.all([getOperator(), latestOpenDraft(), listRecords(), pendingCount()])
       .then(([op, draft, records, waiting]) => setD({ op, draft: draft?.issued ? undefined : draft, records, waiting }))
       .catch(() => setD({ records: [], waiting: 0 }));
   }, []);
@@ -83,16 +83,18 @@ export function Home() {
           <h1 className="font-display text-[1.75rem] leading-tight">{t(locale, "j.home.hello", { name: d.op.name })}</h1>
         </div>
 
-        <div className="grid grid-cols-2 gap-3">
-          <Card>
-            <p className="font-display text-[2.25rem] leading-none tnum">{todayCount}</p>
-            <p className="mt-1 text-ink-2">{t(locale, "j.home.today")}</p>
-          </Card>
-          <Card plate={d.waiting ? "var(--color-plated)" : undefined}>
-            <p className="font-display text-[2.25rem] leading-none tnum">{d.waiting}</p>
-            <p className="mt-1 text-ink-2">{t(locale, "j.home.waiting")}</p>
-          </Card>
-        </div>
+        <ul className="space-y-1 text-lg">
+          <li>
+            <span aria-hidden>◎ </span>
+            {t(locale, "j.home.today", { n: todayCount })}
+          </li>
+          <li>
+            <Link href="/records" className="inline-flex min-h-12 items-center underline decoration-2 underline-offset-4">
+              <span aria-hidden>{d.waiting ? "↑" : "✓"}&nbsp;</span>
+              {d.waiting ? t(locale, "j.home.waiting", { n: d.waiting }) : t(locale, "j.home.allSynced")}
+            </Link>
+          </li>
+        </ul>
 
         {d.draft && role === "jeweller" && (
           <Card plate="var(--color-hollow)">

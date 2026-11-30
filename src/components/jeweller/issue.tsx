@@ -64,12 +64,10 @@ export function ValueStep(p: StepProps) {
             }}
           >
             {t(locale, "j.value.add")}
-            <span aria-hidden>→</span>
           </button>
         ) : (
           <button type="button" className="btn" onClick={skip}>
             {t(locale, "j.next")}
-            <span aria-hidden>→</span>
           </button>
         )
       }
