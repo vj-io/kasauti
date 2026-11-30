@@ -85,6 +85,20 @@ describe("POST /api/ai/explain", () => {
     expect((await (await explain(post({ verdict, locale: "hi" }))).json()).source).toBe("template");
   });
 
+  it("limits each client IP to 30 explanations a minute (the route has no auth)", async () => {
+    const from = (ip: string) =>
+      new Request("http://x/api", {
+        method: "POST",
+        headers: { "content-type": "application/json", "x-forwarded-for": `${ip}, 10.0.0.1` },
+        body: JSON.stringify({ verdict, locale: "en" }),
+      });
+    const statuses = [];
+    for (let i = 0; i < 31; i++) statuses.push((await explain(from("203.0.113.7"))).status);
+    expect(statuses.slice(0, 30).every((s) => s === 200)).toBe(true);
+    expect(statuses[30]).toBe(429);
+    expect((await explain(from("198.51.100.9"))).status).toBe(200); // another client is unaffected
+  });
+
   it("rejects a malformed body with 400", async () => {
     const res = await explain(post({ verdict: { outcome: "gold" }, locale: "en" }));
     expect(res.status).toBe(400);

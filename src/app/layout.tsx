@@ -13,6 +13,13 @@ export const metadata: Metadata = {
   description: "Physics, not guesswork. Fake-gold screening on the jeweller's own scale, and a signed gold record a lender can trust.",
   applicationName: "Kasauti",
   appleWebApp: { capable: true, title: "Kasauti", statusBarStyle: "default" },
+  icons: {
+    icon: [
+      { url: "/icons/icon.svg", type: "image/svg+xml" },
+      { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
+    ],
+    apple: [{ url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" }],
+  },
 };
 
 export const viewport: Viewport = {
