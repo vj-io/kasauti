@@ -1,0 +1,23 @@
+/* Record page print: A5 customer slip. globals.css rules are unlayered, so overrides here use extra specificity. */
+@media print {
+  @page {
+    size: A5;
+    margin: 9mm;
+  }
+  html,
+  html body {
+    background: #fff;
+    font-size: 10pt;
+    line-height: 1.35;
+    min-height: 0;
+  }
+  html .card {
+    box-shadow: none;
+    border-width: 1.5px;
+    padding: 0.6rem;
+    break-inside: avoid;
+  }
+  html .rays {
+    background: none;
+  }
+}
