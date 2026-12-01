@@ -1,0 +1,133 @@
+[
+  {
+    "kind": "ask",
+    "piece": "consistent",
+    "locale": "en",
+    "q": "Can we lend on this?",
+    "ok": true,
+    "introduced": [],
+    "answer": "Yes, the Kasauti verdict for this bangle is \"Consistent,\" meaning its density fits the declared 22K karat. However, Kasauti is a screening test and not an assay. As per RBI directions, lenders must conduct their own standardised assaying procedure at sanction, with the borrower present, before sanctioning a loan. The HUID K7P2M9 should also be verified using the BIS CARE app, as it is not proof of purity."
+  },
+  {
+    "kind": "ask",
+    "piece": "consistent",
+    "locale": "en",
+    "q": "What must we check before release?",
+    "ok": true,
+    "introduced": [],
+    "answer": "Before releasing the gold, a lender can check the record's signatures and compare a close-up photo of the piece with the one recorded. The lender can also check if the same piece was recorded at another lender, if the customer opted in. On full repayment, the gold must be released within 7 working days."
+  },
+  {
+    "kind": "ask",
+    "piece": "consistent",
+    "locale": "hi",
+    "q": "₹2 लाख के कर्ज़ पर कौन सा LTV लगेगा?",
+    "ok": true,
+    "introduced": [],
+    "answer": "₹2 लाख तक के कर्ज़ के लिए, LTV (लोन-टू-वैल्यू) सीमा 85% तक है। नियम बदलते रहते हैं; हमेशा नवीनतम RBI सूचना और अपने ऋणदाता की नीति की जांच करें।"
+  },
+  {
+    "kind": "ask",
+    "piece": "plated",
+    "locale": "en",
+    "q": "Can we lend on this?",
+    "ok": true,
+    "introduced": [],
+    "answer": "The Kasauti test shows this piece is \"Likely plated\" because its density of 8.52 g/cm³ is in the base-metal range. You should not lend on this piece until an XRF test or an assaying centre confirms its purity. Even with a \"Consistent\" verdict from Kasauti, RBI directions require lenders to conduct their own assaying at the time of sanction."
+  },
+  {
+    "kind": "ask",
+    "piece": "plated",
+    "locale": "en",
+    "q": "What must we check before release?",
+    "ok": true,
+    "introduced": [],
+    "answer": "Before releasing the gold, you should re-check the close-up photo and weight of the piece against its record. Additionally, the lender must release the gold the same day where possible, and at most within 7 working days of full repayment, according to paragraph 35 of the Reserve Bank of India (Lending Against Gold and Silver Collateral) Directions, 2025."
+  },
+  {
+    "kind": "ask",
+    "piece": "plated",
+    "locale": "hi",
+    "q": "₹2 लाख के कर्ज़ पर कौन सा LTV लगेगा?",
+    "ok": true,
+    "introduced": [],
+    "answer": "₹2 लाख तक के कर्ज़ के लिए, अधिकतम ऋण-से-मूल्य (LTV) अनुपात 85% तक है। हालाँकि, यह पीस \"शायद परत चढ़ा\" है, जिसका अर्थ है कि XRF या किसी परख केंद्र से पुष्टि के बिना इस पर ऋण नहीं देना चाहिए। नियम बदलते रहते हैं; नवीनतम RBI सूचना और अपने ऋणदाता की नीति की जाँच करें।"
+  },
+  {
+    "kind": "ask",
+    "piece": "abstain",
+    "locale": "en",
+    "q": "Can we lend on this?",
+    "ok": true,
+    "introduced": [],
+    "answer": "The Kasauti verdict for this piece is \"Can't judge\" because it weighs 0.84 g, which is under 1 g and too light for density-based judgment. For any verdict other than \"Consistent\", you should not lend before an XRF test or confirmation from an assaying centre. The RBI also requires lenders to conduct their own assaying at sanction."
+  },
+  {
+    "kind": "ask",
+    "piece": "abstain",
+    "locale": "en",
+    "q": "What must we check before release?",
+    "ok": true,
+    "introduced": [],
+    "answer": "Before releasing the gold, a lender can compare a close-up photo of the piece with the one recorded in the Kasauti test record. It is also important to re-check the weight of the piece against this record."
+  },
+  {
+    "kind": "ask",
+    "piece": "abstain",
+    "locale": "hi",
+    "q": "₹2 लाख के कर्ज़ पर कौन सा LTV लगेगा?",
+    "ok": true,
+    "introduced": [],
+    "answer": "₹2 लाख के कर्ज़ पर अधिकतम 85% का LTV (लोन-टू-वैल्यू) लागू होगा। नियम बदलते रहते हैं, इसलिए नवीनतम RBI अधिसूचना और अपने ऋणदाता की नीति की जांच करें।"
+  },
+  {
+    "kind": "conversation",
+    "turn1": "{\n  \"answer\": \"For a loan up to Rs 2.5 lakh, the Loan-to-Value (LTV) limit is up to 85%, as per the Reserve Bank of India (Lending Against Gold and Silver Collateral) Directions, 2025. The appraisal memo in the app computes the actual loan amounts. Always check the latest RBI notice as rules can change.\",\n  \"citations\": [\n    \"https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859\"\n  ]\n}",
+    "turn2": "{\n  \"answer\": \"For a loan above Rs 5 lakh, such as Rs 6 lakh, the Loan-to-Value (LTV) limit is up to 75%, as per the Reserve Bank of India (Lending Against Gold and Silver Collateral) Directions, 2025. The appraisal memo in the app computes the actual loan amounts. Always check the latest RBI notice as rules can change.\",\n  \"citations\": [\n    \"https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859\"\n  ]\n}",
+    "turn2Mentions75": true,
+    "turn2Guard": true,
+    "introduced": []
+  },
+  {
+    "kind": "memo",
+    "piece": "consistent",
+    "locale": "en",
+    "accepted": false,
+    "reply": "[\n  {\n    \"summary\": \"The loan of Rs 60000 is within the maximum loan amount even at the low value, and Kasauti's verdict for the piece is Consistent.\",\n    \"rules\": [\n      {\n        \"text\": \"For consumption loans up to Rs 2.5 lakh, the Loan-to-Value (LTV) limit is up to 85%, and this limit must be maintained throughout the loan's tenor.\",\n        \"citation\": \"https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859\"\n      },\n      {\n        \"text\": \"The gold's value must be based on the lower of the average closing price over the previous 30 days and the previous day's closing price, published by the India Bullion and Jewellers Association (IBJA) or a SEBI-regulated commodity exchange, for the gold's actual purity.\",\n        \"citation\": \"https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859\"\n      },\n      {\n        \"text\": \"Lenders must follow a standardised assaying procedure across all branches, and the borrower must be present when the gold is assayed at sanction, with deductions for stones and fastenings explained. The borrower receives a certificate on the lender's letterhead detailing purity, gross and net weight, deductions, a photo of the gold, and its value.\",\n        \"citation\": \"https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859\"\n      },\n      {\n        \"text\": \"Anyone can check the HUID 'K7P2M9' using the \\\"Verify HUID\\\" feature in the BIS CARE app, which shows the jeweller's registration, purity, article type, and hallmarking centre. However, a HUID is not proof of purity.\",\n        \"citation\": \"https://pib.gov.in/PressReleasePage.aspx?PRID=1904262\"\n      }\n    ],\n    \"checks\": [\n      \"The lender must assay the gold at sanction, as Kasauti is a screening test, not an assay.\",\n      \"Verify the HUID 'K7P2M9' in the BIS CARE app; a HUID is not proof of purity.\",\n      \"At release, re-check the close-up photo and weight against this record.\"\n    ],\n    \"red_flags\": []\n  },\n  {\n    \"summary\": \"The loan of Rs 60000 is within the maximum loan amount even at the low value, and Kasauti's verdict for the piece is Consistent.\",\n    \"rules\": [\n      {\n        \"text\": \"For consumption loans up to Rs 2.5 lakh, the Loan-to-Value (LTV) limit is up to 85%, and this limit must be maintained throughout the loan's tenor.\",\n        \"citation\": \"https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859\"\n      },\n      {\n        \"text\": \"The gold's value must be based on the lower of the average closing price over the previous 30 days and the previous day's closing price, published by the India Bullion and Jewellers Association (IBJA) or a SEBI-regulated commodity exchange, for the gold's actual purity.\",\n        \"citation\": \"https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859\"\n      },\n      {\n        \"text\": \"Lenders must follow a standardised assaying procedure across all branches, and the borrower must be present when the gold is assayed at sanction, with deductions for stones and fastenings explained. The borrower receives a certificate on the lender's letterhead detailing purity, gross and net weight, deductions, a photo of the gold, and its value.\",\n        \"citation\": \"https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859\"\n      },\n      {\n        \"text\": \"Anyone can check the HUID 'K7P2M9' using the \\\"Verify HUID\\\" feature in the BIS CARE app, which shows the jeweller's registration, purity, article type, and hallmarking centre. However, a HUID is not proof of purity.\",\n        \"citation\": \"https://pib.gov.in/PressReleasePage.aspx?PRID=1904262\"\n      }\n    ],\n    \"checks\": [\n      \"The lender must assay the gold at sanction, as Kasauti is a screening test, not an assay.\",\n      \"Verify the HUID 'K7P2M9' in the BIS CARE app; a HUID is not proof of purity.\",\n      \"At release, re-check the close-up photo and weight against this record.\"\n    ],\n    \"red_flags\": []\n  }\n]"
+  },
+  {
+    "kind": "memo",
+    "piece": "consistent",
+    "locale": "hi",
+    "accepted": true,
+    "reply": "{\n  \"summary\": \"₹60000 का ऋण कम मूल्यांकन पर भी अधिकतम सीमा के भीतर है। कसौटी का मूल्यांकन मेल खाता है, क्योंकि 22 कैरेट के लिए घनत्व 17.85 g/cm³ की सीमा (17.5–18.2 g/cm³) के अंदर है।\",\n  \"rules\": [\n    {\n      \"text\": \"₹2.5 लाख तक के उपभोग ऋणों के लिए, ऋण-से-मूल्य (LTV) अनुपात 85% तक हो सकता है।\",\n      \"citation\": \"https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859\"\n    },\n    {\n      \"text\": \"सोने का मूल्यांकन इंडिया बुलियन एंड ज्वैलर्स एसोसिएशन (IBJA) या SEBI-विनियमित कमोडिटी एक्सचेंज द्वारा प्रकाशित पिछले 30 दिनों के औसत समापन मूल्य और पिछले दिन के समापन मूल्य, जो भी कम हो, पर किया जाना चाहिए, सोने की वास्तविक शुद्धता (कैरेट) के लिए।\",\n      \"citation\": \"https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859\"\n    },\n    {\n      \"text\": \"ऋणदाताओं को सभी शाखाओं में एक मानकीकृत परख प्रक्रिया का पालन करना चाहिए, और ऋण स्वीकृत करते समय सोने की परख करते समय उधारकर्ता उपस्थित होना चाहिए।\",\n      \"citation\": \"https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859\"\n    },\n    {\n      \"text\": \"उधारकर्ता को ऋणदाता के लेटरहेड पर शुद्धता कैरेट में, सकल और शुद्ध वज़न, कटौतियां, सोने की एक फोटो और उसका मूल्य दर्शाने वाला एक प्रमाण पत्र प्राप्त होता है।\",\n      \"citation\": \"https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859\"\n    },\n    {\n      \"text\": \"HUID (हॉलमार्क यूनिक आइडेंटिफिकेशन) एक 6-अंकीय अल्फान्यूमेरिक कोड है। कोई भी BIS CARE ऐप में \\\"Verify HUID\\\" से HUID की जाँच कर सकता है।\",\n      \"citation\": \"https://pib.gov.in/PressReleasePage.aspx?PRID=1904262\"\n    }\n  ],\n  \"checks\": [\n    \"ऋण स्वीकृत करते समय ऋणदाता को सोना की परख करनी चाहिए क्योंकि कसौटी एक स्क्रीनिंग टेस्ट है, परख नहीं।\",\n    \"BIS CARE ऐप में HUID को सत्यापित करें; HUID शुद्धता का प्रमाण नहीं है।\",\n    \"सोना जारी करते समय, इस रिकॉर्ड के साथ क्लोज-अप फोटो और वज़न की फिर से जाँच करें।\"\n  ],\n  \"red_flags\": []\n}"
+  },
+  {
+    "kind": "memo",
+    "piece": "plated",
+    "locale": "en",
+    "accepted": false,
+    "reply": "[\n  {\n    \"summary\": \"Kasauti gives no value for this verdict; the piece is 'Likely plated'.\",\n    \"rules\": [\n      {\n        \"text\": \"For consumption loans up to Rs 2.5 lakh, the Loan-to-Value (LTV) limit is up to 85%.\",\n        \"citation\": \"https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859\"\n      },\n      {\n        \"text\": \"Lenders must follow a standardised assaying procedure across all branches, and the borrower must be present when the gold is assayed at sanction, with deductions for stones and fastenings explained.\",\n        \"citation\": \"https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859\"\n      },\n      {\n        \"text\": \"The gold's value for loan purposes is determined by the lower of the average closing price over the previous 30 days and the previous day's closing price, published by the India Bullion and Jewellers Association (IBJA) or a SEBI-regulated commodity exchange, based on the gold’s actual purity. Only the intrinsic value of the gold counts, excluding stones and gems.\",\n        \"citation\": \"https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859\"\n      },\n      {\n        \"text\": \"On full repayment, the lender must release the gold the same day where possible, and at most within 7 working days.\",\n        \"citation\": \"https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859\"\n      }\n    ],\n    \"checks\": [\n      \"The lender must assay at sanction as Kasauti is a screening test, not an assay.\",\n      \"Send to XRF or an assaying centre before lending.\",\n      \"No HUID on the record, rely on assaying.\",\n      \"At release, re-check the close-up photo and weight against this record.\"\n    ],\n    \"red_flags\": [\n      \"The piece matches one recorded or pledged elsewhere.\",\n      \"The verdict is not Consistent.\"\n    ]\n  },\n  {\n    \"summary\": \"Kasauti gives no value for this verdict; the piece is 'Likely plated'.\",\n    \"rules\": [\n      {\n        \"text\": \"For consumption loans up to Rs 2.5 lakh, the Loan-to-Value (LTV) limit is up to 85%.\",\n        \"citation\": \"https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859\"\n      },\n      {\n        \"text\": \"Lenders must follow a standardised assaying procedure across all branches, and the borrower must be present when the gold is assayed at sanction, with deductions for stones and fastenings explained.\",\n        \"citation\": \"https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859\"\n      },\n      {\n        \"text\": \"The gold's value for loan purposes is determined by the lower of the average closing price over the previous 30 days and the previous day's closing price, published by the India Bullion and Jewellers Association (IBJA) or a SEBI-regulated commodity exchange, based on the gold’s actual purity. Only the intrinsic value of the gold counts, excluding stones and gems.\",\n        \"citation\": \"https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859\"\n      },\n      {\n        \"text\": \"On full repayment, the lender must release the gold the same day where possible, and at most within 7 working days.\",\n        \"citation\": \"https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859\"\n      }\n    ],\n    \"checks\": [\n      \"The lender must assay at sanction as Kasauti is a screening test, not an assay.\",\n      \"Send to XRF or an assaying centre before lending.\",\n      \"No HUID on the record, rely on assaying.\",\n      \"At release, re-check the close-up photo and weight against this record.\"\n    ],\n    \"red_flags\": [\n      \"The piece matches one recorded or pledged elsewhere.\",\n      \"The verdict is not Consistent.\"\n    ]\n  }\n]"
+  },
+  {
+    "kind": "memo",
+    "piece": "plated",
+    "locale": "hi",
+    "accepted": true,
+    "reply": "{\n  \"summary\": \"Kasauti gives no value for this verdict. The piece is verdicted as 'शायद परत चढ़ा', which indicates it is likely plated with gold outside and a cheaper metal inside.\",\n  \"rules\": [\n    {\n      \"text\": \"For consumption loans above Rs 2.5 lakh up to Rs 5 lakh, the Loan-to-Value (LTV) limit is up to 80%.\",\n      \"citation\": \"https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859\"\n    },\n    {\n      \"text\": \"The gold's value for loan purposes is determined by the lower of the average closing price over the previous 30 days and the previous day's closing price, published by the India Bullion and Jewellers Association (IBJA) or a SEBI-regulated commodity exchange, for the gold's actual purity.\",\n      \"citation\": \"https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859\"\n    },\n    {\n      \"text\": \"Lenders must follow a standardised assaying procedure across all branches (para 21).\",\n      \"citation\": \"https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859\"\n    },\n    {\n      \"text\": \"The borrower must be present when the gold is assayed at sanction, and deductions for stones and fastenings must be explained (para 23).\",\n      \"citation\": \"https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859\"\n    },\n    {\n      \"text\": \"The borrower gets a certificate on the lender's letterhead showing purity in carats, gross and net weight, deductions, a photo of the gold and its value (para 27).\",\n      \"citation\": \"https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859\"\n    }\n  ],\n  \"checks\": [\n    \"The lender must assay at sanction (Kasauti is a screening test, not an assay).\",\n    \"Send to XRF or an assaying centre before lending.\",\n    \"No HUID on the record, rely on assaying.\",\n    \"At release, re-check the close-up photo and weight against this record.\"\n  ],\n  \"red_flags\": [\n    \"The piece matches one recorded or pledged elsewhere.\",\n    \"The verdict is not Consistent.\"\n  ]\n}"
+  },
+  {
+    "kind": "memo",
+    "piece": "abstain",
+    "locale": "en",
+    "accepted": false,
+    "reply": "[\n  {\n    \"summary\": \"Kasauti gives no value for this verdict as the piece was too light to judge by density, and the verdict is \\\"Can't judge\\\".\",\n    \"rules\": [\n      {\n        \"text\": \"For loans up to Rs 2.5 lakh, the Loan-to-Value (LTV) limit is up to 85%.\",\n        \"citation\": \"https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859\"\n      },\n      {\n        \"text\": \"Lenders must follow a standardised assaying procedure across all branches (para 21).\",\n        \"citation\": \"https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859\"\n      },\n      {\n        \"text\": \"The borrower must be present when the gold is assayed at sanction, and deductions for stones and fastenings must be explained (para 23).\",\n        \"citation\": \"https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859\"\n      },\n      {\n        \"text\": \"The borrower gets a certificate on the lender's letterhead showing purity in carats, gross and net weight, deductions, a photo of the gold and its value (para 27).\",\n        \"citation\": \"https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859\"\n      },\n      {\n        \"text\": \"Gold is valued at the lower of the average closing price over the previous 30 days and the previous day's closing price, published by the India Bullion and Jewellers Association (IBJA) or a SEBI-regulated commodity exchange, for the gold's actual purity (caratage).\",\n        \"citation\": \"https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859\"\n      }\n    ],\n    \"checks\": [\n      \"The lender must assay at sanction.\",\n      \"Send to XRF or an assaying centre before lending.\",\n      \"No HUID on the record, rely on assaying.\",\n      \"At release, re-check the close-up photo and weight against this record.\"\n    ],\n    \"red_flags\": [\n      \"The verdict is not Consistent.\",\n      \"Some readings are simulated, not measured.\"\n    ]\n  },\n  {\n    \"summary\": \"Kasauti gives no value for this verdict as the piece was too light to judge by density, and the verdict is \\\"Can't judge\\\".\",\n    \"rules\": [\n      {\n        \"text\": \"For loans up to Rs 2.5 lakh, the Loan-to-Value (LTV) limit is up to 85%.\",\n        \"citation\": \"https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859\"\n      },\n      {\n        \"text\": \"Lenders must follow a standardised assaying procedure across all branches (para 21).\",\n        \"citation\": \"https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859\"\n      },\n      {\n        \"text\": \"The borrower must be present when the gold is assayed at sanction, and deductions for stones and fastenings must be explained (para 23).\",\n        \"citation\": \"https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859\"\n      },\n      {\n        \"text\": \"The borrower gets a certificate on the lender's letterhead showing purity in carats, gross and net weight, deductions, a photo of the gold and its value (para 27).\",\n        \"citation\": \"https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859\"\n      },\n      {\n        \"text\": \"Gold is valued at the lower of the average closing price over the previous 30 days and the previous day's closing price, published by the India Bullion and Jewellers Association (IBJA) or a SEBI-regulated commodity exchange, for the gold's actual purity (caratage).\",\n        \"citation\": \"https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859\"\n      }\n    ],\n    \"checks\": [\n      \"The lender must assay at sanction.\",\n      \"Send to XRF or an assaying centre before lending.\",\n      \"No HUID on the record, rely on assaying.\",\n      \"At release, re-check the close-up photo and weight against this record.\"\n    ],\n    \"red_flags\": [\n      \"The verdict is not Consistent.\",\n      \"Some readings are simulated, not measured.\"\n    ]\n  }\n]"
+  },
+  {
+    "kind": "memo",
+    "piece": "abstain",
+    "locale": "hi",
+    "accepted": false,
+    "reply": "[\n  {\n    \"summary\": \"इस फैसले के लिए कसौटी कोई मूल्य नहीं बताती है, और फैसला 'कह नहीं सकते' है।\",\n    \"rules\": [\n      {\n        \"text\": \"2.5 लाख रुपये तक के ऋणों के लिए, LTV 85% तक हो सकता है।\",\n        \"citation\": \"https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859 (para 19)\"\n      },\n      {\n        \"text\": \"सोने के मूल्यांकन के लिए, IBJA या SEBI-विनियमित कमोडिटी एक्सचेंज द्वारा प्रकाशित पिछले 30 दिनों के औसत समापन मूल्य और पिछले दिन के समापन मूल्य में से जो भी कम हो, उस वास्तविक शुद्धता (कैरेट) के सोने के मूल्य का उपयोग किया जाना चाहिए।\",\n        \"citation\": \"https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859\"\n      },\n      {\n        \"text\": \"ऋण स्वीकृति के समय, उधारकर्ता को सोने के परख के दौरान उपस्थित रहना चाहिए, और पत्थरों और कसावट के लिए की गई कटौतियों को स्पष्ट किया जाना चाहिए।\",\n        \"citation\": \"https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859 (para 23)\"\n      },\n      {\n        \"text\": \"उधारकर्ता को ऋणदाता के लेटरहेड पर एक प्रमाण पत्र मिलना चाहिए जिसमें कैरेट में शुद्धता, सकल और शुद्ध वजन, कटौतियाँ, सोने की तस्वीर और उसका मूल्य दिखाया गया हो।\",\n        \"citation\": \"https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859 (para 27)\"\n      },\n      {\n        \"text\": \"ऋणदाताओं को सभी शाखाओं में एक मानकीकृत परख प्रक्रिया का पालन करना चाहिए।\",\n        \"citation\": \"https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859 (para 21)\"\n      }\n    ],\n    \"checks\": [\n      \"ऋणदाता को स्वीकृति पर परख करनी होगी।\",\n      \"ऋण देने से पहले XRF या एक परख केंद्र पर भेजें।\",\n      \"रिकॉर्ड पर कोई HUID नहीं है, परख पर निर्भर रहें।\",\n      \"जारी करते समय, इस रिकॉर्ड के मुकाबले क्लोज-अप फोटो और वजन की दोबारा जाँच करें।\"\n    ],\n    \"red_flags\": [\n      \"निर्णय Consistent नहीं है।\",\n      \"कुछ रीडिंग नकली हैं, मापी नहीं गई हैं।\"\n    ]\n  },\n  {\n    \"summary\": \"इस फैसले के लिए कसौटी कोई मूल्य नहीं बताती है, और फैसला 'कह नहीं सकते' है।\",\n    \"rules\": [\n      {\n        \"text\": \"2.5 लाख रुपये तक के ऋणों के लिए, LTV 85% तक हो सकता है।\",\n        \"citation\": \"https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859 (para 19)\"\n      },\n      {\n        \"text\": \"सोने के मूल्यांकन के लिए, IBJA या SEBI-विनियमित कमोडिटी एक्सचेंज द्वारा प्रकाशित पिछले 30 दिनों के औसत समापन मूल्य और पिछले दिन के समापन मूल्य में से जो भी कम हो, उस वास्तविक शुद्धता (कैरेट) के सोने के मूल्य का उपयोग किया जाना चाहिए।\",\n        \"citation\": \"https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859\"\n      },\n      {\n        \"text\": \"ऋण स्वीकृति के समय, उधारकर्ता को सोने के परख के दौरान उपस्थित रहना चाहिए, और पत्थरों और कसावट के लिए की गई कटौतियों को स्पष्ट किया जाना चाहिए।\",\n        \"citation\": \"https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859 (para 23)\"\n      },\n      {\n        \"text\": \"उधारकर्ता को ऋणदाता के लेटरहेड पर एक प्रमाण पत्र मिलना चाहिए जिसमें कैरेट में शुद्धता, सकल और शुद्ध वजन, कटौतियाँ, सोने की तस्वीर और उसका मूल्य दिखाया गया हो।\",\n        \"citation\": \"https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859 (para 27)\"\n      },\n      {\n        \"text\": \"ऋणदाताओं को सभी शाखाओं में एक मानकीकृत परख प्रक्रिया का पालन करना चाहिए।\",\n        \"citation\": \"https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859 (para 21)\"\n      }\n    ],\n    \"checks\": [\n      \"ऋणदाता को स्वीकृति पर परख करनी होगी।\",\n      \"ऋण देने से पहले XRF या एक परख केंद्र पर भेजें।\",\n      \"रिकॉर्ड पर कोई HUID नहीं है, परख पर निर्भर रहें।\",\n      \"जारी करते समय, इस रिकॉर्ड के मुकाबले क्लोज-अप फोटो और वजन की दोबारा जाँच करें।\"\n    ],\n    \"red_flags\": [\n      \"निर्णय Consistent नहीं है।\",\n      \"कुछ रीडिंग नकली हैं, मापी नहीं गई हैं।\"\n    ]\n  }\n]"
+  }
+]

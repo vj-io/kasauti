@@ -62,4 +62,17 @@ describe("lyzr-setup", () => {
     expect(calls(f2)).toEqual(Object.values(ids.agents).map((id) => `PUT https://agent-prod.studio.lyzr.ai/v3/agents/${id}`));
     expect(again).toEqual(ids);
   });
+
+  it("an agent with _memory gets store_messages and the MEMORY feature (confirmed live: Lyzr refuses memory without store_messages)", async () => {
+    const f = fakeLyzr();
+    const ids: Ids = { ...EMPTY_IDS, agents: { ...EMPTY_IDS.agents, "policy-qa": "pqa", copilot: "cop" }, knowledgeBase: { id: "kb", collection: "c", hash: "x" }, raiPolicy: { id: "rai", name: "kasauti-guard" } };
+    await setup({ root, dryRun: false, apiKey: "k", ids, fetchImpl: f, log: () => {}, only: ["policy-qa"] });
+    const agentCalls = f.mock.calls.filter(([u]) => String(u).includes("/v3/agents/"));
+    expect(agentCalls.map(([u, i]) => `${i!.method} ${u}`)).toEqual(["PUT https://agent-prod.studio.lyzr.ai/v3/agents/pqa"]);
+    const body = JSON.parse(String(agentCalls[0][1]!.body));
+    expect(body.store_messages).toBe(true);
+    expect(body.features).toContainEqual({ type: "MEMORY", config: { provider: "lyzr", max_messages_context_count: 10 }, priority: 0 });
+    expect(body._memory).toBeUndefined();
+  });
 });
+

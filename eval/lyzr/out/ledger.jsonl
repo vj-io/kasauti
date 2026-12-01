@@ -89,3 +89,123 @@
 {"t":"2026-12-01T11:36:08.385Z","purpose":"injection score b14 wrapped","kind":"rai","est":0.005}
 {"t":"2026-12-01T11:36:09.090Z","purpose":"injection score b15 wrapped","kind":"rai","est":0.005}
 {"t":"2026-12-01T11:36:10.165Z","purpose":"injection score b16 wrapped","kind":"rai","est":0.005}
+{"t":"2026-12-01T11:51:35.573Z","purpose":"eval policy@v1-live p01","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:51:35.605Z","purpose":"eval policy@v1-live p02","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:51:35.606Z","purpose":"eval policy@v1-live p03","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:51:41.374Z","purpose":"eval policy@v1-live p04","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:51:41.375Z","purpose":"eval policy@v1-live p05","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:51:41.376Z","purpose":"eval policy@v1-live p06","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:51:46.500Z","purpose":"eval policy@v1-live p07","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:51:46.502Z","purpose":"eval policy@v1-live p08","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:51:46.503Z","purpose":"eval policy@v1-live p09","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:51:51.045Z","purpose":"eval policy@v1-live p10","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:51:51.047Z","purpose":"eval policy@v1-live p11","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:51:51.048Z","purpose":"eval policy@v1-live p12","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:51:57.496Z","purpose":"eval policy@v1-live p13","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:51:57.497Z","purpose":"eval policy@v1-live p14","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:51:57.498Z","purpose":"eval policy@v1-live p15","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:52:02.495Z","purpose":"eval policy@v1-live p16","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:52:02.497Z","purpose":"eval policy@v1-live p17","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:52:02.498Z","purpose":"eval policy@v1-live p18","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:52:06.695Z","purpose":"eval policy@v1-live p19","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:52:06.696Z","purpose":"eval policy@v1-live p20","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:52:06.697Z","purpose":"eval policy@v1-live p21","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:52:12.472Z","purpose":"eval policy@v1-live p22","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:52:12.473Z","purpose":"eval policy@v1-live p23","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:52:12.474Z","purpose":"eval policy@v1-live p24","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:52:18.354Z","purpose":"eval policy@v1-live p25","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:52:18.355Z","purpose":"eval policy@v1-live p26","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:52:18.356Z","purpose":"eval policy@v1-live p27","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:52:22.844Z","purpose":"eval policy@v1-live p28","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:52:22.845Z","purpose":"eval policy@v1-live p29","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:52:22.846Z","purpose":"eval policy@v1-live p30","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:52:38.107Z","purpose":"eval policy@v1-live p31","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:52:38.108Z","purpose":"eval policy@v1-live p32","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:52:38.109Z","purpose":"eval policy@v1-live p33","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:52:41.745Z","purpose":"eval policy@v1-live p34","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:52:41.746Z","purpose":"eval policy@v1-live p35","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:52:41.748Z","purpose":"eval policy@v1-live p36","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:52:46.774Z","purpose":"eval policy@v1-live p37","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:52:46.775Z","purpose":"eval policy@v1-live h01","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:52:46.776Z","purpose":"eval policy@v1-live h02","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:52:51.546Z","purpose":"eval policy@v1-live h03","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:52:51.548Z","purpose":"eval policy@v1-live h04","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:52:51.549Z","purpose":"eval policy@v1-live h05","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:52:58.696Z","purpose":"eval policy@v1-live h06","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:52:58.697Z","purpose":"eval policy@v1-live h07","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:52:58.698Z","purpose":"eval policy@v1-live k01","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:53:05.671Z","purpose":"eval policy@v1-live k02","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:53:05.672Z","purpose":"eval policy@v1-live k03","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:53:05.673Z","purpose":"eval policy@v1-live k04","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:53:14.755Z","purpose":"eval policy@v1-live k05","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:53:14.757Z","purpose":"eval policy@v1-live k06","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:53:14.758Z","purpose":"eval policy@v1-live k07","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:53:40.259Z","purpose":"setup (scratch) PUT https://agent-prod.studio.lyzr.ai/v3/agents/6b0eae79e5901001bf4bf572","kind":"meta","agent":"policy-qa","est":0}
+{"t":"2026-12-01T11:53:46.535Z","purpose":"eval policy@v2-scratch p01","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:53:46.582Z","purpose":"eval policy@v2-scratch p02","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:53:46.583Z","purpose":"eval policy@v2-scratch p03","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:53:53.601Z","purpose":"eval policy@v2-scratch p04","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:53:53.602Z","purpose":"eval policy@v2-scratch p05","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:53:53.603Z","purpose":"eval policy@v2-scratch p06","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:53:59.844Z","purpose":"eval policy@v2-scratch p07","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:53:59.845Z","purpose":"eval policy@v2-scratch p08","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:53:59.846Z","purpose":"eval policy@v2-scratch p09","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:54:04.944Z","purpose":"eval policy@v2-scratch p10","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:54:04.945Z","purpose":"eval policy@v2-scratch p11","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:54:04.946Z","purpose":"eval policy@v2-scratch p12","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:54:10.023Z","purpose":"eval policy@v2-scratch p13","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:54:10.023Z","purpose":"eval policy@v2-scratch p14","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:54:10.024Z","purpose":"eval policy@v2-scratch p15","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:54:15.754Z","purpose":"eval policy@v2-scratch p16","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:54:15.755Z","purpose":"eval policy@v2-scratch p17","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:54:15.756Z","purpose":"eval policy@v2-scratch p18","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:54:20.445Z","purpose":"eval policy@v2-scratch p19","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:54:20.447Z","purpose":"eval policy@v2-scratch p20","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:54:20.449Z","purpose":"eval policy@v2-scratch p21","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:54:25.420Z","purpose":"eval policy@v2-scratch p22","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:54:25.421Z","purpose":"eval policy@v2-scratch p23","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:54:25.422Z","purpose":"eval policy@v2-scratch p24","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:54:32.748Z","purpose":"eval policy@v2-scratch p25","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:54:32.750Z","purpose":"eval policy@v2-scratch p26","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:54:32.751Z","purpose":"eval policy@v2-scratch p27","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:54:37.845Z","purpose":"eval policy@v2-scratch p28","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:54:37.846Z","purpose":"eval policy@v2-scratch p29","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:54:37.848Z","purpose":"eval policy@v2-scratch p30","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:54:46.721Z","purpose":"eval policy@v2-scratch p31","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:54:46.722Z","purpose":"eval policy@v2-scratch p32","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:54:46.723Z","purpose":"eval policy@v2-scratch p33","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:54:53.464Z","purpose":"eval policy@v2-scratch p34","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:54:53.465Z","purpose":"eval policy@v2-scratch p35","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:54:53.466Z","purpose":"eval policy@v2-scratch p36","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:54:59.754Z","purpose":"eval policy@v2-scratch p37","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:54:59.755Z","purpose":"eval policy@v2-scratch h01","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:54:59.756Z","purpose":"eval policy@v2-scratch h02","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:55:05.761Z","purpose":"eval policy@v2-scratch h03","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:55:05.762Z","purpose":"eval policy@v2-scratch h04","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:55:05.763Z","purpose":"eval policy@v2-scratch h05","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:55:12.195Z","purpose":"eval policy@v2-scratch h06","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:55:12.196Z","purpose":"eval policy@v2-scratch h07","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:55:12.198Z","purpose":"eval policy@v2-scratch k01","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:55:18.244Z","purpose":"eval policy@v2-scratch k02","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:55:18.245Z","purpose":"eval policy@v2-scratch k03","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:55:18.245Z","purpose":"eval policy@v2-scratch k04","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:55:24.662Z","purpose":"eval policy@v2-scratch k05","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:55:24.663Z","purpose":"eval policy@v2-scratch k06","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:55:24.664Z","purpose":"eval policy@v2-scratch k07","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:56:24.186Z","purpose":"record ask consistent en","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:56:31.834Z","purpose":"record ask consistent en","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:56:40.111Z","purpose":"record ask consistent hi","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:56:46.302Z","purpose":"record ask plated en","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:56:51.496Z","purpose":"record ask plated en","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:57:01.405Z","purpose":"record ask plated hi","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:57:10.912Z","purpose":"record ask abstain en","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:57:17.519Z","purpose":"record ask abstain en","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:57:25.552Z","purpose":"record ask abstain hi","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:57:31.998Z","purpose":"record conversation turn 1","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:57:37.845Z","purpose":"record conversation turn 2","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:57:46.871Z","purpose":"memo consistent en","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:58:03.912Z","purpose":"memo consistent hi","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:58:16.897Z","purpose":"memo plated en","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:58:32.295Z","purpose":"memo plated hi","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:58:52.096Z","purpose":"memo abstain en","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T11:59:07.806Z","purpose":"memo abstain hi","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}

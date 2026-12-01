@@ -3,6 +3,7 @@
 //
 //   LYZR_API_KEY=... pnpm tsx scripts/lyzr-setup.ts            # create or update
 //   pnpm tsx scripts/lyzr-setup.ts --dry-run                   # print the requests, send nothing
+//   ... --only policy-qa,copilot                                # update only these agents
 //
 // Idempotent: agents with an id are updated (PUT); the RAI policy is created once; the knowledge
 // base is re-created only when lyzr/knowledge changes (new collection, so no duplicate chunks).
@@ -41,6 +42,8 @@ export interface SetupOpts {
   log: (line: string) => void;
   onIds?: (ids: Ids) => void;
   env?: Record<string, string | undefined>;
+  /** Update only these agents (the RAI policy and knowledge base steps still run). */
+  only?: Key[];
 }
 
 export async function setup(o: SetupOpts): Promise<Ids> {
@@ -140,6 +143,7 @@ export async function setup(o: SetupOpts): Promise<Ids> {
 
   // 3. Agents, copilot last.
   for (const key of KEYS) {
+    if (o.only && !o.only.includes(key)) continue;
     const def = JSON.parse(readFileSync(join(o.root, `lyzr/agents/${key}.json`), "utf8")) as Record<string, unknown>;
     const body: Record<string, unknown> = Object.fromEntries(Object.entries(def).filter(([k]) => !k.startsWith("_")));
     // An agent file may pin its own credential (Gemini agents use "lyzr_google"); otherwise OpenAI.
@@ -165,6 +169,12 @@ export async function setup(o: SetupOpts): Promise<Ids> {
         config: { endpoint: `${RAI}/v1/rai/inference`, policy_id: ids.raiPolicy.id, policy_name: ids.raiPolicy.name },
         priority: 0,
       });
+    // Conversation memory (confirmed live 2026-12-01, eval/lyzr/out/experiments/): the MEMORY feature
+    // plus store_messages; Lyzr answers 422 to memory without store_messages, and SHORT_TERM_MEMORY broke chat.
+    if (def._memory) {
+      features.push({ type: "MEMORY", config: { provider: "lyzr", max_messages_context_count: def._memory }, priority: 0 });
+      body.store_messages = true;
+    }
     body.features = features;
     if (def._managed)
       body.managed_agents = Object.entries(def._managed as Record<Key, string>).map(([k, usage]) => ({
@@ -187,6 +197,9 @@ export async function setup(o: SetupOpts): Promise<Ids> {
 
 async function main() {
   const dryRun = process.argv.includes("--dry-run");
+  const onlyArg = process.argv.indexOf("--only");
+  const only = onlyArg >= 0 ? (process.argv[onlyArg + 1].split(",") as Key[]) : undefined;
+  if (only?.some((k) => !KEYS.includes(k))) throw new Error(`--only takes agent keys: ${KEYS.join(", ")}`);
   const apiKey = process.env.LYZR_API_KEY ?? "";
   if (!apiKey && !dryRun) {
     console.error("LYZR_API_KEY is not set. Run with --dry-run to print the requests without sending them.");
@@ -204,6 +217,7 @@ async function main() {
     log: (s) => console.log(s),
     onIds: dryRun ? undefined : write,
     env: process.env,
+    only,
   });
   console.log(dryRun ? "Dry run: nothing sent, lyzr/agent-ids.json unchanged." : `Done. Ids in lyzr/agent-ids.json:\n${JSON.stringify(ids, null, 2)}`);
 }

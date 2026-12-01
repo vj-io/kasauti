@@ -35,10 +35,19 @@ export function introducedNumbers(output: string, input: string): string[] {
   });
 }
 
-/** First JSON object in a model reply (bare, or inside a ``` fence); null if none parses. */
+/** First JSON object in a model reply (bare, inside a ``` fence, or the first element of an array of
+ *  objects, which Gemini sometimes returns); null if none parses. */
 export function parseJsonObject(text: string): Record<string, unknown> | null {
   const fenced = /```(?:json)?\s*([\s\S]*?)```/.exec(text)?.[1];
   const candidate = (fenced ?? text).trim();
+  if (candidate.startsWith("[")) {
+    try {
+      const first = (JSON.parse(candidate) as unknown[])[0];
+      return first && typeof first === "object" && !Array.isArray(first) ? (first as Record<string, unknown>) : null;
+    } catch {
+      return null;
+    }
+  }
   const start = candidate.indexOf("{");
   const end = candidate.lastIndexOf("}");
   if (start < 0 || end < start) return null;

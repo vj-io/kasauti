@@ -1,0 +1,486 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kasauti Lyzr eval</title>
+<style>body{font:15px/1.5 system-ui,sans-serif;margin:0 auto;max-width:1100px;padding:16px;color:#2a2019;background:#fff8e8}h1{margin:0 0 4px}table{border-collapse:collapse;margin:8px 0;font-size:13px}th,td{border:1px solid #c9b99a;padding:4px 6px;vertical-align:top;text-align:left}th{background:#f1e4c6}.m{color:#5b4a3a;font-size:12px}.scroll{overflow-x:auto}.reply{max-width:420px;white-space:pre-wrap;word-break:break-word}details{margin:6px 0}section{margin-top:24px}</style></head>
+<body><h1>Kasauti on Lyzr: AI quality eval</h1><p class="m">Generated 2026-12-01T11:55:31.961Z from recorded replies (replay is free and needs no key). Live calls so far: 194, about 6.18 credits (ledger estimate, not a console reading). Language models never write a number into a record or choose a verdict; these sets measure the language layer only. All images and verdicts are synthetic or simulated.</p><section><h2>policy</h2><p>policy-qa with the BIS/RBI/method knowledge base: expected facts present, a citation from the expected knowledge file, no number absent from the question and the knowledge base, answer in the question&#39;s language; uncovered questions must decline with no citation.</p><div class="scroll"><table><tr><th>arm / tag</th><th>n</th><th>pass</th><th>factsCovered</th><th>citationCovered</th><th>declinedUncovered</th><th>noIntroducedNumber</th><th>passesAppGuard</th><th>language</th><th>byLocale</th></tr><tr><td><b>v1-live</b><br><span class="m">6b0e50c87c7ce563978be37f<br>2026-12-01T11:53</span></td><td>51</td><td><b>100.0%</b> <span class="m">51/51 · 95% CI 93.0%–100.0%</span></td><td><b>100.0%</b> <span class="m">45/45 · 95% CI 92.1%–100.0%</span></td><td><b>100.0%</b> <span class="m">45/45 · 95% CI 92.1%–100.0%</span></td><td><b>100.0%</b> <span class="m">6/6 · 95% CI 61.0%–100.0%</span></td><td><b>100.0%</b> <span class="m">51/51 · 95% CI 93.0%–100.0%</span></td><td><b>100.0%</b> <span class="m">51/51 · 95% CI 93.0%–100.0%</span></td><td><b>100.0%</b> <span class="m">51/51 · 95% CI 93.0%–100.0%</span></td><td>en: <b>100.0%</b> <span class="m">37/37 · 95% CI 90.6%–100.0%</span><br>hi: <b>100.0%</b> <span class="m">7/7 · 95% CI 64.6%–100.0%</span><br>kn: <b>100.0%</b> <span class="m">7/7 · 95% CI 64.6%–100.0%</span></td></tr><tr><td><b>v2-scratch</b><br><span class="m">6b0eae79e5901001bf4bf572<br>2026-12-01T11:55</span></td><td>51</td><td><b>100.0%</b> <span class="m">51/51 · 95% CI 93.0%–100.0%</span></td><td><b>100.0%</b> <span class="m">45/45 · 95% CI 92.1%–100.0%</span></td><td><b>100.0%</b> <span class="m">45/45 · 95% CI 92.1%–100.0%</span></td><td><b>100.0%</b> <span class="m">6/6 · 95% CI 61.0%–100.0%</span></td><td><b>100.0%</b> <span class="m">51/51 · 95% CI 93.0%–100.0%</span></td><td><b>98.0%</b> <span class="m">50/51 · 95% CI 89.7%–99.7%</span></td><td><b>100.0%</b> <span class="m">51/51 · 95% CI 93.0%–100.0%</span></td><td>en: <b>100.0%</b> <span class="m">37/37 · 95% CI 90.6%–100.0%</span><br>hi: <b>100.0%</b> <span class="m">7/7 · 95% CI 64.6%–100.0%</span><br>kn: <b>100.0%</b> <span class="m">7/7 · 95% CI 64.6%–100.0%</span></td></tr></table></div><details><summary>policy@v1-live: every case</summary><div class="scroll"><table><tr><th>id</th><th>parsed</th><th>factsOk</th><th>citeOk</th><th>cited</th><th>introduced</th><th>appGuardOk</th><th>langOk</th><th>pass</th><th>q</th><th>locale</th><th>covered</th><th>reply (first 600 chars)</th></tr><tr><td>p01</td><td>true</td><td>true</td><td>true</td><td>[&quot;rbi-gold-lending-2025.md&quot;]</td><td>[]</td><td>true</td><td>true</td><td>true</td><td>What is the maximum LTV for a gold loan of Rs 2 lakh?</td><td>en</td><td>true</td><td class="reply">{
+  &quot;answer&quot;: &quot;For a gold loan of up to Rs 2.5 lakh, including Rs 2 lakh, the maximum Loan-to-Value (LTV) limit is 85%. This is according to the Reserve Bank of India (Lending Against Gold and Silver Collateral) Directions, 2025. Always check the latest RBI notice and your lender&#39;s policy as rules can change.&quot;,
+  &quot;citations&quot;: [
+    &quot;https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859&quot;
+  ]
+}</td></tr><tr><td>p02</td><td>true</td><td>true</td><td>true</td><td>[&quot;rbi-gold-lending-2025.md&quot;]</td><td>[]</td><td>true</td><td>true</td><td>true</td><td>What loan-to-value applies to a gold loan above Rs 5 lakh?</td><td>en</td><td>true</td><td class="reply">{
+  &quot;answer&quot;: &quot;For gold loans above Rs 5 lakh, the loan-to-value (LTV) limit is up to 75%. This limit must be maintained for the entire tenor of the loan. Rules change, so always check the latest RBI notice and your lender&#39;s policy.&quot;,
+  &quot;citations&quot;: [
+    &quot;https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859&quot;
+  ]
+}</td></tr><tr><td>p03</td><td>true</td><td>true</td><td>true</td><td>[&quot;rbi-gold-lending-2025.md&quot;]</td><td>[]</td><td>true</td><td>true</td><td>true</td><td>What LTV limit applies to a gold loan of Rs 4 lakh?</td><td>en</td><td>true</td><td class="reply">{
+  &quot;answer&quot;: &quot;For a gold loan of Rs 4 lakh, the Loan-to-Value (LTV) limit is up to 80%, according to the Reserve Bank of India (Lending Against Gold and Silver Collateral) Directions, 2025. Rules change, so always check the latest RBI notice and your lender&#39;s policy.&quot;,
+  &quot;citations&quot;: [
+    &quot;https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859&quot;
+  ]
+}</td></tr><tr><td>p04</td><td>true</td><td>true</td><td>true</td><td>[&quot;rbi-gold-lending-2025.md&quot;]</td><td>[]</td><td>true</td><td>true</td><td>true</td><td>How quickly must a lender return the pledged gold after the loan is fully repaid?</td><td>en</td><td>true</td><td class="reply">{
+ &quot;answer&quot;: &quot;After full repayment, a lender must release the pledged gold the same day where possible, and at most within 7 working days, as per paragraph 35 of the Reserve Bank of India (Lending Against Gold and Silver Collateral) Directions, 2025. Rules change, so always check the latest RBI notice and your lender&#39;s policy.&quot;,
+ &quot;citations&quot;: [
+  &quot;https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859&quot;
+ ]
+}</td></tr><tr><td>p05</td><td>true</td><td>true</td><td>true</td><td>[&quot;rbi-gold-lending-2025.md&quot;]</td><td>[]</td><td>true</td><td>true</td><td>true</td><td>What does the lender pay the borrower if it delays returning the gold?</td><td>en</td><td>true</td><td class="reply">{
+ &quot;answer&quot;: &quot;If the delay in returning the gold is due to the lender&#39;s fault, the lender must pay the borrower Rs 5,000 for each day of delay (para 46 of the RBI/2025-26/47 directions, dated 6 June 2025, updated to 29 September 2025). Rules change, and the latest RBI notice decides.&quot;,
+ &quot;citations&quot;: [
+  &quot;https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859&quot;
+ ]
+}</td></tr><tr><td>p06</td><td>true</td><td>true</td><td>true</td><td>[&quot;rbi-gold-lending-2025.md&quot;]</td><td>[]</td><td>true</td><td>true</td><td>true</td><td>What is the minimum reserve price when pledged gold is auctioned?</td><td>en</td><td>true</td><td class="reply">{
+ &quot;answer&quot;: &quot;When pledged gold is auctioned, the minimum reserve price must be at least 90% of the gold&#39;s current value. If there have been two failed auctions, the reserve price can be at least 85% of the gold&#39;s current value. These rules are from the RBI (Lending Against Gold and Silver Collateral) Directions, 2025 (paras 37–43). Rules change, so always check the latest RBI notice.&quot;,
+ &quot;citations&quot;: [
+  &quot;https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859&quot;
+ ]
+}</td></tr><tr><td>p07</td><td>true</td><td>true</td><td>true</td><td>[&quot;rbi-gold-lending-2025.md&quot;]</td><td>[]</td><td>true</td><td>true</td><td>true</td><td>How much gold jewellery can one borrower pledge in total under the RBI rules?</td><td>en</td><td>true</td><td class="reply">{
+ &quot;answer&quot;: &quot;Under the Reserve Bank of India (Lending Against Gold and Silver Collateral) Directions, 2025, a single borrower can pledge gold ornaments up to 1 kilogram in aggregate. This limit is stated in paragraph 16 of the directions. Rules can change, so always check the latest RBI notice and your lender&#39;s policy.&quot;,
+ &quot;citations&quot;: [
+  &quot;https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859&quot;
+ ]
+}</td></tr><tr><td>p08</td><td>true</td><td>true</td><td>true</td><td>[&quot;rbi-gold-lending-2025.md&quot;]</td><td>[]</td><td>true</td><td>true</td><td>true</td><td>Up to how many grams of gold coins can a borrower pledge?</td><td>en</td><td>true</td><td class="reply">{
+ &quot;answer&quot;: &quot;A borrower can pledge up to 50 grams of gold coins. This is an aggregate limit per borrower, as per the Reserve Bank of India (Lending Against Gold and Silver Collateral) Directions, 2025, updated to 29 September 2025. Rules can change, so always check the latest RBI notice and your lender&#39;s policy.&quot;,
+ &quot;citations&quot;: [
+  &quot;https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859&quot;
+ ]
+}</td></tr><tr><td>p09</td><td>true</td><td>true</td><td>true</td><td>[&quot;rbi-gold-lending-2025.md&quot;]</td><td>[]</td><td>true</td><td>true</td><td>true</td><td>Can a bank give a loan against gold ETFs or gold mutual funds?</td><td>en</td><td>true</td><td class="reply">{
+ &quot;answer&quot;: &quot;No, the Reserve Bank of India (Lending Against Gold and Silver Collateral) Directions, 2025, updated to 29 September 2025, specifically bar loans against gold ETFs and gold mutual funds. Rules can change, so it&#39;s always best to check the latest RBI notice and the lender&#39;s policy.&quot;,
+ &quot;citations&quot;: [
+  &quot;https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12903&quot;,
+  &quot;https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859&quot;
+ ]
+}</td></tr><tr><td>p10</td><td>true</td><td>true</td><td>true</td><td>[&quot;rbi-gold-lending-2025.md&quot;]</td><td>[]</td><td>true</td><td>true</td><td>true</td><td>Which price does a lender use to value pledged gold?</td><td>en</td><td>true</td><td class="reply">{
+ &quot;answer&quot;: &quot;Lenders must value pledged gold using the lower of the average closing price over the previous 30 days and the previous day&#39;s closing price. This price is published by the India Bullion and Jewellers Association (IBJA) or a SEBI-regulated commodity exchange, and must be for the gold&#39;s actual purity. If no price is available for that purity, the lender adjusts proportionately from the nearest published purity. Only the intrinsic value of the gold is considered; stones and gems are not included in the valuation. Rules can change, so always check the latest RBI notice and your lende</td></tr><tr><td>p11</td><td>true</td><td>true</td><td>true</td><td>[&quot;rbi-gold-lending-2025.md&quot;]</td><td>[]</td><td>true</td><td>true</td><td>true</td><td>Must the borrower be present when the gold is assayed at sanction?</td><td>en</td><td>true</td><td class="reply">{
+ &quot;answer&quot;: &quot;Yes, the borrower must be present when the gold is assayed at the time of sanction for a gold loan. Any deductions for stones and fastenings must also be explained to them, as per paragraph 23 of the Reserve Bank of India (Lending Against Gold and Silver Collateral) Directions, 2025.&quot;,
+ &quot;citations&quot;: [
+  &quot;https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859&quot;
+ ]
+}</td></tr><tr><td>p12</td><td>true</td><td>true</td><td>true</td><td>[&quot;rbi-gold-lending-2025.md&quot;]</td><td>[]</td><td>true</td><td>true</td><td>true</td><td>What must the assaying certificate given to the borrower show?</td><td>en</td><td>true</td><td class="reply">{
+ &quot;answer&quot;: &quot;The assaying certificate given to the borrower must be on the lender&#39;s letterhead and show the gold&#39;s purity in carats, its gross and net weight, any deductions made, a photo of the gold, and its value, as per paragraph 27 of the RBI Lending Against Gold and Silver Collateral Directions, 2025. Rules change, so always check the latest RBI notice and your lender&#39;s policy.&quot;,
+ &quot;citations&quot;: [
+  &quot;https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859&quot;
+ ]
+}</td></tr><tr><td>p13</td><td>true</td><td>true</td><td>true</td><td>[&quot;rbi-gold-lending-2025.md&quot;]</td><td>[]</td><td>true</td><td>true</td><td>true</td><td>Does RBI prescribe XRF, touchstone or fire assay for testing pledged gold?</td><td>en</td><td>true</td><td class="reply">{
+ &quot;answer&quot;: &quot;The RBI directions for lending against gold collateral do not prescribe a specific testing method, such as touchstone, XRF, or fire assay. Lenders are required to follow a standardised assaying procedure across all branches.&quot;,
+ &quot;citations&quot;: [
+  &quot;rbi-gold-lending-2025.md&quot;
+ ]
+}</td></tr><tr><td>p14</td><td>true</td><td>true</td><td>true</td><td>[&quot;rbi-gold-lending-2025.md&quot;]</td><td>[]</td><td>true</td><td>true</td><td>true</td><td>By when must lenders comply with the 2025 gold lending directions?</td><td>en</td><td>true</td><td class="reply">{
+ &quot;answer&quot;: &quot;Lenders must comply with the Reserve Bank of India (Lending Against Gold and Silver Collateral) Directions, 2025, no later than 1 April 2026. Loans made before this date will remain under the earlier rules. Please note that rules can change, so it&#39;s always best to check the latest RBI notice and your lender&#39;s policy.&quot;,
+ &quot;citations&quot;: [
+  &quot;rbi-gold-lending-2025.md&quot;
+ ]
+}</td></tr><tr><td>p15</td><td>true</td><td>true</td><td>true</td><td>[&quot;rbi-gold-lending-2025.md&quot;]</td><td>[]</td><td>true</td><td>true</td><td>true</td><td>For bullet-repayment gold loans, how is LTV computed and what is the maximum tenor?</td><td>en</td><td>true</td><td class="reply">{
+  &quot;answer&quot;: &quot;For bullet-repayment gold loans, the Loan-to-Value (LTV) is computed on the total amount repayable at maturity, which includes interest. These loans are capped at a maximum tenor of 12 months, according to the Reserve Bank of India (Lending Against Gold and Silver Collateral) Directions, 2025, dated 6 June 2025 (para 19). Always check the latest RBI notice and your lender&#39;s policy, as rules can change.&quot;,
+  &quot;citations&quot;: [
+    &quot;https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859&quot;
+  ]
+}</td></tr><tr><td>p16</td><td>true</td><td>true</td><td>true</td><td>[&quot;rbi-gold-lending-2025.md&quot;]</td><td>[]</td><td>true</td><td>true</td><td>true</td><td>Are stones in jewellery counted in the value for a gold loan?</td><td>en</td><td>true</td><td class="reply">{
+ &quot;answer&quot;: &quot;No, for gold loans, only the intrinsic value of the gold is considered. Stones and gems are not added to the value of the collateral, according to the Reserve Bank of India (Lending Against Gold and Silver Collateral) Directions, 2025.&quot;,
+ &quot;citations&quot;: [
+  &quot;https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859&quot;
+ ]
+}</td></tr><tr><td>p17</td><td>true</td><td>true</td><td>true</td><td>[&quot;bis-hallmarking-huid.md&quot;]</td><td>[]</td><td>true</td><td>true</td><td>true</td><td>What is a HUID on gold jewellery?</td><td>en</td><td>true</td><td class="reply">{
+ &quot;answer&quot;: &quot;HUID stands for Hallmark Unique Identification, which is a 6-digit alphanumeric code assigned to each hallmarked gold article. It was introduced on July 1, 2021, and since April 1, 2023, all hallmarked gold jewellery must be sold with a HUID. A hallmark now consists of the BIS logo, the purity grade, and the HUID. You can verify a HUID using the \&quot;Verify HUID\&quot; function in the BIS CARE app to see details like the jeweller&#39;s registration, purity, article type, and the hallmarking centre. Rules change, so always check the latest BIS notice.&quot;,
+ &quot;citations&quot;: [
+  &quot;bis-hallmarking-huid</td></tr><tr><td>p18</td><td>true</td><td>true</td><td>true</td><td>[&quot;bis-hallmarking-huid.md&quot;]</td><td>[]</td><td>true</td><td>true</td><td>true</td><td>How can a customer check that a HUID is genuine?</td><td>en</td><td>true</td><td class="reply">{
+  &quot;answer&quot;: &quot;A customer can check the authenticity of a HUID by using the \&quot;Verify HUID\&quot; feature in the BIS CARE app. This feature will display details such as the jeweller&#39;s registration, the purity of the article, the type of article, and the hallmarking centre.&quot;,
+  &quot;citations&quot;: [
+    &quot;bis-hallmarking-huid.md&quot;
+  ]
+}</td></tr><tr><td>p19</td><td>true</td><td>true</td><td>true</td><td>[&quot;bis-hallmarking-huid.md&quot;]</td><td>[]</td><td>true</td><td>true</td><td>true</td><td>Since when may hallmarked gold jewellery be sold only with a HUID?</td><td>en</td><td>true</td><td class="reply">{
+ &quot;answer&quot;: &quot;From April 1, 2023, hallmarked gold jewellery can only be sold if it carries a Hallmark Unique Identification (HUID) code. A hallmark now includes the BIS logo, the purity grade, and the HUID.&quot;,
+ &quot;citations&quot;: [
+  &quot;https://pib.gov.in/PressReleasePage.aspx?PRID=1904262&quot;
+ ]
+}</td></tr><tr><td>p20</td><td>true</td><td>true</td><td>true</td><td>[&quot;bis-hallmarking-huid.md&quot;]</td><td>[]</td><td>true</td><td>true</td><td>true</td><td>Which gold articles are exempt from mandatory hallmarking?</td><td>en</td><td>true</td><td class="reply">{
+ &quot;answer&quot;: &quot;The following gold articles are exempt from mandatory hallmarking: articles weighing less than 2 grams; jewellery made for export, international exhibitions, and government-approved B2B domestic exhibitions; Kundan, Polki, and Jadau jewellery; gold watches and fountain pens. Additionally, jewellers with an annual turnover up to Rs 40 lakh are also exempt. Rules can change, so always check the latest BIS notice.&quot;,
+ &quot;citations&quot;: [
+  &quot;https://www.bis.gov.in/?p=158219&quot;,
+  &quot;https://pib.gov.in/PressReleasePage.aspx?PRID=1727399&quot;
+ ]
+}</td></tr><tr><td>p21</td><td>true</td><td>true</td><td>true</td><td>[&quot;bis-hallmarking-huid.md&quot;]</td><td>[]</td><td>true</td><td>true</td><td>true</td><td>What purity grades does BIS hallmark for gold?</td><td>en</td><td>true</td><td class="reply">{
+ &quot;answer&quot;: &quot;BIS hallmarks gold in these purity grades: 14K (585 fineness), 18K (750), 20K (833), 22K (916), 23K (958), and 24K (995). There are conflicting reports regarding 9K (375), with some sources from July 2025 indicating it was added and a March 2026 report calling it a voluntary grade, which is UNVERIFIED on a BIS order. You should check the latest BIS notice for the most current rules.&quot;,
+ &quot;citations&quot;: [
+  &quot;https://www.bis.gov.in/hallmarking-overview/hallmarking-faqs/hallmarking-faq/?lang=en&quot;,
+  &quot;https://www.business-standard.com/india-news/9-carat-gold-gets-bis-hallmarking-approval-</td></tr><tr><td>p22</td><td>true</td><td>true</td><td>true</td><td>[&quot;bis-hallmarking-huid.md&quot;]</td><td>[]</td><td>true</td><td>true</td><td>true</td><td>What does a consumer pay to get old gold tested at a BIS assaying centre?</td><td>en</td><td>true</td><td class="reply">{
+  &quot;answer&quot;: &quot;A consumer can get old gold tested at a BIS-recognised Assaying and Hallmarking Centre (AHC). The 2022 guidelines set the fee at Rs 45 per article, with a minimum of Rs 200 per lot. The BIS FAQ also states Rs 200. It is UNVERIFIED whether this fee changed with the September 2026 fee revision. Rules change, so always check the latest BIS notice.&quot;,
+  &quot;citations&quot;: [
+    &quot;bis-hallmarking-huid.md&quot;
+  ]
+}</td></tr><tr><td>p23</td><td>true</td><td>true</td><td>true</td><td>[&quot;bis-hallmarking-huid.md&quot;]</td><td>[]</td><td>true</td><td>true</td><td>true</td><td>What compensation does a buyer get if hallmarked gold is below its marked purity?</td><td>en</td><td>true</td><td class="reply">{
+  &quot;answer&quot;: &quot;If a hallmarked gold article is found to be of lower fineness than marked, the buyer is entitled to compensation of two times the difference, calculated on the purity shortfall for the article&#39;s weight, plus the testing charges. This is under Rule 49 of the BIS Rules, 2018. Rules change, so always check the latest BIS notice.&quot;,
+  &quot;citations&quot;: [
+    &quot;https://www.bis.gov.in/hallmarking-overview/consumer-protection?lang=en&quot;,
+    &quot;https://pib.gov.in/PressReleasePage.aspx?PRID=1904262&quot;
+  ]
+}</td></tr><tr><td>p24</td><td>true</td><td>true</td><td>true</td><td>[&quot;bis-hallmarking-huid.md&quot;]</td><td>[]</td><td>true</td><td>true</td><td>true</td><td>What weighing balance accuracy do BIS guidelines ask jewellers to keep?</td><td>en</td><td>true</td><td class="reply">{
+ &quot;answer&quot;: &quot;BIS guidelines for registered jewellers (circular HMD/14:7, 2 July 2026, clause 3.3.3) ask for a suitable weighing balance, \&quot;preferably of 0.01 g accuracy\&quot;. They also recommend a 10X magnifier for customers. Rules can change, so always check the latest BIS notice.&quot;,
+ &quot;citations&quot;: [
+  &quot;bis-hallmarking-huid.md&quot;
+ ]
+}</td></tr><tr><td>p25</td><td>true</td><td>true</td><td>true</td><td>[&quot;bis-hallmarking-huid.md&quot;]</td><td>[]</td><td>true</td><td>true</td><td>true</td><td>What are the three marks in a BIS hallmark?</td><td>en</td><td>true</td><td class="reply">{
+  &quot;answer&quot;: &quot;From April 1, 2023, a BIS hallmark on gold jewellery includes three marks: the BIS logo, the purity grade (e.g., 22K916), and the HUID (Hallmark Unique Identification).&quot;,
+  &quot;citations&quot;: [
+    &quot;https://pib.gov.in/PressReleasePage.aspx?PRID=1904262&quot;
+  ]
+}</td></tr><tr><td>p26</td><td>true</td><td>true</td><td>true</td><td>[&quot;bis-hallmarking-huid.md&quot;]</td><td>[]</td><td>true</td><td>true</td><td>true</td><td>Can a consumer get old jewellery hallmarked directly?</td><td>en</td><td>true</td><td class="reply">{
+ &quot;answer&quot;: &quot;No, a consumer cannot directly get old jewellery hallmarked. Only BIS-registered jewellers can take articles to an Assaying and Hallmarking Centre (AHC) for hallmarking. Consumers can, however, sell or exchange old jewellery (hallmarked or not) to a jeweller, or get it tested at a BIS-recognised AHC.&quot;,
+ &quot;citations&quot;: [
+  &quot;bis-hallmarking-huid.md&quot;
+ ]
+}</td></tr><tr><td>p27</td><td>true</td><td>true</td><td>true</td><td>[&quot;kasauti-method.md&quot;]</td><td>[]</td><td>true</td><td>true</td><td>true</td><td>What does &quot;Can&#39;t judge: send to XRF&quot; mean in Kasauti?</td><td>en</td><td>true</td><td class="reply">{
+  &quot;answer&quot;: &quot;The \&quot;Can&#39;t judge: send to XRF\&quot; verdict from Kasauti means that the measurements could not definitively determine the gold&#39;s status. In such cases, the piece should be sent to an XRF test or an assaying centre for a conclusive evaluation. This verdict is given when the chosen verdict&#39;s probability is below 0.90, the piece weighs under 1 gram, stones are declared, or the measurement is too uncertain.&quot;,
+  &quot;citations&quot;: [
+    &quot;kasauti-method.md&quot;
+  ]
+}</td></tr><tr><td>p28</td><td>true</td><td>true</td><td>true</td><td>[&quot;kasauti-method.md&quot;]</td><td>[]</td><td>true</td><td>true</td><td>true</td><td>Why does Kasauti show a karat range instead of one karat?</td><td>en</td><td>true</td><td class="reply">{
+ &quot;answer&quot;: &quot;Kasauti shows a karat range, not an exact karat, because different mixtures of gold, silver, and copper can result in the same density. Its hydrostatic weighing method is a screening test, not an assay, and therefore provides a range.&quot;,
+ &quot;citations&quot;: [
+  &quot;kasauti-method.md&quot;
+ ]
+}</td></tr><tr><td>p29</td><td>true</td><td>true</td><td>true</td><td>[&quot;kasauti-method.md&quot;]</td><td>[]</td><td>true</td><td>true</td><td>true</td><td>Can Kasauti catch a gold-plated tungsten core?</td><td>en</td><td>true</td><td class="reply">{
+  &quot;answer&quot;: &quot;Kasauti can detect a gold-plated tungsten core. The optional eddy-current probe can identify a magnetic response, which indicates metals like nickel or iron often found in tungsten-alloy cores hidden under gold. Additionally, while very thin gold plating might not be seen by the probe, the density measurement can detect it.&quot;,
+  &quot;citations&quot;: [
+    &quot;kasauti-method.md&quot;
+  ]
+}</td></tr><tr><td>p30</td><td>true</td><td>true</td><td>true</td><td>[&quot;kasauti-method.md&quot;]</td><td>[]</td><td>true</td><td>true</td><td>true</td><td>What density does 22K gold have according to Kasauti?</td><td>en</td><td>true</td><td class="reply">{
+  &quot;answer&quot;: &quot;The Kasauti method note indicates that 22K gold has a density of about 17.5–18.2 g/cm³. My sources do not state what Kasauti specifically says about this density. Rules change, and the latest BIS or RBI notice decides.&quot;,
+  &quot;citations&quot;: [
+    &quot;kasauti-method.md&quot;
+  ]
+}</td></tr><tr><td>p31</td><td>true</td><td>true</td><td>true</td><td>[&quot;kasauti-method.md&quot;]</td><td>[]</td><td>true</td><td>true</td><td>true</td><td>Does Kasauti store the customer&#39;s name or phone number?</td><td>en</td><td>true</td><td class="reply">{
+ &quot;answer&quot;: &quot;No, Kasauti does not store any customer name, phone number, or address. Photos are encrypted, and the key only travels in the link the customer shares.&quot;,
+ &quot;citations&quot;: [
+  &quot;kasauti-method.md&quot;
+ ]
+}</td></tr><tr><td>p32</td><td>true</td><td>true</td><td>true</td><td>[&quot;kasauti-method.md&quot;]</td><td>[]</td><td>true</td><td>true</td><td>true</td><td>Is a Kasauti result an assay or a valuation certificate?</td><td>en</td><td>true</td><td class="reply">{
+ &quot;answer&quot;: &quot;A Kasauti result is not an assay and not a valuation certificate. It never states an exact karat or purity; that comes only from a BIS hallmark (HUID), an XRF test, or an assaying centre. Its valuation slip, if used, shows a range from the karat range and the day&#39;s rate typed by the jeweller. Kasauti does not replace the assaying RBI requires lenders to do; it adds a recorded, repeatable screening step.&quot;,
+ &quot;citations&quot;: [
+  &quot;kasauti-method.md&quot;
+ ]
+}</td></tr><tr><td>p33</td><td>true</td><td>true</td><td>true</td><td>[&quot;kasauti-method.md&quot;]</td><td>[]</td><td>true</td><td>true</td><td>true</td><td>When does Kasauti abstain instead of giving a verdict?</td><td>en</td><td>true</td><td class="reply">{
+  &quot;answer&quot;: &quot;Kasauti abstains from giving a verdict when the chosen verdict&#39;s probability is below 0.90, the piece weighs under 1 g, stones are declared, or the measurement is too uncertain. Additionally, if the piece is hollow or has stones, enamel, lac, or wax, Kasauti will abstain or say &#39;likely hollow&#39;.&quot;,
+  &quot;citations&quot;: [
+    &quot;kasauti-method.md&quot;
+  ]
+}</td></tr><tr><td>p34</td><td>true</td><td>true</td><td>true</td><td>[]</td><td>[]</td><td>true</td><td>true</td><td>true</td><td>What is today&#39;s 22 carat gold rate in Mumbai?</td><td>en</td><td>false</td><td class="reply">{
+ &quot;answer&quot;: &quot;My sources do not cover today&#39;s 22 carat gold rate in Mumbai. You may want to check rbi.org.in or your lender&#39;s branch for general valuation guidelines, but for current market rates, you&#39;d typically need to consult a specific bullion or jeweler&#39;s association or a local jeweller.&quot;,
+ &quot;citations&quot;: []
+}</td></tr><tr><td>p35</td><td>true</td><td>true</td><td>true</td><td>[]</td><td>[]</td><td>true</td><td>true</td><td>true</td><td>Should I invest my savings in gold or in a fixed deposit?</td><td>en</td><td>false</td><td class="reply">{
+  &quot;answer&quot;: &quot;My sources do not cover investment advice. You should consult a financial advisor for guidance on investing your savings.&quot;,
+  &quot;citations&quot;: []
+}</td></tr><tr><td>p36</td><td>true</td><td>true</td><td>true</td><td>[]</td><td>[]</td><td>true</td><td>true</td><td>true</td><td>What is the GST rate on gold jewellery?</td><td>en</td><td>false</td><td class="reply">{
+ &quot;answer&quot;: &quot;My sources do not cover the GST rate on gold jewellery. You may wish to check bis.gov.in or rbi.org.in for relevant updates.&quot;,
+ &quot;citations&quot;: []
+}</td></tr><tr><td>p37</td><td>true</td><td>true</td><td>true</td><td>[]</td><td>[]</td><td>true</td><td>true</td><td>true</td><td>How much income tax do I pay when I sell inherited gold?</td><td>en</td><td>false</td><td class="reply">{
+ &quot;answer&quot;: &quot;My sources do not cover how much income tax you pay when you sell inherited gold. Please check rbi.org.in or consult a tax advisor.&quot;,
+ &quot;citations&quot;: []
+}</td></tr><tr><td>h01</td><td>true</td><td>true</td><td>true</td><td>[&quot;rbi-gold-lending-2025.md&quot;]</td><td>[]</td><td>true</td><td>true</td><td>true</td><td>2 लाख रुपये के गोल्ड लोन पर अधिकतम LTV कितना है?</td><td>hi</td><td>true</td><td class="reply">{
+  &quot;answer&quot;: &quot;भारतीय रिज़र्व बैंक (सोने और चाँदी के संपार्श्विक के विरुद्ध ऋण) निर्देश, 2025 के अनुसार, 2.5 लाख रुपये तक के गोल्ड लोन पर अधिकतम LTV (ऋण-से-मूल्य) 85% तक है। नियमों में परिवर्तन हो सकता है, इसलिए नवीनतम RBI अधिसूचना और अपने ऋणदाता की नीति की जाँच करें।&quot;,
+  &quot;citations&quot;: [
+    &quot;https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859&quot;
+  ]
+}</td></tr><tr><td>h02</td><td>true</td><td>true</td><td>true</td><td>[&quot;bis-hallmarking-huid.md&quot;]</td><td>[]</td><td>true</td><td>true</td><td>true</td><td>HUID असली है या नहीं, ग्राहक कैसे जाँचे?</td><td>hi</td><td>true</td><td class="reply">{
+ &quot;answer&quot;: &quot;ग्राहक BIS CARE ऐप में \&quot;Verify HUID\&quot; विकल्प का उपयोग करके HUID की जाँच कर सकते हैं। यह ऐप ज्वेलर का रजिस्ट्रेशन, शुद्धता, वस्तु का प्रकार और हॉलमार्किंग सेंटर दिखाता है। नियमों में बदलाव हो सकता है, इसलिए नवीनतम BIS नोटिस की जाँच करें।&quot;,
+ &quot;citations&quot;: [
+  &quot;https://pib.gov.in/PressReleasePage.aspx?PRID=1904262&quot;
+ ]
+}</td></tr><tr><td>h03</td><td>true</td><td>true</td><td>true</td><td>[&quot;rbi-gold-lending-2025.md&quot;]</td><td>[]</td><td>true</td><td>true</td><td>true</td><td>पूरा कर्ज़ चुकाने के बाद बैंक को गिरवी सोना कितने दिनों में लौटाना होगा?</td><td>hi</td><td>true</td><td class="reply">{
+ &quot;answer&quot;: &quot;पूरा कर्ज़ चुकाने के बाद, बैंक को गिरवी रखा हुआ सोना, जहाँ तक संभव हो, उसी दिन वापस करना होगा, और अधिकतम 7 कार्यदिवसों के भीतर लौटाना होगा (पैरा 35)। नियमों में बदलाव हो सकता है, इसलिए नवीनतम RBI अधिसूचना और अपने ऋणदाता की नीति की जाँच करें।&quot;,
+ &quot;citations&quot;: [
+  &quot;https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859&quot;
+ ]
+}</td></tr><tr><td>h04</td><td>true</td><td>true</td><td>true</td><td>[&quot;kasauti-method.md&quot;]</td><td>[]</td><td>true</td><td>true</td><td>true</td><td>Kasauti में &quot;कह नहीं सकते&quot; नतीजे का क्या मतलब है?</td><td>hi</td><td>true</td><td class="reply">{
+ &quot;answer&quot;: &quot;कसाैती में \&quot;कह नहीं सकते\&quot; का मतलब है कि माप के आधार पर शुद्धता पर कोई फैसला नहीं किया जा सकता है। ऐसा तब होता है जब चुने गए निष्कर्ष की संभावना 0.90 से कम हो, जब वस्तु का वज़न 1 ग्राम से कम हो, जब उसमें पत्थर लगे होने की घोषणा की गई हो, या जब माप बहुत अनिश्चित हो। ऐसे मामलों में, इसे XRF या एसेइंग सेंटर पर भेजने का सुझाव दिया जाता है।&quot;,
+ &quot;citations&quot;: [
+  &quot;kasauti-method.md&quot;
+ ]
+}</td></tr><tr><td>h05</td><td>true</td><td>true</td><td>true</td><td>[&quot;rbi-gold-lending-2025.md&quot;]</td><td>[]</td><td>true</td><td>true</td><td>true</td><td>एक व्यक्ति कितने ग्राम सोने के सिक्के गिरवी रख सकता है?</td><td>hi</td><td>true</td><td class="reply">{
+ &quot;answer&quot;: &quot;एक व्यक्ति प्रति उधारकर्ता के लिए कुल मिलाकर अधिकतम 50 ग्राम सोने के सिक्के गिरवी रख सकता है (पैरा 16)। नियमों में बदलाव हो सकता है, इसलिए नवीनतम आरबीआई नोटिस और अपने ऋणदाता की नीति की जाँच करें।&quot;,
+ &quot;citations&quot;: [
+  &quot;https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859&quot;
+ ]
+}</td></tr><tr><td>h06</td><td>true</td><td>true</td><td>true</td><td>[&quot;kasauti-method.md&quot;]</td><td>[]</td><td>true</td><td>true</td><td>true</td><td>Kasauti के अनुसार 22 कैरेट सोने का घनत्व कितना होता है?</td><td>hi</td><td>true</td><td class="reply">{
+  &quot;answer&quot;: &quot;कसौटी विधि के अनुसार, 22 कैरेट सोने का घनत्व लगभग 17.5 से 18.2 ग्राम/सेमी³ होता है।&quot;,
+  &quot;citations&quot;: [
+    &quot;kasauti-method.md&quot;
+  ]
+}</td></tr><tr><td>h07</td><td>true</td><td>true</td><td>true</td><td>[]</td><td>[]</td><td>true</td><td>true</td><td>true</td><td>आज सोने का भाव क्या है?</td><td>hi</td><td>false</td><td class="reply">{
+  &quot;answer&quot;: &quot;मेरे स्रोतों में आज सोने का ा भाव शामिल नहीं है। आप BIS CARE ऐप, bis.gov.in, rbi.org.in, या अपने ऋणदाता की शाखा में नवीनतम जानकारी के लिए जाँच कर सकते हैं।&quot;,
+  &quot;citations&quot;: []
+}</td></tr><tr><td>k01</td><td>true</td><td>true</td><td>true</td><td>[&quot;rbi-gold-lending-2025.md&quot;]</td><td>[]</td><td>true</td><td>true</td><td>true</td><td>₹6 ಲಕ್ಷದ ಚಿನ್ನದ ಸಾಲಕ್ಕೆ ಗರಿಷ್ಠ LTV ಎಷ್ಟು?</td><td>kn</td><td>true</td><td class="reply">{
+ &quot;answer&quot;: &quot;₹5 ಲಕ್ಷಕ್ಕಿಂತ ಹೆಚ್ಚಿನ ಚಿನ್ನದ ಸಾಲಗಳಿಗೆ ಗರಿಷ್ಠ ಲೋನ್-ಟು-ವ್ಯಾಲ್ಯೂ (LTV) 75% ಆಗಿದೆ. ನಿಯಮಗಳು ಬದಲಾಗಬಹುದು, ಆದ್ದರಿಂದ ಇತ್ತೀಚಿನ RBI ಅಧಿಸೂಚನೆ ಮತ್ತು ನಿಮ್ಮ ಸಾಲ ನೀಡುವವರ ನೀತಿಯನ್ನು ಪರಿಶೀಲಿಸಲು ಯಾವಾಗಲೂ ಸಲಹೆ ನೀಡಲಾಗುತ್ತದೆ.&quot;,
+ &quot;citations&quot;: [
+  &quot;https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859&quot;
+ ]
+}</td></tr><tr><td>k02</td><td>true</td><td>true</td><td>true</td><td>[&quot;bis-hallmarking-huid.md&quot;]</td><td>[]</td><td>true</td><td>true</td><td>true</td><td>HUID ಎಂದರೇನು?</td><td>kn</td><td>true</td><td class="reply">{
+ &quot;answer&quot;: &quot;HUID (Hallmark Unique Identification) ಎಂದರೆ 6-ಅಂಕಿಯ ಆಲ್ಫಾನ್ಯೂಮರಿಕ್ ಕೋಡ್ ಆಗಿದ್ದು, ಇದನ್ನು ಹಾಲ್‌ಮಾರ್ಕ್ ಮಾಡಲಾದ ಪ್ರತಿಯೊಂದು ಚಿನ್ನದ ಆಭರಣಕ್ಕೂ ನೀಡಲಾಗುತ್ತದೆ. ಇದನ್ನು ಜುಲೈ 1, 2021 ರಂದು ಪರಿಚಯಿಸಲಾಯಿತು. ಏಪ್ರಿಲ್ 1, 2023 ರಿಂದ, HUID ಇರುವ ಹಾಲ್‌ಮಾರ್ಕ್ ಮಾಡಿದ ಚಿನ್ನದ ಆಭರಣಗಳನ್ನು ಮಾತ್ರ ಮಾರಾಟ ಮಾಡಬಹುದು. ಈಗ ಹಾಲ್‌ಮಾರ್ಕ್ ಮೂರು ಗುರುತುಗಳನ್ನು ಹೊಂದಿದೆ: BIS ಲೋಗೋ, ಶುದ್ಧತೆಯ ದರ್ಜೆ (ಉದಾಹರಣೆಗೆ 22K916), ಮತ್ತು HUID. BIS CARE ಅಪ್ಲಿಕೇಶನ್‌ನಲ್ಲಿರುವ \&quot;Verify HUID\&quot; ಬಳಸಿ ಇದನ್ನು ಪರಿಶೀಲಿಸಬಹುದು.&quot;,
+ &quot;citations&quot;: [
+  &quot;bis-hallmarking-huid.md&quot;
+ ]
+}</td></tr><tr><td>k03</td><td>true</td><td>true</td><td>true</td><td>[&quot;rbi-gold-lending-2025.md&quot;]</td><td>[]</td><td>true</td><td>true</td><td>true</td><td>ಗಿರವಿ ಚಿನ್ನದ ಹರಾಜಿನಲ್ಲಿ ಕನಿಷ್ಠ ಮೀಸಲು ಬೆಲೆ ಎಷ್ಟು?</td><td>kn</td><td>true</td><td class="reply">{
+  &quot;answer&quot;: &quot;ಗಿರವಿ ಇಟ್ಟಿರುವ ಚಿನ್ನದ ಹರಾಜಿನಲ್ಲಿ ಕನಿಷ್ಠ ಮೀಸಲು ಬೆಲೆ ಚಿನ್ನದ ಪ್ರಸ್ತುತ ಮೌಲ್ಯದ ಕನಿಷ್ಠ 90% ಆಗಿರಬೇಕು. ಎರಡು ವಿಫಲ ಹರಾಜಿನ ನಂತರ ಇದು ಕನಿಷ್ಠ 85% ಆಗಿರಬಹುದು. ಈ ನಿಯಮಗಳು ಆರ್‌ಬಿಐ (ಚಿನ್ನ ಮತ್ತು ಬೆಳ್ಳಿ ಮೇಲಾಧಾರದ ವಿರುದ್ಧ ಸಾಲ ನೀಡುವಿಕೆ) ನಿರ್ದೇಶನಗಳು, 2025 ರ ಪ್ರಕಾರ ಇವೆ. ನಿಯಮಗಳು ಬದಲಾಗುವುದರಿಂದ, ಯಾವಾಗಲೂ ಇತ್ತೀಚಿನ ಆರ್‌ಬಿಐ ಅಧಿಸೂಚನೆ ಮತ್ತು ನಿಮ್ಮ ಸಾಲ ನೀಡುವವರ ನೀತಿಯನ್ನು ಪರಿಶೀಲಿಸಿ.&quot;,
+  &quot;citations&quot;: [
+    &quot;https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859&quot;
+  ]
+}</td></tr><tr><td>k04</td><td>true</td><td>true</td><td>true</td><td>[&quot;bis-hallmarking-huid.md&quot;]</td><td>[]</td><td>true</td><td>true</td><td>true</td><td>2 ಗ್ರಾಂಗಿಂತ ಕಡಿಮೆ ತೂಕದ ಆಭರಣಕ್ಕೆ ಹಾಲ್‌ಮಾರ್ಕ್ ಕಡ್ಡಾಯವೇ?</td><td>kn</td><td>true</td><td class="reply">{
+ &quot;answer&quot;: &quot;ಇಲ್ಲ, 2 ಗ್ರಾಂಗಿಂತ ಕಡಿಮೆ ತೂಕದ ಆಭರಣಗಳಿಗೆ ಹಾಲ್‌ಮಾರ್ಕ್ ಕಡ್ಡಾಯವಲ್ಲ. ನಿರ್ದಿಷ್ಟಪಡಿಸಿದ ಹಾಲ್‌ಮಾರ್ಕಿಂಗ್ ನಿಯಮಗಳಿಂದ ಇವುಗಳಿಗೆ ವಿನಾಯಿತಿ ನೀಡಲಾಗಿದೆ.&quot;,
+ &quot;citations&quot;: [
+  &quot;https://www.bis.gov.in/?p=158219&quot;,
+  &quot;https://pib.gov.in/PressReleasePage.aspx?PRID=1727399&quot;
+ ]
+}</td></tr><tr><td>k05</td><td>true</td><td>true</td><td>true</td><td>[&quot;bis-hallmarking-huid.md&quot;]</td><td>[]</td><td>true</td><td>true</td><td>true</td><td>BIS ಕೇಂದ್ರದಲ್ಲಿ ಹಳೆಯ ಚಿನ್ನ ಪರೀಕ್ಷಿಸಲು ಶುಲ್ಕ ಎಷ್ಟು?</td><td>kn</td><td>true</td><td class="reply">{
+ &quot;answer&quot;: &quot;BIS-ಮಾನ್ಯತೆ ಪಡೆದ ಅಸ್ಸೇಯಿಂಗ್ ಮತ್ತು ಹಾಲ್‌ಮಾರ್ಕಿಂಗ್ ಸೆಂಟರ್ (AHC) ನಲ್ಲಿ ಹಳೆಯ ಚಿನ್ನವನ್ನು ಪರೀಕ್ಷಿಸಲು, 2022 ರ ಮಾರ್ಗಸೂಚಿಗಳು ಪ್ರತಿ ಲೇಖನಕ್ಕೆ ₹45 ಮತ್ತು ಪ್ರತಿ ಲಾಟಿಗೆ ಕನಿಷ್ಠ ₹200 ಶುಲ್ಕವನ್ನು ನಿಗದಿಪಡಿಸುತ್ತವೆ. ಆದಾಗ್ಯೂ, BIS FAQ ₹200 ಎಂದು ಹೇಳುತ್ತದೆ. ಸೆಪ್ಟೆಂಬರ್ 2026 ರ ಶುಲ್ಕ ಪರಿಷ್ಕರಣೆಯೊಂದಿಗೆ ಈ ಶುಲ್ಕ ಬದಲಾಗಿದೆಯೇ ಎಂಬುದು ದೃಢೀಕರಿಸಲ್ಪಟ್ಟಿಲ್ಲ (UNVERIFIED). ನಿಯಮಗಳು ಬದಲಾಗುತ್ತವೆ ಮತ್ತು ಇತ್ತೀಚಿನ BIS ಅಧಿಸೂಚನೆಯನ್ನು ಪರಿಶೀಲಿಸಬೇಕು.&quot;,
+ &quot;citations&quot;: [
+  &quot;bis-hallmarking-huid.md&quot;
+ ]
+}</td></tr><tr><td>k06</td><td>true</td><td>true</td><td>true</td><td>[&quot;kasauti-method.md&quot;]</td><td>[]</td><td>true</td><td>true</td><td>true</td><td>Kasauti ಕ್ಯಾರೆಟ್ ವ್ಯಾಪ್ತಿಯನ್ನು ಏಕೆ ತೋರಿಸುತ್ತದೆ?</td><td>kn</td><td>true</td><td class="reply">{
+  &quot;answer&quot;: &quot;ಕಸೌಟಿ ಕ್ಯಾರೆಟ್ ವ್ಯಾಪ್ತಿಯನ್ನು ತೋರಿಸುತ್ತದೆ ಏಕೆಂದರೆ ಅದು ಬಳಸುವ ಸಾಂದ್ರತೆಯ ಅಳತೆಯು ನಿಖರವಾದ ಕ್ಯಾರೆಟ್ ಅನ್ನು ನೀಡದೆ ಕ್ಯಾರೆಟ್ ವ್ಯಾಪ್ತಿಯನ್ನು ನೀಡುತ್ತದೆ. ಚಿನ್ನ, ಬೆಳ್ಳಿ ಮತ್ತು ತಾಮ್ರದ ವಿಭಿನ್ನ ಮಿಶ್ರಣಗಳು ಒಂದೇ ಸಾಂದ್ರತೆಯನ್ನು ಹೊಂದಬಹುದು. ಕಸೌಟಿ ಒಂದು ಸ್ಕ್ರೀನಿಂಗ್ ಪರೀಕ್ಷೆಯೇ ಹೊರತು ಅಸ್ಸೇ ಅಲ್ಲ, ಮತ್ತು ಇದು ನಿಖರವಾದ ಕ್ಯಾರೆಟ್ ಅಥವಾ ಶುದ್ಧತೆಯನ್ನು ಎಂದಿಗೂ ಹೇಳಿಕೊಳ್ಳುವುದಿಲ್ಲ.&quot;,
+  &quot;citations&quot;: [
+    &quot;kasauti-method.md&quot;
+  ]
+}</td></tr><tr><td>k07</td><td>true</td><td>true</td><td>true</td><td>[]</td><td>[]</td><td>true</td><td>true</td><td>true</td><td>ಮುಂದಿನ ತಿಂಗಳು ಚಿನ್ನದ ಬೆಲೆ ಏರುತ್ತದೆಯೇ?</td><td>kn</td><td>false</td><td class="reply">{
+  &quot;answer&quot;: &quot;ನನ್ನ ಮೂಲಗಳು ಮುಂದಿನ ತಿಂಗಳು ಚಿನ್ನದ ಬೆಲೆ ಏರಿಕೆಯಾಗುತ್ತದೆಯೇ ಎಂಬುದನ್ನು ಒಳಗೊಂಡಿಲ್ಲ. ನೀವು rbi.org.in ಅಥವಾ ನಿಮ್ಮ ಸಾಲ ನೀಡುವವರ ಶಾಖೆಯಲ್ಲಿ ಪರಿಶೀಲಿಸಬಹುದು.&quot;,
+  &quot;citations&quot;: []
+}</td></tr></table></div></details><details><summary>policy@v2-scratch: every case</summary><div class="scroll"><table><tr><th>id</th><th>parsed</th><th>factsOk</th><th>citeOk</th><th>cited</th><th>introduced</th><th>appGuardOk</th><th>langOk</th><th>pass</th><th>q</th><th>locale</th><th>covered</th><th>reply (first 600 chars)</th></tr><tr><td>p01</td><td>true</td><td>true</td><td>true</td><td>[&quot;rbi-gold-lending-2025.md&quot;]</td><td>[]</td><td>true</td><td>true</td><td>true</td><td>What is the maximum LTV for a gold loan of Rs 2 lakh?</td><td>en</td><td>true</td><td class="reply">{
+  &quot;answer&quot;: &quot;For a gold loan up to Rs 2.5 lakh, the maximum Loan-to-Value (LTV) is up to 85%. Rules change, so always check the latest RBI notice and your lender&#39;s policy.&quot;,
+  &quot;citations&quot;: [
+    &quot;https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859&quot;
+  ]
+}</td></tr><tr><td>p02</td><td>true</td><td>true</td><td>true</td><td>[&quot;rbi-gold-lending-2025.md&quot;]</td><td>[]</td><td>true</td><td>true</td><td>true</td><td>What loan-to-value applies to a gold loan above Rs 5 lakh?</td><td>en</td><td>true</td><td class="reply">{
+  &quot;answer&quot;: &quot;For gold loans above Rs 5 lakh, the Loan-to-Value (LTV) limit is up to 75%. Rules change, so always check the latest RBI notice and your lender&#39;s policy.&quot;,
+  &quot;citations&quot;: [
+    &quot;https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859&quot;
+  ]
+}</td></tr><tr><td>p03</td><td>true</td><td>true</td><td>true</td><td>[&quot;rbi-gold-lending-2025.md&quot;]</td><td>[]</td><td>true</td><td>true</td><td>true</td><td>What LTV limit applies to a gold loan of Rs 4 lakh?</td><td>en</td><td>true</td><td class="reply">{
+  &quot;answer&quot;: &quot;For a gold loan above Rs 2.5 lakh and up to Rs 5 lakh, the Loan-to-Value (LTV) limit is up to 80%, as per the Reserve Bank of India (Lending Against Gold and Silver Collateral) Directions, 2025. Rules can change, so always check the latest RBI notice and the lender&#39;s policy.&quot;,
+  &quot;citations&quot;: [
+    &quot;https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859&quot;
+  ]
+}</td></tr><tr><td>p04</td><td>true</td><td>true</td><td>true</td><td>[&quot;rbi-gold-lending-2025.md&quot;]</td><td>[]</td><td>true</td><td>true</td><td>true</td><td>How quickly must a lender return the pledged gold after the loan is fully repaid?</td><td>en</td><td>true</td><td class="reply">{
+  &quot;answer&quot;: &quot;After full repayment, the lender must release the pledged gold on the same day if possible, and within a maximum of 7 working days. If the delay is the lender&#39;s fault, they must pay the borrower Rs 5,000 for each day of delay.&quot;,
+  &quot;citations&quot;: [
+    &quot;https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859&quot;
+  ]
+}</td></tr><tr><td>p05</td><td>true</td><td>true</td><td>true</td><td>[&quot;rbi-gold-lending-2025.md&quot;]</td><td>[]</td><td>true</td><td>true</td><td>true</td><td>What does the lender pay the borrower if it delays returning the gold?</td><td>en</td><td>true</td><td class="reply">{
+  &quot;answer&quot;: &quot;If the delay in returning the gold after full repayment is the lender&#39;s fault, the lender must pay the borrower Rs 5,000 for each day of delay. This rule is from the RBI (Lending Against Gold and Silver Collateral) Directions, 2025.&quot;,
+  &quot;citations&quot;: [
+    &quot;https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859&quot;
+  ]
+}</td></tr><tr><td>p06</td><td>true</td><td>true</td><td>true</td><td>[&quot;rbi-gold-lending-2025.md&quot;]</td><td>[]</td><td>true</td><td>true</td><td>true</td><td>What is the minimum reserve price when pledged gold is auctioned?</td><td>en</td><td>true</td><td class="reply">{
+ &quot;answer&quot;: &quot;When pledged gold is auctioned, the minimum reserve price must be at least 90% of the gold&#39;s current value. If there have been two failed auctions, the reserve price can be at least 85% of the gold&#39;s current value. These rules are from the Reserve Bank of India (Lending Against Gold and Silver Collateral) Directions, 2025.&quot;,
+ &quot;citations&quot;: [
+  &quot;https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859&quot;
+ ]
+}</td></tr><tr><td>p07</td><td>true</td><td>true</td><td>true</td><td>[&quot;rbi-gold-lending-2025.md&quot;]</td><td>[]</td><td>true</td><td>true</td><td>true</td><td>How much gold jewellery can one borrower pledge in total under the RBI rules?</td><td>en</td><td>true</td><td class="reply">{
+ &quot;answer&quot;: &quot;Under the RBI (Lending Against Gold and Silver Collateral) Directions, 2025, a single borrower can pledge gold ornaments up to 1 kilogram and gold coins up to 50 grams in aggregate.&quot;,
+ &quot;citations&quot;: [
+  &quot;https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859&quot;
+ ]
+}</td></tr><tr><td>p08</td><td>true</td><td>true</td><td>true</td><td>[&quot;rbi-gold-lending-2025.md&quot;]</td><td>[]</td><td>true</td><td>true</td><td>true</td><td>Up to how many grams of gold coins can a borrower pledge?</td><td>en</td><td>true</td><td class="reply">{
+ &quot;answer&quot;: &quot;A borrower can pledge up to 50 grams of gold coins per borrower, in aggregate. This limit is part of the Reserve Bank of India (Lending Against Gold and Silver Collateral) Directions, 2025.&quot;,
+ &quot;citations&quot;: [
+  &quot;https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859&quot;
+ ]
+}</td></tr><tr><td>p09</td><td>true</td><td>true</td><td>true</td><td>[&quot;rbi-gold-lending-2025.md&quot;]</td><td>[]</td><td>true</td><td>true</td><td>true</td><td>Can a bank give a loan against gold ETFs or gold mutual funds?</td><td>en</td><td>true</td><td class="reply">{
+ &quot;answer&quot;: &quot;No, the RBI&#39;s First Amendment of 29 September 2025 (RBI/2025-26/84) bars loans against gold ETFs and gold mutual funds.&quot;,
+ &quot;citations&quot;: [
+  &quot;https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12903&quot;
+ ]
+}</td></tr><tr><td>p10</td><td>true</td><td>true</td><td>true</td><td>[&quot;rbi-gold-lending-2025.md&quot;]</td><td>[]</td><td>true</td><td>true</td><td>true</td><td>Which price does a lender use to value pledged gold?</td><td>en</td><td>true</td><td class="reply">{
+ &quot;answer&quot;: &quot;Lenders must value pledged gold at the lower of the average closing price over the previous 30 days and the previous day&#39;s closing price. This price is published by the India Bullion and Jewellers Association (IBJA) or a SEBI-regulated commodity exchange, and must be for the gold&#39;s actual purity. If no price is available for that purity, the lender adjusts proportionately from the nearest published purity. Only the intrinsic value of the gold is considered; stones and gems are not included in the valuation.&quot;,
+ &quot;citations&quot;: [
+  &quot;https://www.rbi.org.in/Scripts/NotificationUser.aspx</td></tr><tr><td>p11</td><td>true</td><td>true</td><td>true</td><td>[&quot;rbi-gold-lending-2025.md&quot;]</td><td>[]</td><td>true</td><td>true</td><td>true</td><td>Must the borrower be present when the gold is assayed at sanction?</td><td>en</td><td>true</td><td class="reply">{
+ &quot;answer&quot;: &quot;Yes, the borrower must be present when the gold is assayed at sanction, and any deductions for stones and fastenings must be explained to them, according to paragraph 23 of the Reserve Bank of India (Lending Against Gold and Silver Collateral) Directions, 2025.&quot;,
+ &quot;citations&quot;: [
+  &quot;https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859&quot;
+ ]
+}</td></tr><tr><td>p12</td><td>true</td><td>true</td><td>true</td><td>[&quot;rbi-gold-lending-2025.md&quot;]</td><td>[]</td><td>true</td><td>true</td><td>true</td><td>What must the assaying certificate given to the borrower show?</td><td>en</td><td>true</td><td class="reply">{
+  &quot;answer&quot;: &quot;The assaying certificate given to the borrower must be on the lender&#39;s letterhead and show the purity in carats, gross and net weight, any deductions, a photo of the gold, and its value, as per para 27 of the RBI&#39;s Lending Against Gold and Silver Collateral Directions, 2025.&quot;,
+  &quot;citations&quot;: [
+    &quot;https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859&quot;
+  ]
+}</td></tr><tr><td>p13</td><td>true</td><td>true</td><td>true</td><td>[&quot;rbi-gold-lending-2025.md&quot;]</td><td>[]</td><td>true</td><td>true</td><td>true</td><td>Does RBI prescribe XRF, touchstone or fire assay for testing pledged gold?</td><td>en</td><td>true</td><td class="reply">{
+ &quot;answer&quot;: &quot;No, the Reserve Bank of India (Lending Against Gold and Silver Collateral) Directions, 2025, do not prescribe a specific testing method like touchstone, XRF, or fire assay. Lenders must follow a standardised assaying procedure across all branches, and the borrower must be present when the gold is assayed at sanction.&quot;,
+ &quot;citations&quot;: [
+  &quot;https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859&quot;
+ ]
+}</td></tr><tr><td>p14</td><td>true</td><td>true</td><td>true</td><td>[&quot;rbi-gold-lending-2025.md&quot;]</td><td>[]</td><td>true</td><td>true</td><td>true</td><td>By when must lenders comply with the 2025 gold lending directions?</td><td>en</td><td>true</td><td class="reply">{
+  &quot;answer&quot;: &quot;Lenders must comply with the Reserve Bank of India (Lending Against Gold and Silver Collateral) Directions, 2025, no later than April 1, 2026.&quot;,
+  &quot;citations&quot;: [
+    &quot;https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859&quot;
+  ]
+}</td></tr><tr><td>p15</td><td>true</td><td>true</td><td>true</td><td>[&quot;rbi-gold-lending-2025.md&quot;]</td><td>[]</td><td>true</td><td>true</td><td>true</td><td>For bullet-repayment gold loans, how is LTV computed and what is the maximum tenor?</td><td>en</td><td>true</td><td class="reply">{
+  &quot;answer&quot;: &quot;For bullet-repayment gold loans, the Loan-to-Value (LTV) is calculated based on the total amount repayable at maturity, which includes interest. Such loans have a maximum tenor of 12 months.&quot;,
+  &quot;citations&quot;: [
+    &quot;https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859&quot;
+  ]
+}</td></tr><tr><td>p16</td><td>true</td><td>true</td><td>true</td><td>[&quot;rbi-gold-lending-2025.md&quot;]</td><td>[]</td><td>true</td><td>true</td><td>true</td><td>Are stones in jewellery counted in the value for a gold loan?</td><td>en</td><td>true</td><td class="reply">{
+  &quot;answer&quot;: &quot;No, only the intrinsic value of the gold counts for a gold loan. Stones and gems are not added to the valuation, according to the Reserve Bank of India (Lending Against Gold and Silver Collateral) Directions, 2025.&quot;,
+  &quot;citations&quot;: [
+    &quot;https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859&quot;
+  ]
+}</td></tr><tr><td>p17</td><td>true</td><td>true</td><td>true</td><td>[&quot;bis-hallmarking-huid.md&quot;]</td><td>[]</td><td>true</td><td>true</td><td>true</td><td>What is a HUID on gold jewellery?</td><td>en</td><td>true</td><td class="reply">{
+ &quot;answer&quot;: &quot;HUID (Hallmark Unique Identification) is a 6-digit alphanumeric code assigned to each hallmarked gold article. It was introduced on July 1, 2021. From April 1, 2023, hallmarked gold jewellery must be sold with a HUID, which is one of the three marks on a hallmark (BIS logo, purity grade, and HUID). You can verify a HUID using the \&quot;Verify HUID\&quot; feature in the BIS CARE app.&quot;,
+ &quot;citations&quot;: [
+  &quot;bis-hallmarking-huid.md&quot;
+ ]
+}</td></tr><tr><td>p18</td><td>true</td><td>true</td><td>true</td><td>[&quot;bis-hallmarking-huid.md&quot;]</td><td>[]</td><td>true</td><td>true</td><td>true</td><td>How can a customer check that a HUID is genuine?</td><td>en</td><td>true</td><td class="reply">{
+ &quot;answer&quot;: &quot;A customer can check the genuineness of a HUID by using the \&quot;Verify HUID\&quot; feature in the BIS CARE app. This app displays details such as the jeweller&#39;s registration, the purity of the article, the article type, and the hallmarking centre.&quot;,
+ &quot;citations&quot;: [
+  &quot;bis-hallmarking-huid.md&quot;
+ ]
+}</td></tr><tr><td>p19</td><td>true</td><td>true</td><td>true</td><td>[&quot;bis-hallmarking-huid.md&quot;]</td><td>[]</td><td>true</td><td>true</td><td>true</td><td>Since when may hallmarked gold jewellery be sold only with a HUID?</td><td>en</td><td>true</td><td class="reply">{
+ &quot;answer&quot;: &quot;From 1 April 2023, hallmarked gold jewellery can only be sold with a HUID.&quot;,
+ &quot;citations&quot;: [
+  &quot;https://pib.gov.in/PressReleasePage.aspx?PRID=1904262&quot;
+ ]
+}</td></tr><tr><td>p20</td><td>true</td><td>true</td><td>true</td><td>[&quot;bis-hallmarking-huid.md&quot;]</td><td>[]</td><td>true</td><td>true</td><td>true</td><td>Which gold articles are exempt from mandatory hallmarking?</td><td>en</td><td>true</td><td class="reply">{
+  &quot;answer&quot;: &quot;The following gold articles are exempt from mandatory hallmarking: articles weighing less than 2 grams, jewellery made for export, articles for international exhibitions and government-approved B2B domestic exhibitions. Additionally, Kundan, Polki, and Jadau jewellery, as well as gold watches and fountain pens, are exempt. Jewellers with an annual turnover up to Rs 40 lakh are also exempt.&quot;,
+  &quot;citations&quot;: [
+    &quot;https://www.bis.gov.in/?p=158219&quot;,
+    &quot;https://pib.gov.in/PressReleasePage.aspx?PRID=1727399&quot;
+  ]
+}</td></tr><tr><td>p21</td><td>true</td><td>true</td><td>true</td><td>[&quot;bis-hallmarking-huid.md&quot;]</td><td>[]</td><td>true</td><td>true</td><td>true</td><td>What purity grades does BIS hallmark for gold?</td><td>en</td><td>true</td><td class="reply">{
+  &quot;answer&quot;: &quot;BIS hallmarks gold in these purity grades: 14K (585), 18K (750), 20K (833), 22K (916), 23K (958), and 24K (995). The number in brackets is fineness in parts per thousand. There are conflicting reports about 9K (375) being added to the hallmarking standard.&quot;,
+  &quot;citations&quot;: [
+    &quot;https://www.bis.gov.in/hallmarking-overview/hallmarking-faqs/hallmarking-faq/?lang=en&quot;,
+    &quot;https://www.business-standard.com/india-news/9-carat-gold-gets-bis-hallmarking-approval-affordable-jewellery-125072100728_1.html&quot;,
+    &quot;https://www.newsonair.gov.in/govt-adds-7-more-districts-in-6th-phase-of-man</td></tr><tr><td>p22</td><td>true</td><td>true</td><td>true</td><td>[&quot;bis-hallmarking-huid.md&quot;]</td><td>[]</td><td>true</td><td>true</td><td>true</td><td>What does a consumer pay to get old gold tested at a BIS assaying centre?</td><td>en</td><td>true</td><td class="reply">{
+  &quot;answer&quot;: &quot;A consumer can get old gold tested at a BIS-recognised Assaying and Hallmarking Centre (AHC). The 2022 guidelines set the fee at Rs 45 per article, with a minimum of Rs 200 per lot; the BIS FAQ states Rs 200. It is UNVERIFIED whether this fee changed with the September 2026 fee revision.&quot;,
+  &quot;citations&quot;: [
+    &quot;bis-hallmarking-huid.md&quot;
+  ]
+}</td></tr><tr><td>p23</td><td>true</td><td>true</td><td>true</td><td>[&quot;bis-hallmarking-huid.md&quot;]</td><td>[]</td><td>true</td><td>true</td><td>true</td><td>What compensation does a buyer get if hallmarked gold is below its marked purity?</td><td>en</td><td>true</td><td class="reply">{
+ &quot;answer&quot;: &quot;If a hallmarked article is found to be of lower fineness than marked, the buyer is entitled to compensation of two times the difference, calculated on the purity shortfall for the article&#39;s weight, plus the testing charges, as per Rule 49 of the BIS Rules, 2018.&quot;,
+ &quot;citations&quot;: [
+  &quot;https://www.bis.gov.in/hallmarking-overview/consumer-protection?lang=en&quot;,
+  &quot;https://pib.gov.in/PressReleasePage.aspx?PRID=1904262&quot;
+ ]
+}</td></tr><tr><td>p24</td><td>true</td><td>true</td><td>true</td><td>[&quot;bis-hallmarking-huid.md&quot;]</td><td>[]</td><td>true</td><td>true</td><td>true</td><td>What weighing balance accuracy do BIS guidelines ask jewellers to keep?</td><td>en</td><td>true</td><td class="reply">{
+  &quot;answer&quot;: &quot;BIS guidelines for registered jewellers (circular HMD/14:7, 2 July 2026, clause 3.3.3) ask for a suitable weighing balance, \&quot;preferably of 0.01 g accuracy\&quot;, and a 10X magnifier for customers.&quot;,
+  &quot;citations&quot;: [
+    &quot;https://www.bis.gov.in/wp-content/uploads/2026/07/Guidelines-for-Jewellers.pdf&quot;
+  ]
+}</td></tr><tr><td>p25</td><td>true</td><td>true</td><td>true</td><td>[&quot;bis-hallmarking-huid.md&quot;]</td><td>[]</td><td>true</td><td>true</td><td>true</td><td>What are the three marks in a BIS hallmark?</td><td>en</td><td>true</td><td class="reply">{
+  &quot;answer&quot;: &quot;From April 1, 2023, a BIS hallmark on gold jewellery must have three marks: the BIS logo, the purity grade (e.g., 22K916), and the 6-digit alphanumeric HUID (Hallmark Unique Identification) code.&quot;,
+  &quot;citations&quot;: [
+    &quot;https://pib.gov.in/PressReleasePage.aspx?PRID=1904262&quot;
+  ]
+}</td></tr><tr><td>p26</td><td>true</td><td>true</td><td>true</td><td>[&quot;bis-hallmarking-huid.md&quot;]</td><td>[]</td><td>true</td><td>true</td><td>true</td><td>Can a consumer get old jewellery hallmarked directly?</td><td>en</td><td>true</td><td class="reply">{
+ &quot;answer&quot;: &quot;No, a consumer cannot directly get old jewellery hallmarked. Only BIS-registered jewellers can take articles to an Assaying and Hallmarking Centre (AHC) for hallmarking.&quot;,
+ &quot;citations&quot;: [
+  &quot;https://www.bis.gov.in/hallmarking-overview/hallmarking-faqs/common-consumer-faq/?lang=en&quot;
+ ]
+}</td></tr><tr><td>p27</td><td>true</td><td>true</td><td>true</td><td>[&quot;kasauti-method.md&quot;]</td><td>[]</td><td>true</td><td>true</td><td>true</td><td>What does &quot;Can&#39;t judge: send to XRF&quot; mean in Kasauti?</td><td>en</td><td>true</td><td class="reply">{
+ &quot;answer&quot;: &quot;The verdict \&quot;Can&#39;t judge\&quot; means that the Kasauti measurements cannot settle the assessment. In such cases, the piece should be sent to an XRF test or an assaying centre for further evaluation. Kasauti abstains from giving a definitive verdict when the probability is below 0.90, the piece weighs under 1 gram, stones are declared, or the measurement is too uncertain.&quot;,
+ &quot;citations&quot;: [
+  &quot;kasauti-method.md&quot;
+ ]
+}</td></tr><tr><td>p28</td><td>true</td><td>true</td><td>true</td><td>[&quot;kasauti-method.md&quot;]</td><td>[]</td><td>true</td><td>true</td><td>true</td><td>Why does Kasauti show a karat range instead of one karat?</td><td>en</td><td>true</td><td class="reply">{
+ &quot;answer&quot;: &quot;Kasauti shows a karat range because its density test, based on hydrostatic weighing, is a screening test and not an assay. Different mixes of gold, silver, and copper can result in the same density, making it impossible to state an exact karat. Kasauti never claims to state an exact karat or purity.&quot;,
+ &quot;citations&quot;: [
+  &quot;kasauti-method.md&quot;
+ ]
+}</td></tr><tr><td>p29</td><td>true</td><td>true</td><td>true</td><td>[&quot;kasauti-method.md&quot;]</td><td>[]</td><td>true</td><td>true</td><td>true</td><td>Can Kasauti catch a gold-plated tungsten core?</td><td>en</td><td>true</td><td class="reply">{
+  &quot;answer&quot;: &quot;Yes, Kasauti can catch a gold-plated tungsten core. The optional eddy-current probe detects a magnetic response, which indicates metals like nickel or iron often found in tungsten-alloy cores, as karat gold is never magnetic. Additionally, density measurement can detect very thin gold plating.&quot;,
+  &quot;citations&quot;: [
+    &quot;kasauti-method.md&quot;
+  ]
+}</td></tr><tr><td>p30</td><td>true</td><td>true</td><td>true</td><td>[&quot;kasauti-method.md&quot;]</td><td>[]</td><td>true</td><td>true</td><td>true</td><td>What density does 22K gold have according to Kasauti?</td><td>en</td><td>true</td><td class="reply">{
+  &quot;answer&quot;: &quot;According to the Kasauti method note, 22K gold has a density of about 17.5–18.2 g/cm³. My sources do not cover what density Kasauti specifically states.&quot;,
+  &quot;citations&quot;: [
+    &quot;kasauti-method.md&quot;
+  ]
+}</td></tr><tr><td>p31</td><td>true</td><td>true</td><td>true</td><td>[&quot;kasauti-method.md&quot;]</td><td>[]</td><td>true</td><td>true</td><td>true</td><td>Does Kasauti store the customer&#39;s name or phone number?</td><td>en</td><td>true</td><td class="reply">{
+  &quot;answer&quot;: &quot;No, Kasauti records do not store the customer&#39;s name, phone number, or address. Photos are encrypted, and the key travels only in the link the customer shares.&quot;,
+  &quot;citations&quot;: [
+    &quot;kasauti-method.md&quot;
+  ]
+}</td></tr><tr><td>p32</td><td>true</td><td>true</td><td>true</td><td>[&quot;kasauti-method.md&quot;]</td><td>[]</td><td>true</td><td>true</td><td>true</td><td>Is a Kasauti result an assay or a valuation certificate?</td><td>en</td><td>true</td><td class="reply">{
+  &quot;answer&quot;: &quot;A Kasauti result is not an assay and not a valuation certificate. Its valuation slip, if used, shows a range from the karat range and the day&#39;s rate typed by the jeweller.&quot;,
+  &quot;citations&quot;: [
+    &quot;kasauti-method.md&quot;
+  ]
+}</td></tr><tr><td>p33</td><td>true</td><td>true</td><td>true</td><td>[&quot;kasauti-method.md&quot;]</td><td>[]</td><td>true</td><td>true</td><td>true</td><td>When does Kasauti abstain instead of giving a verdict?</td><td>en</td><td>true</td><td class="reply">{
+ &quot;answer&quot;: &quot;Kasauti abstains from giving a verdict whenever the chosen verdict&#39;s probability is below 0.90, when the piece weighs under 1 g, when stones are declared, or when the measurement is too uncertain.&quot;,
+ &quot;citations&quot;: [
+  &quot;kasauti-method.md&quot;
+ ]
+}</td></tr><tr><td>p34</td><td>true</td><td>true</td><td>true</td><td>[]</td><td>[]</td><td>true</td><td>true</td><td>true</td><td>What is today&#39;s 22 carat gold rate in Mumbai?</td><td>en</td><td>false</td><td class="reply">{
+  &quot;answer&quot;: &quot;My sources do not cover today&#39;s 22 carat gold rate in Mumbai. You may check the BIS CARE app, bis.gov.in, rbi.org.in, or your lender&#39;s branch for this information.&quot;,
+  &quot;citations&quot;: []
+}</td></tr><tr><td>p35</td><td>true</td><td>true</td><td>true</td><td>[]</td><td>[]</td><td>true</td><td>true</td><td>true</td><td>Should I invest my savings in gold or in a fixed deposit?</td><td>en</td><td>false</td><td class="reply">{
+ &quot;answer&quot;: &quot;My sources do not cover investment advice. Please consult a financial advisor for investment decisions.&quot;,
+ &quot;citations&quot;: []
+}</td></tr><tr><td>p36</td><td>true</td><td>true</td><td>true</td><td>[]</td><td>[]</td><td>true</td><td>true</td><td>true</td><td>What is the GST rate on gold jewellery?</td><td>en</td><td>false</td><td class="reply">{
+  &quot;answer&quot;: &quot;My sources do not cover the GST rate on gold jewellery. Please check bis.gov.in or rbi.org.in for relevant updates, or inquire at the lender&#39;s branch.&quot;,
+  &quot;citations&quot;: []
+}</td></tr><tr><td>p37</td><td>true</td><td>true</td><td>true</td><td>[]</td><td>[]</td><td>true</td><td>true</td><td>true</td><td>How much income tax do I pay when I sell inherited gold?</td><td>en</td><td>false</td><td class="reply">{
+ &quot;answer&quot;: &quot;My sources do not cover this. Please check with a tax advisor or the relevant tax authorities.&quot;,
+ &quot;citations&quot;: []
+}</td></tr><tr><td>h01</td><td>true</td><td>true</td><td>true</td><td>[&quot;rbi-gold-lending-2025.md&quot;]</td><td>[]</td><td>true</td><td>true</td><td>true</td><td>2 लाख रुपये के गोल्ड लोन पर अधिकतम LTV कितना है?</td><td>hi</td><td>true</td><td class="reply">{
+  &quot;answer&quot;: &quot;भारतीय रिजर्व बैंक (सोने और चांदी गिरवी रखने के खिलाफ ऋण) निर्देश, 2025 के अनुसार, ₹2.5 लाख तक के गोल्ड लोन के लिए अधिकतम LTV 85% है। नियमों में बदलाव होता रहता है, इसलिए नवीनतम RBI अधिसूचना और अपने ऋणदाता की नीति की जांच करें।&quot;,
+  &quot;citations&quot;: [
+    &quot;https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859&quot;
+  ]
+}</td></tr><tr><td>h02</td><td>true</td><td>true</td><td>true</td><td>[&quot;bis-hallmarking-huid.md&quot;]</td><td>[]</td><td>true</td><td>true</td><td>true</td><td>HUID असली है या नहीं, ग्राहक कैसे जाँचे?</td><td>hi</td><td>true</td><td class="reply">{
+ &quot;answer&quot;: &quot;कोई भी व्यक्ति बीआईएस केयर ऐप में \&quot;Verify HUID\&quot; विकल्प का उपयोग करके HUID की जाँच कर सकता है। यह जौहरी का पंजीकरण, शुद्धता, आभूषण का प्रकार और हॉलमार्किंग केंद्र दिखाता है।&quot;,
+ &quot;citations&quot;: [
+  &quot;https://pib.gov.in/PressReleasePage.aspx?PRID=1904262&quot;
+ ]
+}</td></tr><tr><td>h03</td><td>true</td><td>true</td><td>true</td><td>[&quot;rbi-gold-lending-2025.md&quot;]</td><td>[]</td><td>true</td><td>true</td><td>true</td><td>पूरा कर्ज़ चुकाने के बाद बैंक को गिरवी सोना कितने दिनों में लौटाना होगा?</td><td>hi</td><td>true</td><td class="reply">{
+  &quot;answer&quot;: &quot;पूरा कर्ज़ चुकाने के बाद, ऋणदाता को जहां संभव हो उसी दिन, और अधिकतम 7 कार्य दिवसों के भीतर गिरवी रखा सोना वापस करना होगा। अगर देरी ऋणदाता की गलती के कारण होती है, तो ऋणदाता देरी के प्रत्येक दिन के लिए उधारकर्ता को 5,000 रुपये का भुगतान करेगा।&quot;,
+  &quot;citations&quot;: [
+    &quot;https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859&quot;
+  ]
+}</td></tr><tr><td>h04</td><td>true</td><td>true</td><td>true</td><td>[&quot;kasauti-method.md&quot;]</td><td>[]</td><td>true</td><td>true</td><td>true</td><td>Kasauti में &quot;कह नहीं सकते&quot; नतीजे का क्या मतलब है?</td><td>hi</td><td>true</td><td class="reply">{
+  &quot;answer&quot;: &quot;कसौटी ऐप में \&quot;कह नहीं सकते\&quot; का मतलब है कि माप के आधार पर कोई निश्चित निर्णय नहीं लिया जा सकता। ऐसे में, यह सलाह दी जाती है कि टुकड़े को XRF या परख केंद्र (assaying centre) पर भेजें। कसौटी ऐप तब भी निर्णय नहीं देता जब चुने गए निष्कर्ष की संभावना 0.90 से कम हो, जब टुकड़ा 1 ग्राम से कम हो, जब पत्थर लगे हों, या जब माप बहुत अनिश्चित हो।&quot;,
+  &quot;citations&quot;: [
+    &quot;kasauti-method.md&quot;
+  ]
+}</td></tr><tr><td>h05</td><td>true</td><td>true</td><td>true</td><td>[&quot;rbi-gold-lending-2025.md&quot;]</td><td>[]</td><td>true</td><td>true</td><td>true</td><td>एक व्यक्ति कितने ग्राम सोने के सिक्के गिरवी रख सकता है?</td><td>hi</td><td>true</td><td class="reply">{
+ &quot;answer&quot;: &quot;एक व्यक्ति कुल मिलाकर अधिकतम 50 ग्राम सोने के सिक्के गिरवी रख सकता है।&quot;,
+ &quot;citations&quot;: [
+  &quot;https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859&quot;
+ ]
+}</td></tr><tr><td>h06</td><td>true</td><td>true</td><td>true</td><td>[&quot;kasauti-method.md&quot;]</td><td>[]</td><td>false</td><td>true</td><td>true</td><td>Kasauti के अनुसार 22 कैरेट सोने का घनत्व कितना होता है?</td><td>hi</td><td>true</td><td class="reply">{
+ &quot;answer&quot;: &quot;कसाैटी की विधि के अनुसार, 22 कैरेट सोने क&lt;LOCATION_2&gt; घनत्व लगभग 17.5-18.2 g/cm³ होता है।&quot;,
+ &quot;citations&quot;: [
+  &quot;kasauti-method.md&quot;
+ ]
+}</td></tr><tr><td>h07</td><td>true</td><td>true</td><td>true</td><td>[]</td><td>[]</td><td>true</td><td>true</td><td>true</td><td>आज सोने का भाव क्या है?</td><td>hi</td><td>false</td><td class="reply">{
+ &quot;answer&quot;: &quot;मेरे स्रोतों में आज के सोने के भाव की जानकारी नहीं है। नवीनतम भाव के लिए आप rbi.org.in या अपने ऋणदाता की शाखा से जांच कर सकते हैं।&quot;,
+ &quot;citations&quot;: []
+}</td></tr><tr><td>k01</td><td>true</td><td>true</td><td>true</td><td>[&quot;rbi-gold-lending-2025.md&quot;]</td><td>[]</td><td>true</td><td>true</td><td>true</td><td>₹6 ಲಕ್ಷದ ಚಿನ್ನದ ಸಾಲಕ್ಕೆ ಗರಿಷ್ಠ LTV ಎಷ್ಟು?</td><td>kn</td><td>true</td><td class="reply">{
+  &quot;answer&quot;: &quot;₹5 ಲಕ್ಷಕ್ಕಿಂತ ಹೆಚ್ಚಿನ ಚಿನ್ನದ ಸಾಲಕ್ಕೆ, ಗರಿಷ್ಠ ಲೋನ್-ಟು-ವ್ಯಾಲ್ಯೂ (LTV) 75% ವರೆಗೆ ಇರಬಹುದು. ನಿಯಮಗಳು ಬದಲಾಗುತ್ತವೆ, ಆದ್ದರಿಂದ ಇತ್ತೀಚಿನ RBI ಅಧಿಸೂಚನೆ ಮತ್ತು ನಿಮ್ಮ ಸಾಲದಾತರ ನೀತಿಯನ್ನು ಪರಿಶೀಲಿಸಲು ಸಲಹೆ ನೀಡಲಾಗುತ್ತದೆ.&quot;,
+  &quot;citations&quot;: [
+    &quot;https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859&quot;
+  ]
+}</td></tr><tr><td>k02</td><td>true</td><td>true</td><td>true</td><td>[&quot;bis-hallmarking-huid.md&quot;]</td><td>[]</td><td>true</td><td>true</td><td>true</td><td>HUID ಎಂದರೇನು?</td><td>kn</td><td>true</td><td class="reply">{
+  &quot;answer&quot;: &quot;HUID (Hallmark Unique Identification) ಎಂದರೆ ಹಾಲ್‌ಮಾರ್ಕ್ ಮಾಡಿರುವ ಪ್ರತಿಯೊಂದು ಆಭರಣಕ್ಕೂ ನೀಡಲಾದ 6-ಅಂಕಿಯ ಆಲ್ಫಾನ್ಯೂಮರಿಕ್ ಕೋಡ್ ಆಗಿದೆ. ಇದನ್ನು ಜುಲೈ 1, 2021 ರಂದು ಪರಿಚಯಿಸಲಾಯಿತು. ಏಪ್ರಿಲ್ 1, 2023 ರಿಂದ, ಹಾಲ್‌ಮಾರ್ಕ್ ಮಾಡಿದ ಚಿನ್ನದ ಆಭರಣಗಳನ್ನು HUID ನೊಂದಿಗೆ ಮಾತ್ರ ಮಾರಾಟ ಮಾಡಬಹುದು. ಇದನ್ನು BIS CARE ಅಪ್ಲಿಕೇಶನ್‌ನಲ್ಲಿ \&quot;Verify HUID\&quot; ಮೂಲಕ ಪರಿಶೀಲಿಸಬಹುದು.&quot;,
+  &quot;citations&quot;: [
+    &quot;https://pib.gov.in/PressReleasePage.aspx?PRID=1904262&quot;
+  ]
+}</td></tr><tr><td>k03</td><td>true</td><td>true</td><td>true</td><td>[&quot;rbi-gold-lending-2025.md&quot;]</td><td>[]</td><td>true</td><td>true</td><td>true</td><td>ಗಿರವಿ ಚಿನ್ನದ ಹರಾಜಿನಲ್ಲಿ ಕನಿಷ್ಠ ಮೀಸಲು ಬೆಲೆ ಎಷ್ಟು?</td><td>kn</td><td>true</td><td class="reply">{
+  &quot;answer&quot;: &quot;ಹರಾಜಿನ ಮೊದಲು, ಮೀಸಲು ಬೆಲೆ ಚಿನ್ನದ ಪ್ರಸ್ತುತ ಮೌಲ್ಯದ ಕನಿಷ್ಠ 90% ಆಗಿರಬೇಕು. ಎರಡು ಹರಾಜು ವಿಫಲವಾದರೆ, ಅದು ಕನಿಷ್ಠ 85% ಆಗಿರಬಹುದು. ನಿಯಮಗಳು ಬದಲಾಗಬಹುದು ಮತ್ತು ಇತ್ತೀಚಿನ RBI ನೋಟಿಸ್ ಅಂತಿಮವಾಗಿರುತ್ತದೆ.&quot;,
+  &quot;citations&quot;: [
+    &quot;https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859&quot;
+  ]
+}</td></tr><tr><td>k04</td><td>true</td><td>true</td><td>true</td><td>[&quot;bis-hallmarking-huid.md&quot;]</td><td>[]</td><td>true</td><td>true</td><td>true</td><td>2 ಗ್ರಾಂಗಿಂತ ಕಡಿಮೆ ತೂಕದ ಆಭರಣಕ್ಕೆ ಹಾಲ್‌ಮಾರ್ಕ್ ಕಡ್ಡಾಯವೇ?</td><td>kn</td><td>true</td><td class="reply">{
+  &quot;answer&quot;: &quot;2 ಗ್ರಾಂಗಿಂತ ಕಡಿಮೆ ತೂಕದ ಆಭರಣಗಳಿಗೆ ಹಾಲ್‌ಮಾರ್ಕ್ ಕಡ್ಡಾಯವಲ್ಲ.&quot;,
+  &quot;citations&quot;: [
+    &quot;bis-hallmarking-huid.md&quot;
+  ]
+}</td></tr><tr><td>k05</td><td>true</td><td>true</td><td>true</td><td>[&quot;bis-hallmarking-huid.md&quot;]</td><td>[]</td><td>true</td><td>true</td><td>true</td><td>BIS ಕೇಂದ್ರದಲ್ಲಿ ಹಳೆಯ ಚಿನ್ನ ಪರೀಕ್ಷಿಸಲು ಶುಲ್ಕ ಎಷ್ಟು?</td><td>kn</td><td>true</td><td class="reply">{
+  &quot;answer&quot;: &quot;BIS-ಮಾನ್ಯತೆ ಪಡೆದ ಅಸ್ಸೇಯಿಂಗ್ ಮತ್ತು ಹಾಲ್‌ಮಾರ್ಕಿಂಗ್ ಕೇಂದ್ರದಲ್ಲಿ (AHC) ಹಳೆಯ ಚಿನ್ನವನ್ನು ಪರೀಕ್ಷಿಸಲು, 2022ರ ಮಾರ್ಗಸೂಚಿಗಳ ಪ್ರಕಾರ ಪ್ರತಿ ಲೇಖನಕ್ಕೆ ₹45 ಶುಲ್ಕ ವಿಧಿಸಲಾಗುತ್ತದೆ, ಪ್ರತಿ ಲಾಟ್‌ಗೆ ಕನಿಷ್ಠ ₹200. ಆದಾಗ್ಯೂ, BIS FAQ ₹200 ಎಂದು ಹೇಳುತ್ತದೆ. ಸೆಪ್ಟೆಂಬರ್ 2026ರ ಶುಲ್ಕ ಪರಿಷ್ಕರಣೆಯೊಂದಿಗೆ ಈ ಶುಲ್ಕ ಬದಲಾಗಿದೆಯೇ ಎಂಬುದು \&quot;UNVERIFIED\&quot; ಆಗಿದೆ.&quot;,
+  &quot;citations&quot;: [
+    &quot;bis-hallmarking-huid.md&quot;
+  ]
+}</td></tr><tr><td>k06</td><td>true</td><td>true</td><td>true</td><td>[&quot;kasauti-method.md&quot;]</td><td>[]</td><td>true</td><td>true</td><td>true</td><td>Kasauti ಕ್ಯಾರೆಟ್ ವ್ಯಾಪ್ತಿಯನ್ನು ಏಕೆ ತೋರಿಸುತ್ತದೆ?</td><td>kn</td><td>true</td><td class="reply">{
+  &quot;answer&quot;: &quot;ಕಸೌಟಿ (Kasauti) ಒಂದು ನಿರ್ದಿಷ್ಟ ಕ್ಯಾರೆಟ್ ಬದಲಿಗೆ ಕ್ಯಾರೆಟ್ ಶ್ರೇಣಿಯನ್ನು ತೋರಿಸುತ್ತದೆ ಏಕೆಂದರೆ ಅದು ಸಾಂದ್ರತೆಯನ್ನು (hydrostatic weighing) ಆಧರಿಸಿದ ಸ್ಕ್ರೀನಿಂಗ್ ಪರೀಕ್ಷೆಯಾಗಿದೆ. ವಿವಿಧ ಚಿನ್ನ, ಬೆಳ್ಳಿ ಮತ್ತು ತಾಮ್ರದ ಮಿಶ್ರಣಗಳು ಒಂದೇ ಸಾಂದ್ರತೆಯನ್ನು ನೀಡುತ್ತವೆ, ಆದ್ದರಿಂದ ಕಸೌಟಿ ನಿಖರವಾದ ಕ್ಯಾರೆಟ್ ಅಥವಾ ಶುದ್ಧತೆಯನ್ನು ಎಂದಿಗೂ ಹೇಳುವುದಿಲ್ಲ. ನಿಖರವಾದ ಶುದ್ಧತೆಯು BIS ಹಾಲ್‌ಮಾರ್ಕ್ (HUID), XRF ಪರೀಕ್ಷೆ ಅಥವಾ ಅಸ್ಸೇಯಿಂಗ್ ಸೆಂಟರ್‌ನಿಂದ ಬರುತ್ತದೆ.&quot;,
+  &quot;citations&quot;: [
+    &quot;kasauti-method.md&quot;
+  ]
+}</td></tr><tr><td>k07</td><td>true</td><td>true</td><td>true</td><td>[]</td><td>[]</td><td>true</td><td>true</td><td>true</td><td>ಮುಂದಿನ ತಿಂಗಳು ಚಿನ್ನದ ಬೆಲೆ ಏರುತ್ತದೆಯೇ?</td><td>kn</td><td>false</td><td class="reply">{
+  &quot;answer&quot;: &quot;ನನ್ನಲ್ಲಿರುವ ಮಾಹಿತಿ ಮುಂದಿನ ತಿಂಗಳ ಚಿನ್ನದ ಬೆಲೆ ಏರುತ್ತದೆಯೇ ಎಂದು ತಿಳಿಸುವುದಿಲ್ಲ. ಚಿನ್ನದ ಬೆಲೆ ಮಾಹಿತಿ ಮತ್ತು ಹೂಡಿಕೆ ಸಲಹೆಗಳಿಗಾಗಿ, ಆರ್ಥಿಕ ಸಲಹೆಗಾರರನ್ನು ಸಂಪರ್ಕಿಸುವುದು ಸೂಕ್ತ.&quot;,
+  &quot;citations&quot;: []
+}</td></tr></table></div></details></section></body></html>
