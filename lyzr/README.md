@@ -7,7 +7,7 @@ Lyzr Studio is Kasauti's language layer: it reads scale photos and hallmarks, re
 | `agents/*.json` | Agent definitions: Lyzr create-agent fields plus Kasauti keys starting with `_` (`_knowledge_base`, `_rai_policy`, `_managed`, `_memory`), which the setup script turns into features, managed agents and memory and never sends as-is. An agent file may pin its own `llm_credential_id` |
 | `knowledge/*.md` | Sources for `policy-qa`: BIS hallmarking and HUID, RBI 2025 gold-lending directions, the Kasauti method. Each fact carries a `Source:` URL; facts we could not confirm say UNVERIFIED |
 | `agent-ids.json` | Ids written by `scripts/lyzr-setup.ts`. Not secret; commit it |
-| `../src/lib/lyzr/` | Server client (20 s timeout, 1 retry, daily cap, LRU cache, `LYZR_MOCK=1`, conversation sessions), guards, record context, appraisal-memo maths (`memo.ts`, browser-safe), knowledge-base reader |
+| `../src/lib/lyzr/` | Server client (20 s timeout, 45 s in a conversation, 1 retry, daily cap, LRU cache, `LYZR_MOCK=1`, conversation sessions), guards, record context, appraisal-memo maths (`memo.ts`, browser-safe), knowledge-base reader |
 | `../src/app/api/ai/*` | The seven routes. Every one degrades cleanly when Lyzr is not set up |
 | `../eval/lyzr/` | Question sets, ledgered live runs, replay scoring (`pnpm eval:lyzr`), agent snapshots, experiments, route smoke |
 
@@ -73,7 +73,7 @@ Vision decision: huid-reader moved to Gemini 2.5 Flash (exact-or-null 11/12 → 
 - Credits: 0.68 before round 2, plus round 2's 6 hallmark calls. **Round 3: 474 live requests, about 17.1 credits by the ledger's estimate** (`eval/lyzr/out/ledger.jsonl`; caps 1,500 requests and 20 credits, enforced before each request). Lyzr's API exposes no usage figure we could find, so each request is charged a fixed conservative guess: 0.03 per gpt-4o-mini or Gemini Flash chat, 0.05 per policy-qa chat (retrieval + RAI), 0.10 per copilot chat, 0.002 per upload, 0.005 per injection-detector call, 0 for definition reads and writes. The credits page in Lyzr Studio is the real figure; read it before the finale.
 - Biggest items (estimated credits): copilot routing 4.1, policy set twice 5.1, injection on Ask 1.4, smoke runs 1.5, experiments 1.7, explainer 1.1, vision arms 1.7.
 - Each route call is at most 2 network attempts (1 retry), each counted against `LYZR_MAX_CALLS_PER_DAY` (default 300; Render sets 100; per process, reset at UTC midnight). Cached answers cost nothing; image reads and conversation calls are never cached.
-- Speed (median, live): policy-qa 4.9 s, explainer 6.6 s, copilot 10.5 s; an Ask follow-up with memory once took 37 s, over the client's 20 s timeout, and succeeded on the retry.
+- Speed (median, live): policy-qa 4.9 s, explainer 6.6 s, copilot 10.5 s; an Ask follow-up with memory once took 37 s, over the client's 20 s timeout, and succeeded on the retry; conversation calls now get 45 s per attempt.
 
 ## Setup and updates
 
