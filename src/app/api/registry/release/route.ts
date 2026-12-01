@@ -1,6 +1,8 @@
 // POST /api/registry/release (appraiser, risk) { pledgeId } | { recordId } → { released: n }.
 // Marks the caller org's active pledges released; another org's pledge is never touched.
-import { and, eq, isNull } from "drizzle-orm";
+// Seeded demo pledges (id "demo-…") are never released, so every judge who opens /demo sees the
+// double-pledge flag at Lender B even after another visitor ran a passing release at Lender A.
+import { and, eq, isNull, notLike } from "drizzle-orm";
 import { z } from "zod";
 import { getDb } from "@/db";
 import { pledgeRegistry } from "@/db/schema";
@@ -23,6 +25,7 @@ export const POST = route(async (req) => {
       and(
         eq(pledgeRegistry.orgId, op.orgId),
         isNull(pledgeRegistry.releasedAt),
+        notLike(pledgeRegistry.id, "demo-%"),
         b.pledgeId ? eq(pledgeRegistry.id, b.pledgeId) : undefined,
         b.recordId ? eq(pledgeRegistry.recordId, b.recordId) : undefined,
       ),

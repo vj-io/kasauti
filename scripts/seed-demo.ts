@@ -221,7 +221,7 @@ async function main() {
       { id: "demo-pledge-a-chain", orgId: OPS[1].orgId, operatorId: OPS[1].id, recordId: SAMPLE_RECORD_ID, weightG: SAMPLE_WEIGHT_G, pieceType: "chain", fingerprint: fingerprintOf(SAMPLE_RECORD_ID), consent: true, createdAt: new Date(at(250)) },
       { id: "demo-pledge-b-ring", orgId: OPS[3].orgId, operatorId: OPS[3].id, recordId: "demo-ring-22k-genuine", weightG: 8.46, pieceType: "ring", fingerprint: fingerprintOf("demo-ring-22k-genuine"), consent: true, createdAt: new Date(at(180)) },
     ])
-    .onConflictDoNothing();
+    .onConflictDoUpdate({ target: pledgeRegistry.id, set: { releasedAt: null } }); // re-arm a demo pledge released before the release guard existed
 
   // Check events at Lender A, so its dashboard has tests, pledges, a flag and a failed release.
   const appr = OPS[1];

@@ -1,5 +1,6 @@
 // Pledge registry through the real handlers against in-memory PGlite: a piece pledged at Lender A is
 // flagged at Lender B even without a full test record at A; a released pledge no longer flags.
+import { eq } from "drizzle-orm";
 import { describe, expect, it, vi } from "vitest";
 import { pledgeOutcome, type CandidateMatch } from "@/components/lender/logic";
 import { getDb } from "@/db";
@@ -108,5 +109,15 @@ describe("pledge registry", () => {
     const seen = await post(candidatesRoute.POST, lenderA, { weightG: 8.2, pieceType: "ring" });
     expect(seen.body).toMatchObject([{ source: "pledge", pledgeId: r.body.id, recordId: null, orgKind: "lender" }]);
     expect((await post(releaseRoute.POST, lenderB, { pledgeId: r.body.id })).body).toEqual({ released: 1 });
+  });
+
+  it("a seeded demo pledge (id demo-…) is never released, so every judge still sees the flag", async () => {
+    const db = await getDb();
+    const [{ id: opId }] = await db.select({ id: operators.id }).from(operators).where(eq(operators.orgId, "org_demo_lender_a")).limit(1);
+    await db.insert(pledgeRegistry).values({ id: "demo-pledge-test", orgId: "org_demo_lender_a", operatorId: opId, recordId: "rec_demo_guard", weightG: 12.5, pieceType: "bangle", fingerprint: fp("G"), consent: true });
+    expect((await post(releaseRoute.POST, lenderA, { recordId: "rec_demo_guard" })).body).toEqual({ released: 0 });
+    expect((await post(releaseRoute.POST, lenderA, { pledgeId: "demo-pledge-test" })).body).toEqual({ released: 0 });
+    const seen = await post(candidatesRoute.POST, lenderB, { weightG: 12.5, pieceType: "bangle" });
+    expect(seen.body).toMatchObject([{ source: "pledge", pledgeId: "demo-pledge-test" }]);
   });
 });
