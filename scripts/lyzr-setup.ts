@@ -142,7 +142,8 @@ export async function setup(o: SetupOpts): Promise<Ids> {
   for (const key of KEYS) {
     const def = JSON.parse(readFileSync(join(o.root, `lyzr/agents/${key}.json`), "utf8")) as Record<string, unknown>;
     const body: Record<string, unknown> = Object.fromEntries(Object.entries(def).filter(([k]) => !k.startsWith("_")));
-    body.llm_credential_id = env.LYZR_LLM_CREDENTIAL_ID || "lyzr_openai";
+    // An agent file may pin its own credential (Gemini agents use "lyzr_google"); otherwise OpenAI.
+    body.llm_credential_id = (def.llm_credential_id as string | undefined) || env.LYZR_LLM_CREDENTIAL_ID || "lyzr_openai";
     const features: unknown[] = [];
     // UNCONFIRMED feature shapes (seen in Lyzr docs snippets, not on a fetched API page): lyzr/README.md.
     if (def._knowledge_base && ids.knowledgeBase)
