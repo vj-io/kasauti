@@ -34,7 +34,9 @@ Architecture and module contracts: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## Live demo
 
-**https://kasauti-q2m5.onrender.com** (free tier: the first visit after a quiet spell can take about a minute to wake up). Sample record: [plated chain](https://kasauti-q2m5.onrender.com/r/demo-chain-plated-brass#k=hJBctgh6F7ulFmukR99LYeY21wdZKaDceK-Q-2PHLGY).
+**https://kasauti-q2m5.onrender.com** (free tier: the first visit after a quiet spell can take about a minute to wake up).
+
+**Judges: open [/demo](https://kasauti-q2m5.onrender.com/demo).** One tap sets up a jeweller, two lenders and a risk head on one device, with sample photos and scale readings, so the whole story (test a fake, issue the record, pledge at Lender B, a failed release, the dashboard) works without a camera, a scale or real gold. Demo organisations use public join codes `KUNDANVI-DEMO`, `LENDER-A-DEMO`, `LENDER-B-DEMO`; every record made from a sample is signed with a DEMO SAMPLE note. Sample record: [plated chain](https://kasauti-q2m5.onrender.com/r/demo-chain-plated-brass#k=hJBctgh6F7ulFmukR99LYeY21wdZKaDceK-Q-2PHLGY).
 
 ## Run it
 
@@ -47,7 +49,7 @@ pnpm test             # unit and integration tests
 pnpm eval             # evaluation report → eval/out/report.html
 ```
 
-Environment variables are listed in [.env.example](.env.example). Without `LYZR_API_KEY`, every AI feature falls back to templates; `LYZR_MOCK=1` gives canned answers for demos and tests.
+Environment variables are listed in [.env.example](.env.example). A local production run (`pnpm build && pnpm start`) needs `KASAUTI_SIGNING_KEY` (64 hex characters, or any random secret of 32+ characters); `pnpm dev` generates a development key. Without `LYZR_API_KEY`, every AI feature falls back to templates; `LYZR_MOCK=1` gives canned answers for demos and tests.
 
 Deploy: [render.yaml](render.yaml) (one web service + Postgres).
 
