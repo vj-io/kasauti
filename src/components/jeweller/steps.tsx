@@ -7,6 +7,7 @@ import { Camera } from "@/components/jeweller/camera";
 import { connectBleProbe, PROBE_PROFILES, simulatedProbe, speak, t, type ProbeProfile, type ProbeSource } from "@/components/jeweller/deps";
 import { buildMeasurement, decideSafely, huidProvenance, normaliseHuid, parseNumber, scaleProvenance, SHOTS, stepDone, STEPS, type TestDraft } from "@/components/jeweller/logic";
 import { getPref, hasBluetooth, PREF, useCapability, usePref } from "@/components/jeweller/prefs";
+import { probText } from "@/components/record/format";
 import { Card, ProvenanceBadge, StepHeader } from "@/components/ui";
 import { LOCALES, num } from "@/lib/i18n";
 import { deletePhoto, getOperator, getPhoto, putPhoto, type Draft, type ScaleEntry } from "@/lib/offline/db";
@@ -241,7 +242,7 @@ function HuidCard({ d, update, locale }: Pick<StepProps, "d" | "update" | "local
             <p className="font-semibold">{t(locale, "x.huid.readerSays")}</p>
             <p className="font-mono text-[1.75rem] leading-tight font-bold tracking-[0.12em]">{read.huid}</p>
             <p className="mt-1 text-ink-2">
-              {t(locale, "x.huid.marks", { logo: yesNo(read.bisLogo), mark: read.purityMark ?? t(locale, "x.huid.none"), pct: Math.round(read.confidence * 100) })}
+              {t(locale, "x.huid.marks", { logo: yesNo(read.bisLogo), mark: read.purityMark ?? t(locale, "x.huid.none"), pct: probText(read.confidence) })}
             </p>
             <button
               type="button"
@@ -264,7 +265,6 @@ function HuidCard({ d, update, locale }: Pick<StepProps, "d" | "update" | "local
           autoCapitalize="characters"
           spellCheck={false}
           maxLength={9}
-          placeholder="AB12CD"
           className="font-mono uppercase tracking-[0.12em]"
           onChange={(e) => {
             setTyped(e.target.value);
@@ -373,7 +373,7 @@ export function ScaleStep(p: StepProps & { which: "air" | "water" }) {
         <Card plate={e.read.confidence < LOW_CONFIDENCE ? "var(--color-plated)" : undefined}>
           <Kicker>{t(locale, "j.scale.readerSays")}</Kicker>
           <p className="font-display text-[2.25rem] leading-none tnum">{num(e.read.valueG)} g</p>
-          <p className="mt-1 text-ink-2">{t(locale, "j.scale.confidence", { pct: Math.round(e.read.confidence * 100) })}</p>
+          <p className="mt-1 text-ink-2">{t(locale, "j.scale.confidence", { pct: probText(e.read.confidence) })}</p>
           {e.read.confidence < LOW_CONFIDENCE ? (
             <div className="mt-3">
               <Note tone="warn">{t(locale, "j.scale.lowConfidence")}</Note>
