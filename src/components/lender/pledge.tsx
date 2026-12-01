@@ -9,13 +9,16 @@ import { usePhotos, useRecord } from "@/components/record/use-record";
 import { api, CloseupCapture, errText, LenderPage, logCheck, Notice, RecordPicker, rememberKey, useStepFocus, type Capture, type Session } from "./common";
 import { fingerprintClient, t } from "./deps";
 import { pledgeOutcome, type CandidateMatch, type PledgeOutcome } from "./logic";
+import { AskAboutPiece } from "@/components/ai/ask-piece";
+import { AppraisalMemo } from "@/components/ai/memo";
+import { ai } from "@/lib/lyzr/strings";
 
 type Pick = { id: string; key?: string };
 /** From /api/registry/candidates: a consented record, or another lender's active pledge (recordId may be null). */
 type Candidate = { source?: "record" | "pledge"; pledgeId?: string; recordId: string | null; version: number | null; orgName: string; orgKind: "jeweller" | "lender"; createdAt: string; fingerprint: Fingerprint };
 /** Pledge registry write: done, or why not (an error message otherwise). */
 type Registry = "registered" | "noConsent" | "notOnFlag" | "notOnUncertain" | { error: string };
-type Result = { outcome: PledgeOutcome; self: MatchResult | null; compared: number; logged: true | "queued" | string; registry: Registry };
+type Result = { outcome: PledgeOutcome; self: MatchResult | null; compared: number; logged: true | "queued" | string; registry: Registry; eventId: string };
 
 export function Pledge() {
   return <LenderPage>{(s, locale) => <PledgeFlow session={s} locale={locale} />}</LenderPage>;
@@ -58,7 +61,8 @@ function PledgeRecord({ pick, session, locale, onRestart }: { pick: Pick; sessio
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<Result | null>(null);
   const [consent, setConsent] = useState(false);
-  useStepFocus(`${step}${result ? "r" : ""}`);
+  const [memoOpen, setMemoOpen] = useState(false);
+  useStepFocus(`${step}${result ? "r" : ""}${memoOpen ? "m" : ""}`);
   const latest = state.status === "ready" ? (state.versions[0]?.record.payload ?? null) : null;
   const photos = usePhotos(latest, pick.key ?? null);
   const L = (k: string, p?: Record<string, string | number>) => t(locale, `lender.pledge.${k}`, p);
@@ -107,7 +111,7 @@ function PledgeRecord({ pick, session, locale, onRestart }: { pick: Pick; sessio
           fingerprint: fp,
           consent: true,
         }).catch((e) => (registry = { error: errText(e) }));
-      setResult({ outcome, self, compared: matched.length, logged, registry });
+      setResult({ outcome, self, compared: matched.length, logged, registry, eventId: event.id });
     } catch (e) {
       setError(t(locale, "lender.error.check", { error: errText(e) }));
     }
@@ -131,7 +135,30 @@ function PledgeRecord({ pick, session, locale, onRestart }: { pick: Pick; sessio
       </div>
     );
 
-  if (result) return <PledgeResultView result={result} capture={capture!} payload={latest} recordPhoto={closeupOf(latest, photos)} hasKey={!!pick.key} locale={locale} onRestart={onRestart} onRetake={() => { setResult(null); setCapture(null); }} />;
+  if (result && memoOpen)
+    return (
+      <AppraisalMemo
+        payload={latest}
+        session={session}
+        locale={locale}
+        pledgeEventId={result.logged === true ? result.eventId : undefined}
+        registryMatch={result.outcome.kind === "flag"}
+        tampered={state.seal === "tampered"}
+        onClose={() => setMemoOpen(false)}
+      />
+    );
+
+  if (result)
+    return (
+      <div className="max-w-2xl space-y-5">
+        <PledgeResultView result={result} capture={capture!} payload={latest} recordPhoto={closeupOf(latest, photos)} hasKey={!!pick.key} locale={locale} onRestart={onRestart} onRetake={() => { setResult(null); setCapture(null); }} />
+        <button type="button" className="btn w-full" onClick={() => setMemoOpen(true)}>
+          <span aria-hidden>▤</span>
+          {ai(locale, "memo.button")}
+        </button>
+        <AskAboutPiece recordId={latest.recordId} session={session} locale={locale} />
+      </div>
+    );
 
   if (step === 2)
     return (
@@ -144,6 +171,7 @@ function PledgeRecord({ pick, session, locale, onRestart }: { pick: Pick; sessio
             <VerdictBlock payload={latest} locale={locale} untrusted={state.seal === "tampered"} />
             <ReadingsTable payload={latest} locale={locale} />
           </div>
+          <AskAboutPiece recordId={latest.recordId} session={session} locale={locale} />
           <p>
             <Link className="font-semibold underline underline-offset-4" href={`/r/${encodeURIComponent(pick.id)}${pick.key ? `#k=${pick.key}` : ""}`} target="_blank">
               {L("openFull")}

@@ -12,6 +12,7 @@ export type AgentKey = "scale-reader" | "huid-reader" | "explainer" | "policy-qa
 
 export const LYZR_BASE = "https://agent-prod.studio.lyzr.ai";
 const TIMEOUT_MS = 20_000;
+const SESSION_TIMEOUT_MS = 45_000; // a conversation's follow-ups took up to 37 s live (2026-12-01)
 const CACHE_MAX = 200;
 
 export class LyzrError extends Error {
@@ -68,12 +69,12 @@ export function __resetLyzr(): void {
   cache.clear();
 }
 
-/** One network attempt with a 20 s timeout; one retry on network error, timeout, 429 or 5xx. */
-async function send(url: string, init: RequestInit): Promise<unknown> {
+/** One network attempt with a timeout (20 s by default); one retry on network error, timeout, 429 or 5xx. */
+async function send(url: string, init: RequestInit, timeoutMs = TIMEOUT_MS): Promise<unknown> {
   for (let attempt = 0; ; attempt++) {
     spendCall();
     const ctl = new AbortController();
-    const timer = setTimeout(() => ctl.abort(), TIMEOUT_MS);
+    const timer = setTimeout(() => ctl.abort(), timeoutMs);
     let err: LyzrError;
     try {
       const res = await fetch(url, { ...init, signal: ctl.signal });
@@ -81,7 +82,7 @@ async function send(url: string, init: RequestInit): Promise<unknown> {
       err = new LyzrError("http", `Lyzr HTTP ${res.status}`, res.status);
     } catch (e) {
       err = ctl.signal.aborted
-        ? new LyzrError("timeout", `Lyzr timed out after ${TIMEOUT_MS} ms`)
+        ? new LyzrError("timeout", `Lyzr timed out after ${timeoutMs} ms`)
         : new LyzrError("network", `Lyzr network error: ${(e as Error).message}`);
     } finally {
       clearTimeout(timer);
@@ -101,13 +102,16 @@ export interface CallOpts {
   locale?: Locale;
   /** Asset ids from uploadAsset (image input). Calls with assets are never cached. */
   assets?: string[];
+  /** A conversation's Lyzr session (sessionIdFor in tasks.ts): the agent remembers earlier turns
+   *  (it needs store_messages and the MEMORY feature, lyzr/README.md). Never cached. */
+  sessionId?: string;
 }
 
 /** Sends `message` to the agent and returns its reply text. Throws LyzrError. */
 export async function callAgent(key: AgentKey, message: string, opts: CallOpts = {}): Promise<string> {
   if (mock()) return MOCK[key];
   const id = requireReady(key);
-  const cacheKey = opts.assets?.length
+  const cacheKey = opts.assets?.length || opts.sessionId
     ? null
     : createHash("sha256").update(`${key}\0${opts.locale ?? ""}\0${message}`).digest("hex");
   const hit = cacheKey ? cache.get(cacheKey) : undefined;
@@ -119,15 +123,15 @@ export async function callAgent(key: AgentKey, message: string, opts: CallOpts =
   const body: Record<string, unknown> = {
     user_id: process.env.LYZR_USER_ID || "kasauti-server",
     agent_id: id,
-    session_id: `${id}-${randomUUID()}`, // fresh session: no memory shared across users or calls
+    session_id: opts.sessionId ?? `${id}-${randomUUID()}`, // default: a fresh session, no memory across calls
     message,
   };
-  if (opts.assets?.length) body.assets = opts.assets; // UNCONFIRMED field, see lyzr/README.md
+  if (opts.assets?.length) body.assets = opts.assets; // confirmed live 2026-12-01, see lyzr/README.md
   const data = await send(`${LYZR_BASE}/v3/inference/chat/`, {
     method: "POST",
     headers: { "content-type": "application/json", "x-api-key": process.env.LYZR_API_KEY! },
     body: JSON.stringify(body),
-  });
+  }, opts.sessionId ? SESSION_TIMEOUT_MS : TIMEOUT_MS);
   const reply = (data as { response?: unknown } | null)?.response;
   if (typeof reply !== "string") throw new LyzrError("bad_response", "Lyzr reply has no response string");
   if (cacheKey) {

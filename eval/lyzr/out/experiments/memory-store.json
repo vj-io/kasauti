@@ -1,0 +1,14 @@
+{
+  "label": "store",
+  "overrides": {
+    "store_messages": true
+  },
+  "sessionId": "6b0eae79e5901001bf4bf572-memtest-store-1796124335516",
+  "turn1": "{\n  \"answer\": \"For a gold loan up to Rs 2.5 lakh, the Loan-to-Value (LTV) limit is up to 85%, according to the Reserve Bank of India (Lending Against Gold and Silver Collateral) Directions, 2025. Rules can change, so always check the latest RBI notice and your lender's policy.\",\n  \"citations\": [\n    \"https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859\"\n  ]\n}",
+  "turn2": "{\n  \"answer\": \"My sources do not cover how to repeat a previous answer. Please ask your question again.\",\n  \"citations\": []\n}",
+  "control": "{\n  \"answer\": \"मेरे स्रोतों में पिछले उत्तर को दोहराने के बारे में कोई जानकारी नहीं है। कृपया BIS CARE ऐप, bis.gov.in, rbi.org.in, या ऋणदाता की शाखा में जाँच करें।\",\n  \"citations\": []\n}",
+  "historyStatus": 405,
+  "historyLength": null,
+  "remembered": false,
+  "controlRemembered": false
+}

@@ -178,6 +178,7 @@ describe("POST /api/ai/ask", () => {
     expect(await (await ask(post({ question: "LTV?", locale: "en" }))).json()).toEqual({
       answer: "LTV is capped. See https://rbi.org.in/x for details.",
       citations: ["https://rbi.org.in/x"],
+      source: "lyzr",
     });
     expect(JSON.parse(fetchMock.mock.calls[0][1].body).agent_id).toBe("id-POLICY_QA");
   });

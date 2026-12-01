@@ -1,0 +1,178 @@
+{
+  "label": "before-v2",
+  "base": "http://localhost:3701",
+  "at": "2026-12-01T12:03:57.816Z",
+  "results": {
+    "explain en": {
+      "pass": true,
+      "status": 200,
+      "ms": 6798,
+      "body": {
+        "headline": "Likely plated",
+        "explanation": "This piece is light for its size, measuring 8.52 g/cm³, which is similar to brass or copper. Real gold is much heavier. This suggests it might be gold on the outside and a cheaper metal inside.",
+        "nextStep": "Do not accept it as gold; send it to XRF or an assaying centre to confirm.",
+        "source": "lyzr"
+      }
+    },
+    "explain hi": {
+      "pass": true,
+      "status": 200,
+      "ms": 12139,
+      "body": {
+        "headline": "शायद परत चढ़ा",
+        "explanation": "यह टुकड़ा अपने आकार के हिसाब से हल्का है। इसका घनत्व 8.52 g/cm³ है, जो पीतल या ताँबे जैसी सस्ती धातु के बराबर है। इसमें ऊपर सोना है और अंदर सस्ती धातु है।",
+        "nextStep": "इसे सोना मानकर न लें; पक्का करने के लिए XRF या जाँच केंद्र भेजें।",
+        "source": "lyzr"
+      }
+    },
+    "explain kn": {
+      "pass": true,
+      "status": 200,
+      "ms": 11953,
+      "body": {
+        "headline": "ಮೇಲೆ ಮಾತ್ರ ಚಿನ್ನದ ಲೇಪನ ಇರುವ ಸಾಧ್ಯತೆ",
+        "explanation": "ಈ ಆಭರಣದ ಸಾಂದ್ರತೆ 8.52 g/cm³ ಇದೆ. ಇದು ಹಿತ್ತಾಳೆ ಅಥವಾ ತಾಮ್ರದಷ್ಟು ಹಗುರವಾಗಿದೆ. ನಿಜವಾದ ಚಿನ್ನವು ಹೆಚ್ಚು ಭಾರವಾಗಿರುತ್ತದೆ.",
+        "nextStep": "ಇದನ್ನು ಚಿನ್ನ ಎಂದು ಸ್ವೀಕರಿಸದೆ, ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಲು XRF ಅಥವಾ ಪರೀಕ್ಷಾ ಕೇಂದ್ರಕ್ಕೆ ಕಳುಹಿಸಿ.",
+        "source": "lyzr"
+      }
+    },
+    "ask": {
+      "pass": true,
+      "status": 200,
+      "ms": 4753,
+      "body": {
+        "answer": "For a gold loan of up to Rs 2.5 lakh, including a Rs 2 lakh loan, the maximum Loan-to-Value (LTV) is up to 85%. These limits are from the Reserve Bank of India (Lending Against Gold and Silver Collateral) Directions, 2025, dated 6 June 2025. Rules can change, so always check the latest RBI notice and your lender's policy.",
+        "citations": [
+          "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859"
+        ],
+        "source": "lyzr"
+      }
+    },
+    "risk brief": {
+      "pass": true,
+      "status": 200,
+      "ms": 3922,
+      "body": {
+        "brief": "The Hubli branch has notable abstention rates and a release failure. It may be prudent to re-test items using XRF or an assaying centre to ensure the accuracy of pledged records. Additionally, an audit of the vault and a review of branch records could provide further insights.",
+        "flags": [
+          "Hubli: release failure",
+          "Hubli: many abstentions"
+        ],
+        "source": "lyzr"
+      }
+    },
+    "read-scale": {
+      "pass": true,
+      "status": 200,
+      "ms": 3125,
+      "body": {
+        "valueG": 10.48,
+        "confidence": 1,
+        "stable": true,
+        "raw": "{\"value_g\": 10.48, \"stable\": true, \"unit\": \"g\", \"confidence\": 1}"
+      }
+    },
+    "ask record turn 1": {
+      "pass": true,
+      "status": 200,
+      "ms": 5891,
+      "body": {
+        "answer": "For a consumption loan up to Rs 2.5 lakh, the Loan-to-Value (LTV) limit is up to 85%. This applies to a Rs 2 lakh loan according to the Reserve Bank of India (Lending Against Gold and Silver Collateral) Directions, 2025 (para 19). Please note that rules change, so always check the latest RBI notice and your lender's policy.",
+        "citations": [
+          "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859"
+        ],
+        "source": "lyzr"
+      }
+    },
+    "ask record turn 2": {
+      "pass": true,
+      "status": 200,
+      "ms": 6054,
+      "body": {
+        "answer": "For a gold loan of Rs 6 lakh, the Loan-to-Value (LTV) limit is up to 75%. This limit must be maintained for the entire tenor of the loan. Rules can change, so always check the latest RBI notice and your lender's policy. These rules are from the Reserve Bank of India (Lending Against Gold and Silver Collateral) Directions, 2025.",
+        "citations": [
+          "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859"
+        ],
+        "source": "lyzr"
+      }
+    },
+    "memo": {
+      "pass": true,
+      "status": 200,
+      "ms": 8356,
+      "body": {
+        "numbers": {
+          "netWeightG": 10.28,
+          "deductionsG": 0.2,
+          "rateINRPerG24k": 7450,
+          "loanINR": 60000,
+          "karatRange": {
+            "low": 20.983840791280542,
+            "high": 22
+          },
+          "purityPct": {
+            "low": 87.43,
+            "high": 91.67
+          },
+          "valueINR": {
+            "low": 66961,
+            "high": 70204
+          },
+          "ltvPct": 85,
+          "ltvBandUpToINR": 250000,
+          "maxLoanINR": {
+            "low": 56916,
+            "high": 59673
+          },
+          "loanVsMax": "exceeds"
+        },
+        "findings": {
+          "checks": [
+            "assay_at_sanction",
+            "no_huid",
+            "release_recheck"
+          ],
+          "redFlags": [
+            "simulated"
+          ]
+        },
+        "narrative": {
+          "summary": "The loan asked for is above the maximum loan for this piece, even at the high value estimate.",
+          "rules": [
+            {
+              "text": "RBI caps a consumption loan against gold at 85% of the gold's value for a loan of this size, for the whole tenor.",
+              "citation": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859"
+            },
+            {
+              "text": "Value the gold at the lower of the 30-day average and the previous day's closing price (IBJA or a SEBI-regulated exchange) for its actual purity; stones are not counted.",
+              "citation": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859"
+            },
+            {
+              "text": "Assay by the lender's standard procedure with the borrower present, and give a certificate with purity, gross and net weight, deductions, a photo and the value.",
+              "citation": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859"
+            },
+            {
+              "text": "Return the gold on the day of full repayment where possible, and at most within 7 working days.",
+              "citation": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859"
+            }
+          ],
+          "checks": [
+            "Assay the gold at sanction (RBI): Kasauti is a screening test, not an assay.",
+            "No HUID on the record: rely on assaying, not on a hallmark.",
+            "At release, re-check the close-up and the weight against this record before returning the piece."
+          ],
+          "redFlags": [
+            "Some readings on the record are simulated, not measured."
+          ]
+        },
+        "source": "template",
+        "ltvSource": {
+          "source": "RBI (Lending Against Gold and Silver Collateral) Directions, 2025, para 19",
+          "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859"
+        },
+        "at": "2026-12-01T12:03:57.811Z",
+        "saved": false
+      }
+    }
+  }
+}

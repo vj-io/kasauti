@@ -8,6 +8,7 @@ import type { Locale } from "@/lib/types";
 import { t, useLocale } from "@/components/lender/deps";
 import { ChangeList, Chip, Eyebrow, fmtDate, OutcomeChip, PhotoGrid, ReadingsTable, SealPanel, SectionTitle, ValuationTable, VerdictBlock } from "./parts";
 import { usePhotos, useRecord } from "./use-record";
+import { AskAboutPieceIfLender } from "@/components/ai/ask-piece";
 import "./print.css";
 
 /** Public record page body. Browser-only: the #k photo key lives in the URL fragment and never reaches the server. */
@@ -92,6 +93,7 @@ export function RecordPage({ id }: { id: string }) {
                 <VerdictBlock payload={payload} locale={locale} untrusted={state.seal === "tampered"} />
                 <ReadingsTable payload={payload} locale={locale} />
                 <ValuationTable payload={payload} locale={locale} />
+                {current === versions[0] && state.seal !== "tampered" && <AskAboutPieceIfLender recordId={payload.recordId} locale={locale} />}
               </div>
               <div className="space-y-5 print:space-y-3">
                 <Card>

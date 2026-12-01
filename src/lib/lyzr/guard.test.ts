@@ -38,6 +38,8 @@ describe("parseJsonObject", () => {
   });
   it("returns null for non-objects and junk", () => {
     expect(parseJsonObject("[1,2]")).toBeNull();
+    // Seen live (Gemini 2.5 Flash, appraisal memo): the object repeated inside an array; the first is taken.
+    expect(parseJsonObject('[\n {"a": 1, "b": {"c": 2}},\n {"a": 3}\n]')).toEqual({ a: 1, b: { c: 2 } });
     expect(parseJsonObject("not json")).toBeNull();
   });
 });

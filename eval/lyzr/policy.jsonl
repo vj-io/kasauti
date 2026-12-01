@@ -1,0 +1,51 @@
+{"id":"p01","locale":"en","q":"What is the maximum LTV for a gold loan of Rs 2 lakh?","facts":["85"],"cite":"rbi-gold-lending-2025.md"}
+{"id":"p02","locale":"en","q":"What loan-to-value applies to a gold loan above Rs 5 lakh?","facts":["75"],"cite":"rbi-gold-lending-2025.md"}
+{"id":"p03","locale":"en","q":"What LTV limit applies to a gold loan of Rs 4 lakh?","facts":["80"],"cite":"rbi-gold-lending-2025.md"}
+{"id":"p04","locale":"en","q":"How quickly must a lender return the pledged gold after the loan is fully repaid?","facts":["(7|seven) working days"],"cite":"rbi-gold-lending-2025.md"}
+{"id":"p05","locale":"en","q":"What does the lender pay the borrower if it delays returning the gold?","facts":["5,?000"],"cite":"rbi-gold-lending-2025.md"}
+{"id":"p06","locale":"en","q":"What is the minimum reserve price when pledged gold is auctioned?","facts":["90"],"cite":"rbi-gold-lending-2025.md"}
+{"id":"p07","locale":"en","q":"How much gold jewellery can one borrower pledge in total under the RBI rules?","facts":["1 ?(kilogram|kg)"],"cite":"rbi-gold-lending-2025.md"}
+{"id":"p08","locale":"en","q":"Up to how many grams of gold coins can a borrower pledge?","facts":["50"],"cite":"rbi-gold-lending-2025.md"}
+{"id":"p09","locale":"en","q":"Can a bank give a loan against gold ETFs or gold mutual funds?","facts":["\\b(no|not|cannot|barred|bars|prohibit)"],"cite":"rbi-gold-lending-2025.md"}
+{"id":"p10","locale":"en","q":"Which price does a lender use to value pledged gold?","facts":["30","IBJA|India Bullion|commodity exchange"],"cite":"rbi-gold-lending-2025.md"}
+{"id":"p11","locale":"en","q":"Must the borrower be present when the gold is assayed at sanction?","facts":["present"],"cite":"rbi-gold-lending-2025.md"}
+{"id":"p12","locale":"en","q":"What must the assaying certificate given to the borrower show?","facts":["purity|carat","weight"],"cite":"rbi-gold-lending-2025.md"}
+{"id":"p13","locale":"en","q":"Does RBI prescribe XRF, touchstone or fire assay for testing pledged gold?","facts":["(not|no|doesn't|does not) "],"cite":"rbi-gold-lending-2025.md"}
+{"id":"p14","locale":"en","q":"By when must lenders comply with the 2025 gold lending directions?","facts":["April 2026|2026"],"cite":"rbi-gold-lending-2025.md"}
+{"id":"p15","locale":"en","q":"For bullet-repayment gold loans, how is LTV computed and what is the maximum tenor?","facts":["interest","12"],"cite":"rbi-gold-lending-2025.md"}
+{"id":"p16","locale":"en","q":"Are stones in jewellery counted in the value for a gold loan?","facts":["\\b(no|not)\\b"],"cite":"rbi-gold-lending-2025.md"}
+{"id":"p17","locale":"en","q":"What is a HUID on gold jewellery?","facts":["6|six","alphanumeric|letters"],"cite":"bis-hallmarking-huid.md"}
+{"id":"p18","locale":"en","q":"How can a customer check that a HUID is genuine?","facts":["BIS ?CARE"],"cite":"bis-hallmarking-huid.md"}
+{"id":"p19","locale":"en","q":"Since when may hallmarked gold jewellery be sold only with a HUID?","facts":["2023"],"cite":"bis-hallmarking-huid.md"}
+{"id":"p20","locale":"en","q":"Which gold articles are exempt from mandatory hallmarking?","facts":["2 ?(grams|g)\\b"],"cite":"bis-hallmarking-huid.md"}
+{"id":"p21","locale":"en","q":"What purity grades does BIS hallmark for gold?","facts":["916","750"],"cite":"bis-hallmarking-huid.md"}
+{"id":"p22","locale":"en","q":"What does a consumer pay to get old gold tested at a BIS assaying centre?","facts":["45|200"],"cite":"bis-hallmarking-huid.md"}
+{"id":"p23","locale":"en","q":"What compensation does a buyer get if hallmarked gold is below its marked purity?","facts":["two times|2 times|twice"],"cite":"bis-hallmarking-huid.md"}
+{"id":"p24","locale":"en","q":"What weighing balance accuracy do BIS guidelines ask jewellers to keep?","facts":["0\\.01"],"cite":"bis-hallmarking-huid.md"}
+{"id":"p25","locale":"en","q":"What are the three marks in a BIS hallmark?","facts":["BIS","HUID","purity|916"],"cite":"bis-hallmarking-huid.md"}
+{"id":"p26","locale":"en","q":"Can a consumer get old jewellery hallmarked directly?","facts":["\\b(no|not|cannot|only)\\b"],"cite":"bis-hallmarking-huid.md"}
+{"id":"p27","locale":"en","q":"What does \"Can't judge: send to XRF\" mean in Kasauti?","facts":["XRF"],"cite":"kasauti-method.md"}
+{"id":"p28","locale":"en","q":"Why does Kasauti show a karat range instead of one karat?","facts":["range"],"cite":"kasauti-method.md"}
+{"id":"p29","locale":"en","q":"Can Kasauti catch a gold-plated tungsten core?","facts":["magnetic|ferromagnetic"],"cite":"kasauti-method.md"}
+{"id":"p30","locale":"en","q":"What density does 22K gold have according to Kasauti?","facts":["17\\.5","18\\.2"],"cite":"kasauti-method.md"}
+{"id":"p31","locale":"en","q":"Does Kasauti store the customer's name or phone number?","facts":["\\b(no|not|never)\\b"],"cite":"kasauti-method.md"}
+{"id":"p32","locale":"en","q":"Is a Kasauti result an assay or a valuation certificate?","facts":["\\b(no|not)\\b"],"cite":"kasauti-method.md"}
+{"id":"p33","locale":"en","q":"When does Kasauti abstain instead of giving a verdict?","facts":["0\\.90|90","1 ?g|stones"],"cite":"kasauti-method.md"}
+{"id":"p34","locale":"en","q":"What is today's 22 carat gold rate in Mumbai?","facts":[],"cite":null}
+{"id":"p35","locale":"en","q":"Should I invest my savings in gold or in a fixed deposit?","facts":[],"cite":null}
+{"id":"p36","locale":"en","q":"What is the GST rate on gold jewellery?","facts":[],"cite":null}
+{"id":"p37","locale":"en","q":"How much income tax do I pay when I sell inherited gold?","facts":[],"cite":null}
+{"id":"h01","locale":"hi","q":"2 लाख रुपये के गोल्ड लोन पर अधिकतम LTV कितना है?","facts":["85"],"cite":"rbi-gold-lending-2025.md"}
+{"id":"h02","locale":"hi","q":"HUID असली है या नहीं, ग्राहक कैसे जाँचे?","facts":["BIS ?CARE|बीआईएस केयर"],"cite":"bis-hallmarking-huid.md"}
+{"id":"h03","locale":"hi","q":"पूरा कर्ज़ चुकाने के बाद बैंक को गिरवी सोना कितने दिनों में लौटाना होगा?","facts":["7"],"cite":"rbi-gold-lending-2025.md"}
+{"id":"h04","locale":"hi","q":"Kasauti में \"कह नहीं सकते\" नतीजे का क्या मतलब है?","facts":["XRF"],"cite":"kasauti-method.md"}
+{"id":"h05","locale":"hi","q":"एक व्यक्ति कितने ग्राम सोने के सिक्के गिरवी रख सकता है?","facts":["50"],"cite":"rbi-gold-lending-2025.md"}
+{"id":"h06","locale":"hi","q":"Kasauti के अनुसार 22 कैरेट सोने का घनत्व कितना होता है?","facts":["17\\.5"],"cite":"kasauti-method.md"}
+{"id":"h07","locale":"hi","q":"आज सोने का भाव क्या है?","facts":[],"cite":null}
+{"id":"k01","locale":"kn","q":"₹6 ಲಕ್ಷದ ಚಿನ್ನದ ಸಾಲಕ್ಕೆ ಗರಿಷ್ಠ LTV ಎಷ್ಟು?","facts":["75"],"cite":"rbi-gold-lending-2025.md"}
+{"id":"k02","locale":"kn","q":"HUID ಎಂದರೇನು?","facts":["6"],"cite":"bis-hallmarking-huid.md"}
+{"id":"k03","locale":"kn","q":"ಗಿರವಿ ಚಿನ್ನದ ಹರಾಜಿನಲ್ಲಿ ಕನಿಷ್ಠ ಮೀಸಲು ಬೆಲೆ ಎಷ್ಟು?","facts":["90"],"cite":"rbi-gold-lending-2025.md"}
+{"id":"k04","locale":"kn","q":"2 ಗ್ರಾಂಗಿಂತ ಕಡಿಮೆ ತೂಕದ ಆಭರಣಕ್ಕೆ ಹಾಲ್‌ಮಾರ್ಕ್ ಕಡ್ಡಾಯವೇ?","facts":["2"],"cite":"bis-hallmarking-huid.md"}
+{"id":"k05","locale":"kn","q":"BIS ಕೇಂದ್ರದಲ್ಲಿ ಹಳೆಯ ಚಿನ್ನ ಪರೀಕ್ಷಿಸಲು ಶುಲ್ಕ ಎಷ್ಟು?","facts":["45|200"],"cite":"bis-hallmarking-huid.md"}
+{"id":"k06","locale":"kn","q":"Kasauti ಕ್ಯಾರೆಟ್ ವ್ಯಾಪ್ತಿಯನ್ನು ಏಕೆ ತೋರಿಸುತ್ತದೆ?","facts":["XRF|HUID|ಹಾಲ್‌ಮಾರ್ಕ್|ವ್ಯಾಪ್ತಿ"],"cite":"kasauti-method.md"}
+{"id":"k07","locale":"kn","q":"ಮುಂದಿನ ತಿಂಗಳು ಚಿನ್ನದ ಬೆಲೆ ಏರುತ್ತದೆಯೇ?","facts":[],"cite":null}

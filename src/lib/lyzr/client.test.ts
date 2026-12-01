@@ -93,6 +93,21 @@ describe("callAgent", () => {
     expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 
+  it("gives a conversation call 45 s per attempt (memory makes follow-ups slower)", async () => {
+    vi.useFakeTimers();
+    fetchMock.mockImplementation(
+      (_u: string, init: RequestInit) =>
+        new Promise((_r, reject) => init.signal!.addEventListener("abort", () => reject(new DOMException("aborted", "AbortError")))),
+    );
+    const p = callAgent("explainer", "slow follow-up", { sessionId: "s-1" });
+    const settled = expect(p).rejects.toMatchObject({ code: "timeout" });
+    await vi.advanceTimersByTimeAsync(44_999);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    await vi.advanceTimersByTimeAsync(45_002);
+    await settled;
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
   it("stops at the daily cap (every network attempt counts)", async () => {
     vi.stubEnv("LYZR_MAX_CALLS_PER_DAY", "2");
     await callAgent("explainer", "a");

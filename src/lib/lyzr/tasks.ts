@@ -1,9 +1,12 @@
 // What each /api/ai route sends to its agent, and how a reply is accepted or rejected.
 // Pure functions: the routes add auth, the network and fallbacks.
+import { createHash } from "node:crypto";
 import { t } from "@/lib/i18n";
 import { reasonText } from "@/lib/i18n/reasons";
-import type { Locale, Verdict } from "@/lib/types";
+import type { Locale, RecordPayload, Verdict } from "@/lib/types";
 import { introducedNumbers, parseJsonObject } from "./guard";
+import { citedFiles, type Kb } from "./kb";
+import type { MemoNarrative, MemoNumbers } from "./memo";
 
 const str = (v: unknown, max: number) => (typeof v === "string" && v.trim() && v.length <= max ? v.trim() : null);
 
@@ -85,8 +88,47 @@ export function parseHuidReading(raw: string) {
 }
 
 // --- ask ---
-export function askMessage(question: string, locale: Locale, recordId?: string): string {
-  return JSON.stringify({ locale, question, ...(recordId ? { record_id: recordId } : {}) });
+/** What a lender may see of a record in Ask: the piece's facts only. No shop, operator, org, note,
+ *  photo, fingerprint or consent field, so nothing personal or free-text reaches the model. Numbers
+ *  are copied from the record (rounded for display), so the number guard can check against them. */
+export function recordContext(p: RecordPayload, locale: Locale) {
+  const m = p.measurement;
+  const v = p.verdict;
+  const r2 = (x: number) => Math.round(x * 100) / 100;
+  const provenance = {
+    weightAir: m.weightAir.provenance,
+    weightWater: m.weightWater.provenance,
+    waterTemp: m.waterTempC.provenance,
+    probe: m.probe?.provenance ?? null,
+  };
+  return {
+    recordId: p.recordId,
+    version: p.version,
+    testedOn: p.createdAt.slice(0, 10),
+    declaredKarat: p.declaration.karat,
+    pieceType: p.declaration.pieceType,
+    hollowPossible: p.declaration.hollowPossible,
+    hasStones: p.declaration.hasStones,
+    verdict: { outcome: v.outcome, label: t(locale, `outcome.${v.outcome}`), reasons: [...v.reasons].sort((a, b) => b.weight - a.weight).slice(0, 5).map((x) => reasonText(locale, x)) },
+    densityGcm3: { value: r2(v.density.value), low: r2(v.density.low), high: r2(v.density.high) },
+    karatRange: v.outcome === "hollow" || !v.karatRange ? null : { low: Math.round(v.karatRange.low * 10) / 10, high: Math.round(v.karatRange.high * 10) / 10 },
+    weightAirG: m.weightAir.value,
+    weightWaterG: m.weightWater.value,
+    waterTempC: m.waterTempC.value,
+    probe: m.probe ? { surfaceIndex: m.probe.surfaceIndex, depthIndex: m.probe.depthIndex, ferromagnetic: m.probe.ferromagnetic } : null,
+    provenance,
+    simulated: Object.values(provenance).includes("simulated"),
+    huid: p.huid?.value ?? null,
+    valuation: p.valuation
+      ? { ratePerGram24kINR: p.valuation.ratePerGram24k.value, netWeightG: p.valuation.netWeightG, valueLowINR: p.valuation.valueLowINR, valueHighINR: p.valuation.valueHighINR }
+      : null,
+    engineVersion: v.engineVersion,
+  };
+}
+export type RecordContext = ReturnType<typeof recordContext>;
+
+export function askMessage(question: string, locale: Locale, context?: RecordContext): string {
+  return JSON.stringify({ locale, question, ...(context ? { record_context: context } : {}) });
 }
 
 export function parseAnswer(raw: string): { answer: string; citations: string[] } {
@@ -97,6 +139,51 @@ export function parseAnswer(raw: string): { answer: string; citations: string[] 
     return { answer, citations: cites.slice(0, 8).map((c) => c.slice(0, 300)) };
   }
   return { answer: raw.trim(), citations: [...new Set(raw.match(/https?:\/\/[^\s)\]>"']+[^\s)\]>"'.,;]/g) ?? [])].slice(0, 8) };
+}
+
+/** Ask's number guard: the answer may quote only numbers in the message sent (question and record
+ *  context) or in the knowledge files it cites. Anything else (a computed loan amount, a price, a
+ *  karat) rejects the answer. */
+export function acceptAnswer(raw: string, message: string, kb: Kb) {
+  const { answer, citations } = parseAnswer(raw);
+  const allowed = [message, ...[...citedFiles(citations, kb)].map((f) => kb[f])].join("\n");
+  const introduced = introducedNumbers(answer, allowed);
+  return { ok: introduced.length === 0, answer, citations, introduced };
+}
+
+/** One Lyzr session per operator conversation: the operator id is hashed in on the server, so two
+ *  operators can never share a session even if a client reuses a conversation id. */
+export function sessionIdFor(agentId: string, operatorId: string, conversationId: string): string {
+  return `${agentId}-${createHash("sha256").update(`${operatorId}\0${conversationId}`).digest("hex").slice(0, 32)}`;
+}
+
+// --- appraisal memo ---
+/** What policy-qa gets for the memo: the record's facts, the numbers code computed, and the checks
+ *  and red flags code decided. It writes the wording; it may not add a number. */
+export function memoMessage(locale: Locale, context: RecordContext, numbers: MemoNumbers, findings: { checks: string[]; redFlags: string[] }): string {
+  return JSON.stringify({ task: "appraisal_memo", locale, record_context: context, computed: numbers, checks: findings.checks, red_flags: findings.redFlags });
+}
+
+/** Accepts the agent's memo wording only if it keeps one line per check and red flag, cites at least
+ *  one knowledge-base source, and quotes no number outside the message and the cited sources. */
+export function acceptMemo(raw: string, message: string, findings: { checks: string[]; redFlags: string[] }, kb: Kb): MemoNarrative | null {
+  const o = parseJsonObject(raw);
+  const summary = str(o?.summary, 600);
+  const list = (v: unknown, n: number) => (Array.isArray(v) && v.length === n && v.every((x) => str(x, 400)) ? (v as string[]).map((x) => x.trim()) : null);
+  const checks = list(o?.checks, findings.checks.length);
+  const redFlags = list(o?.red_flags, findings.redFlags.length);
+  const rules = Array.isArray(o?.rules)
+    ? o.rules
+        .slice(0, 6)
+        .map((r) => ({ text: str((r as { text?: unknown })?.text, 400), citation: str((r as { citation?: unknown })?.citation, 300) }))
+        .filter((r): r is { text: string; citation: string } => !!r.text && !!r.citation)
+    : [];
+  if (!summary || !checks || !redFlags || !rules.length) return null;
+  const cited = citedFiles(rules.map((r) => r.citation), kb);
+  if (!cited.size) return null;
+  const allowed = [message, ...[...cited].map((f) => kb[f])].join("\n");
+  const text = [summary, ...rules.map((r) => r.text), ...checks, ...redFlags].join("\n");
+  return introducedNumbers(text, allowed).length ? null : { summary, rules, checks, redFlags };
 }
 
 // --- risk-brief ---

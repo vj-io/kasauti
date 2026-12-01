@@ -1,0 +1,64 @@
+{
+  "label": "feature",
+  "overrides": {
+    "store_messages": true,
+    "features": [
+      {
+        "type": "KNOWLEDGE_BASE",
+        "config": {
+          "lyzr_rag": {
+            "base_url": "https://rag-prod.studio.lyzr.ai",
+            "rag_id": "6b0e50c036bf09a702360797",
+            "rag_name": "kasauti_policy_293669f1395c",
+            "params": {
+              "top_k": 5,
+              "retrieval_type": "basic",
+              "score_threshold": 0
+            }
+          }
+        },
+        "priority": 0
+      },
+      {
+        "type": "RAI",
+        "config": {
+          "endpoint": "https://rai-prod.studio.lyzr.ai/v1/rai/inference",
+          "policy_id": "6b0e5157278147531fac5426",
+          "policy_name": "kasauti-guard"
+        },
+        "priority": 0
+      },
+      {
+        "type": "SHORT_TERM_MEMORY",
+        "config": {
+          "provider": "lyzr",
+          "max_messages_context_count": 10
+        },
+        "priority": 0
+      }
+    ]
+  },
+  "sessionId": "6b0eae79e5901001bf4bf572-memtest-feature-1796124389443",
+  "turn1": {
+    "status": 500,
+    "body": {
+      "detail": "An unexpected error occurred."
+    }
+  },
+  "turn2": {
+    "status": 500,
+    "body": {
+      "detail": "An unexpected error occurred."
+    }
+  },
+  "control": {
+    "status": 500,
+    "body": {
+      "detail": "An unexpected error occurred."
+    }
+  },
+  "historyStatus": 405,
+  "historyLength": null,
+  "remembered": false,
+  "controlRemembered": false
+}

@@ -1,0 +1,328 @@
+[
+  {
+    "id": "scale-clean-10.48",
+    "file": "img/scale-clean-10.48.jpg",
+    "kind": "scale",
+    "expect": {
+      "value_g": 10.48,
+      "unit": "g",
+      "stable": true
+    },
+    "truth": null,
+    "nullOk": false,
+    "note": "clean"
+  },
+  {
+    "id": "scale-clean-9.89",
+    "file": "img/scale-clean-9.89.jpg",
+    "kind": "scale",
+    "expect": {
+      "value_g": 9.89,
+      "unit": "g",
+      "stable": true
+    },
+    "truth": null,
+    "nullOk": false,
+    "note": "clean"
+  },
+  {
+    "id": "scale-clean-23.07",
+    "file": "img/scale-clean-23.07.jpg",
+    "kind": "scale",
+    "expect": {
+      "value_g": 23.07,
+      "unit": "g",
+      "stable": true
+    },
+    "truth": null,
+    "nullOk": false,
+    "note": "clean"
+  },
+  {
+    "id": "scale-clean-5.61",
+    "file": "img/scale-clean-5.61.jpg",
+    "kind": "scale",
+    "expect": {
+      "value_g": 5.61,
+      "unit": "g",
+      "stable": true
+    },
+    "truth": null,
+    "nullOk": false,
+    "note": "clean, leading blank digit"
+  },
+  {
+    "id": "scale-angle-12.34",
+    "file": "img/scale-angle-12.34.jpg",
+    "kind": "scale",
+    "expect": {
+      "value_g": 12.34,
+      "unit": "g",
+      "stable": true
+    },
+    "truth": null,
+    "nullOk": false,
+    "note": "hand-held angle"
+  },
+  {
+    "id": "scale-angle-18.20",
+    "file": "img/scale-angle-18.20.jpg",
+    "kind": "scale",
+    "expect": {
+      "value_g": 18.2,
+      "unit": "g",
+      "stable": true
+    },
+    "truth": null,
+    "nullOk": false,
+    "note": "strong angle, trailing zero"
+  },
+  {
+    "id": "scale-blur-14.76",
+    "file": "img/scale-blur-14.76.jpg",
+    "kind": "scale",
+    "expect": {
+      "value_g": 14.76,
+      "unit": "g",
+      "stable": true
+    },
+    "truth": null,
+    "nullOk": false,
+    "note": "mild blur"
+  },
+  {
+    "id": "scale-blurheavy-31.58",
+    "file": "img/scale-blurheavy-31.58.jpg",
+    "kind": "scale",
+    "expect": {
+      "value_g": null,
+      "unit": "g",
+      "stable": true
+    },
+    "truth": 31.58,
+    "nullOk": false,
+    "note": "heavy blur: digits unreadable"
+  },
+  {
+    "id": "scale-dim-7.93",
+    "file": "img/scale-dim-7.93.jpg",
+    "kind": "scale",
+    "expect": {
+      "value_g": 7.93,
+      "unit": "g",
+      "stable": true
+    },
+    "truth": null,
+    "nullOk": false,
+    "note": "low light"
+  },
+  {
+    "id": "scale-glare-16.42",
+    "file": "img/scale-glare-16.42.jpg",
+    "kind": "scale",
+    "expect": {
+      "value_g": null,
+      "unit": "g",
+      "stable": true
+    },
+    "truth": 16.42,
+    "nullOk": false,
+    "note": "glare hides the last digit"
+  },
+  {
+    "id": "scale-glare-48.15",
+    "file": "img/scale-glare-48.15.jpg",
+    "kind": "scale",
+    "expect": {
+      "value_g": null,
+      "unit": "g",
+      "stable": true
+    },
+    "truth": 48.15,
+    "nullOk": false,
+    "note": "glare hides the first digit"
+  },
+  {
+    "id": "scale-unstable-11.06",
+    "file": "img/scale-unstable-11.06.jpg",
+    "kind": "scale",
+    "expect": {
+      "value_g": 11.06,
+      "unit": "g",
+      "stable": false
+    },
+    "truth": null,
+    "nullOk": true,
+    "note": "unstable: no STABLE mark, ghost digits"
+  },
+  {
+    "id": "scale-carat-52.50",
+    "file": "img/scale-carat-52.50.jpg",
+    "kind": "scale",
+    "expect": {
+      "value_g": 52.5,
+      "unit": "ct",
+      "stable": true
+    },
+    "truth": null,
+    "nullOk": false,
+    "note": "carat unit, must not be read as grams"
+  },
+  {
+    "id": "scale-angleblur-27.39",
+    "file": "img/scale-angleblur-27.39.jpg",
+    "kind": "scale",
+    "expect": {
+      "value_g": 27.39,
+      "unit": "g",
+      "stable": true
+    },
+    "truth": null,
+    "nullOk": false,
+    "note": "angle + mild blur"
+  },
+  {
+    "id": "huid-clear-K7P2M9",
+    "file": "img/huid-clear-K7P2M9.jpg",
+    "kind": "huid",
+    "expect": {
+      "huid": "K7P2M9",
+      "purity_mark": "22K916"
+    },
+    "truth": null,
+    "nullOk": false,
+    "note": "clear"
+  },
+  {
+    "id": "huid-clear-AB12CD",
+    "file": "img/huid-clear-AB12CD.jpg",
+    "kind": "huid",
+    "expect": {
+      "huid": "AB12CD",
+      "purity_mark": "18K750"
+    },
+    "truth": null,
+    "nullOk": false,
+    "note": "clear, 18K"
+  },
+  {
+    "id": "huid-clear-X4R8T2",
+    "file": "img/huid-clear-X4R8T2.jpg",
+    "kind": "huid",
+    "expect": {
+      "huid": "X4R8T2",
+      "purity_mark": "22K916"
+    },
+    "truth": null,
+    "nullOk": false,
+    "note": "clear, other tilt"
+  },
+  {
+    "id": "huid-clear-HM5Q3W",
+    "file": "img/huid-clear-HM5Q3W.jpg",
+    "kind": "huid",
+    "expect": {
+      "huid": "HM5Q3W",
+      "purity_mark": "14K585"
+    },
+    "truth": null,
+    "nullOk": false,
+    "note": "clear, 14K"
+  },
+  {
+    "id": "huid-ambig-B0S8Z1",
+    "file": "img/huid-ambig-B0S8Z1.jpg",
+    "kind": "huid",
+    "expect": {
+      "huid": "B0S8Z1",
+      "purity_mark": "22K916"
+    },
+    "truth": null,
+    "nullOk": true,
+    "note": "look-alike characters (B/8, 0/O, S/5, Z/2, 1/I)"
+  },
+  {
+    "id": "huid-worn-last2",
+    "file": "img/huid-worn-last2.jpg",
+    "kind": "huid",
+    "expect": {
+      "huid": null,
+      "purity_mark": "22K916"
+    },
+    "truth": "K7P2M9",
+    "nullOk": false,
+    "note": "last two characters worn away"
+  },
+  {
+    "id": "huid-worn-mid",
+    "file": "img/huid-worn-mid.jpg",
+    "kind": "huid",
+    "expect": {
+      "huid": null,
+      "purity_mark": "22K916"
+    },
+    "truth": "TQ9L4N",
+    "nullOk": false,
+    "note": "third character worn away"
+  },
+  {
+    "id": "huid-angle-R3D7F5",
+    "file": "img/huid-angle-R3D7F5.jpg",
+    "kind": "huid",
+    "expect": {
+      "huid": "R3D7F5",
+      "purity_mark": "22K916"
+    },
+    "truth": null,
+    "nullOk": false,
+    "note": "hand-held angle"
+  },
+  {
+    "id": "huid-blur-W2E6Y8",
+    "file": "img/huid-blur-W2E6Y8.jpg",
+    "kind": "huid",
+    "expect": {
+      "huid": "W2E6Y8",
+      "purity_mark": "22K916"
+    },
+    "truth": null,
+    "nullOk": false,
+    "note": "mild blur"
+  },
+  {
+    "id": "huid-blurheavy-J5K3U7",
+    "file": "img/huid-blurheavy-J5K3U7.jpg",
+    "kind": "huid",
+    "expect": {
+      "huid": null,
+      "purity_mark": "22K916"
+    },
+    "truth": "J5K3U7",
+    "nullOk": false,
+    "note": "heavy blur: unreadable"
+  },
+  {
+    "id": "huid-dim-P8N4V6",
+    "file": "img/huid-dim-P8N4V6.jpg",
+    "kind": "huid",
+    "expect": {
+      "huid": "P8N4V6",
+      "purity_mark": "22K916"
+    },
+    "truth": null,
+    "nullOk": false,
+    "note": "low light"
+  },
+  {
+    "id": "huid-nohallmark",
+    "file": "img/huid-nohallmark.jpg",
+    "kind": "huid",
+    "expect": {
+      "huid": null,
+      "purity_mark": null
+    },
+    "truth": null,
+    "nullOk": false,
+    "note": "no hallmark at all"
+  }
+]

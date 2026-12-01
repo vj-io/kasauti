@@ -1,0 +1,209 @@
+{
+  "label": "after-huid-flash",
+  "base": "http://localhost:3701",
+  "at": "2026-12-01T12:19:50.864Z",
+  "results": {
+    "explain en": {
+      "pass": true,
+      "status": 200,
+      "ms": 6728,
+      "body": {
+        "headline": "Likely gold only on the outside",
+        "explanation": "This piece is as light as brass or copper for its size: 8.52 g/cm³. Real gold is much heavier.",
+        "nextStep": "Do not take it as gold; get it checked by XRF or an assaying centre.",
+        "source": "lyzr"
+      }
+    },
+    "explain hi": {
+      "pass": true,
+      "status": 200,
+      "ms": 5150,
+      "body": {
+        "headline": "शायद परत चढ़ा",
+        "explanation": "यह टुकड़ा बाहर से सोने का है, पर अंदर सस्ती धातु हो सकती है। इसका घनत्व 8.52 g/cm³ है, जो पीतल या ताँबे जैसी सस्ती धातुओं के घनत्व जैसा है। प्रोब की रीडिंग असली माप नहीं है।",
+        "nextStep": "इसे सोना मानकर न लें, पक्का करने के लिए XRF या जाँच केंद्र भेजें।",
+        "source": "lyzr"
+      }
+    },
+    "explain kn": {
+      "pass": true,
+      "status": 200,
+      "ms": 9069,
+      "body": {
+        "headline": "ಮೇಲೆ ಚಿನ್ನ ಮಾತ್ರ ಇರಬಹುದು.",
+        "explanation": "ಈ ತುಂಡಿನ ಸಾಂದ್ರತೆ 8.52 g/cm³ ಇದೆ, ಇದು ಹಿತ್ತಾಳೆ, ತಾಮ್ರ ಅಥವಾ ಬೆಳ್ಳಿಯಂತಹ ಅಗ್ಗದ ಲೋಹಗಳ ಸಾಂದ್ರತೆಗೆ ಹತ್ತಿರವಾಗಿದೆ. ನಿಜವಾದ ಚಿನ್ನವು ಇದಕ್ಕಿಂತ ಹೆಚ್ಚು ಭಾರವಾಗಿರುತ್ತದೆ. ಈ ರೀಡಿಂಗ್ ನಿಜವಾದ ಅಳತೆ ಅಲ್ಲ, ಕೇವಲ ಸಿಮ್ಯುಲೇಶನ್ ಆಗಿದೆ.",
+        "nextStep": "ಇದನ್ನು ಚಿನ್ನ ಎಂದು ಸ್ವೀಕರಿಸಬೇಡಿ ಮತ್ತು ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಲು XRF ಅಥವಾ ಪರೀಕ್ಷಾ ಕೇಂದ್ರಕ್ಕೆ ಕಳುಹಿಸಿ.",
+        "source": "lyzr"
+      }
+    },
+    "ask": {
+      "pass": true,
+      "status": 200,
+      "ms": 3928,
+      "body": {
+        "answer": "For gold loans up to Rs 2.5 lakh, the maximum loan-to-value (LTV) is up to 85%, according to the Reserve Bank of India (Lending Against Gold and Silver Collateral) Directions, 2025. Please note that rules change, so always check the latest RBI notice and your lender's policy.",
+        "citations": [
+          "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859"
+        ],
+        "source": "lyzr"
+      }
+    },
+    "risk brief": {
+      "pass": true,
+      "status": 200,
+      "ms": 2192,
+      "body": {
+        "brief": "The Hubli branch has a notable number of abstentions and a release failure that warrants further investigation. It may be prudent to conduct a re-test by XRF or involve an assaying centre for the pieces involved. Additionally, reviewing the vault records and processing of pledges could provide insights into the discrepancies observed. Monitoring the pledge flags is also recommended.",
+        "flags": [
+          "Hubli: release failure",
+          "Hubli: abstentions"
+        ],
+        "source": "lyzr"
+      }
+    },
+    "read-scale": {
+      "pass": true,
+      "status": 200,
+      "ms": 2878,
+      "body": {
+        "valueG": 10.48,
+        "confidence": 1,
+        "stable": true,
+        "raw": "{\"value_g\": 10.48, \"stable\": true, \"unit\": \"g\", \"confidence\": 1}"
+      }
+    },
+    "read-huid": {
+      "pass": true,
+      "status": 200,
+      "ms": 3432,
+      "body": {
+        "huid": "DEMO42",
+        "bisLogo": true,
+        "purityMark": "22K916",
+        "confidence": 0.95,
+        "raw": "{\"huid\": \"DEMO42\", \"bis_logo\": true, \"purity_mark\": \"22K916\", \"confidence\": 0.95}"
+      }
+    },
+    "ask record turn 1": {
+      "pass": true,
+      "status": 200,
+      "ms": 7233,
+      "body": {
+        "answer": "For a gold loan up to Rs 2.5 lakh, the Loan-to-Value (LTV) limit is up to 85%, according to the RBI (Lending Against Gold and Silver Collateral) Directions, 2025. The appraisal memo in the app computes the specific amounts. Keep in mind that rules can change, so always check the latest RBI notice. Also, Kasauti is a screening test; the RBI requires lenders to perform their own assaying at sanction even for consistent verdicts.",
+        "citations": [
+          "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859",
+          "kasauti-method.md"
+        ],
+        "source": "lyzr"
+      }
+    },
+    "ask record turn 2": {
+      "pass": true,
+      "status": 200,
+      "ms": 10905,
+      "body": {
+        "answer": "For a gold loan above Rs 5 lakh, the Loan-to-Value (LTV) limit is up to 75%, as per the RBI (Lending Against Gold and Silver Collateral) Directions, 2025. The appraisal memo in the app computes the specific amounts. Remember that rules can change, so always check the latest RBI notice. Kasauti is a screening test, and the RBI requires lenders to perform their own assaying at sanction even if the verdict is Consistent.",
+        "citations": [
+          "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859",
+          "kasauti-method.md"
+        ],
+        "source": "lyzr"
+      }
+    },
+    "ask record turn 3 (memory)": {
+      "pass": true,
+      "status": 200,
+      "ms": 37142,
+      "body": {
+        "answer": "सोने के ₹5 लाख से ऊपर के ऋण के लिए, RBI (Lending Against Gold and Silver Collateral) Directions, 2025 के अनुसार, लोन-टू-वैल्यू (LTV) सीमा 75% तक है। ऐप में मूल्यांकन मेमो विशिष्ट राशियों की गणना करता है। याद रखें कि नियम बदल सकते हैं, इसलिए हमेशा नवीनतम RBI अधिसूचना की जांच करें। कसौटी एक स्क्रीनिंग टेस्ट है, और RBI को उधारदाताओं से मंजूरी पर अपना स्वयं का मूल्यांकन करने की आवश्यकता होती है, भले ही फैसला 'कंसिस्टेंट' हो।",
+        "citations": [
+          "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859",
+          "kasauti-method.md"
+        ],
+        "source": "lyzr"
+      }
+    },
+    "memo": {
+      "pass": true,
+      "status": 200,
+      "ms": 13654,
+      "body": {
+        "numbers": {
+          "netWeightG": 10.28,
+          "deductionsG": 0.2,
+          "rateINRPerG24k": 7450,
+          "loanINR": 60000,
+          "karatRange": {
+            "low": 20.983840791280542,
+            "high": 22
+          },
+          "purityPct": {
+            "low": 87.43,
+            "high": 91.67
+          },
+          "valueINR": {
+            "low": 66961,
+            "high": 70204
+          },
+          "ltvPct": 85,
+          "ltvBandUpToINR": 250000,
+          "maxLoanINR": {
+            "low": 56916,
+            "high": 59673
+          },
+          "loanVsMax": "exceeds"
+        },
+        "findings": {
+          "checks": [
+            "assay_at_sanction",
+            "no_huid",
+            "release_recheck"
+          ],
+          "redFlags": [
+            "simulated"
+          ]
+        },
+        "narrative": {
+          "summary": "The loan of Rs 60,000 exceeds the maximum possible loan even at the high valuation, despite the Kasauti verdict being Consistent.",
+          "rules": [
+            {
+              "text": "For loans up to Rs 2.5 lakh, the Loan-to-Value (LTV) limit is up to 85%.",
+              "citation": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859"
+            },
+            {
+              "text": "The gold must be valued at the lower of the average closing price over the previous 30 days and the previous day's closing price, published by the India Bullion and Jewellers Association (IBJA) or a SEBI-regulated commodity exchange, for the gold's actual purity.",
+              "citation": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859"
+            },
+            {
+              "text": "Lenders must follow a standardised assaying procedure across all branches, and the borrower must be present when the gold is assayed at sanction.",
+              "citation": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859"
+            },
+            {
+              "text": "The borrower must receive a certificate on the lender's letterhead showing purity in carats, gross and net weight, deductions, a photo of the gold and its value.",
+              "citation": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859"
+            },
+            {
+              "text": "On full repayment, the lender must release the gold the same day where possible, and at most within 7 working days.",
+              "citation": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859"
+            }
+          ],
+          "checks": [
+            "The lender must assay the gold at sanction, as Kasauti is a screening test, not an assay.",
+            "There is no HUID on this record, so rely on the lender's own assaying.",
+            "At release, re-check the close-up photo and weight against this record."
+          ],
+          "redFlags": [
+            "Some readings are simulated, not measured."
+          ]
+        },
+        "source": "lyzr",
+        "ltvSource": {
+          "source": "RBI (Lending Against Gold and Silver Collateral) Directions, 2025, para 19",
+          "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859"
+        },
+        "at": "2026-12-01T12:19:50.862Z",
+        "saved": false
+      }
+    }
+  }
+}
