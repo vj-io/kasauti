@@ -1,11 +1,18 @@
 {
   "agents": {
-    "scale-reader": null,
-    "explainer": null,
-    "policy-qa": null,
-    "risk-analyst": null,
-    "copilot": null
+    "scale-reader": "6b0e50c771b8212fe93702b1",
+    "explainer": "6b0e50c849121a64930f40de",
+    "policy-qa": "6b0e50c87c7ce563978be37f",
+    "risk-analyst": "6b0e50c971b8212fe93702b3",
+    "copilot": "6b0e50c949121a64930f40e0"
   },
-  "knowledgeBase": null,
-  "raiPolicy": null
+  "knowledgeBase": {
+    "id": "6b0e50c036bf09a702360797",
+    "collection": "kasauti_policy_293669f1395c",
+    "hash": "293669f1395c"
+  },
+  "raiPolicy": {
+    "id": "6b0e50bf278147531fac5424",
+    "name": "kasauti-guard"
+  }
 }

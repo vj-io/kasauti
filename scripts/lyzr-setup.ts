@@ -83,7 +83,7 @@ export async function setup(o: SetupOpts): Promise<Ids> {
         // UNCONFIRMED: PII type keys and action values (ADK names: PERSON, PHONE, EMAIL, LOCATION, CREDIT_CARD; REDACT/BLOCK).
         pii_detection: {
           enabled: true,
-          types: { PERSON: "redact", PHONE: "redact", EMAIL: "redact", LOCATION: "redact", CREDIT_CARD: "block" },
+          types: { PERSON: "redact", PHONE_NUMBER: "redact", EMAIL_ADDRESS: "redact", LOCATION: "redact", CREDIT_CARD: "block" },
           custom_pii: [],
         },
       },
