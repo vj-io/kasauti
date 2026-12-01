@@ -472,3 +472,10 @@
 {"t":"2026-12-01T12:24:12.642Z","purpose":"playwright screenshots /api/ai/ask And for a loan of Rs 6 lakh?","kind":"chat:policy-qa","est":0.05}
 {"t":"2026-12-01T12:24:43.097Z","purpose":"playwright screenshots /api/ai/ask Can we lend on this?","kind":"chat:policy-qa","est":0.05}
 {"t":"2026-12-01T12:28:54.072Z","purpose":"playwright screenshots /api/ai/memo memo","kind":"chat:policy-qa","est":0.05}
+{"t":"2026-12-01T12:37:03.935Z","purpose":"snapshot scale-reader","kind":"meta","agent":"scale-reader","est":0}
+{"t":"2026-12-01T12:37:05.456Z","purpose":"snapshot explainer","kind":"meta","agent":"explainer","est":0}
+{"t":"2026-12-01T12:37:05.995Z","purpose":"snapshot policy-qa","kind":"meta","agent":"policy-qa","est":0}
+{"t":"2026-12-01T12:37:06.536Z","purpose":"snapshot risk-analyst","kind":"meta","agent":"risk-analyst","est":0}
+{"t":"2026-12-01T12:37:07.501Z","purpose":"snapshot copilot","kind":"meta","agent":"copilot","est":0}
+{"t":"2026-12-01T12:37:07.985Z","purpose":"snapshot huid-reader","kind":"meta","agent":"huid-reader","est":0}
+{"t":"2026-12-01T12:37:08.615Z","purpose":"snapshot rai policy","kind":"meta","est":0}
