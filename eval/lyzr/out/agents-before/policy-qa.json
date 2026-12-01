@@ -70,7 +70,6 @@
   "created_at": "2026-12-01T04:44:56.691000",
   "updated_at": "2026-12-01T05:30:04.398000",
   "llm_credential_id": "lyzr_google",
-  "created_by": "vaibhavjangid128@gmail.com",
   "test_prompts": [
     "Explain HUID for hallmarked jewelry.",
     "What is the maximum Loan to Value (LTV) for gold loans?",

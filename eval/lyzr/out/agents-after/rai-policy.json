@@ -53,8 +53,6 @@
     "cedar_guardrail": null,
     "compliance": null,
     "custom_guardrail": null,
-    "owner_user_id": null,
-    "owner_email": null,
     "is_owner": null,
     "shared": null,
     "access_level": null,

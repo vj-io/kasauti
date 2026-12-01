@@ -70,7 +70,6 @@
   "created_at": "2026-12-01T04:44:57.460000",
   "updated_at": "2026-12-01T05:30:07.281000",
   "llm_credential_id": "lyzr_openai",
-  "created_by": "vaibhavjangid128@gmail.com",
   "test_prompts": [
     "What does 'Likely plated' signify as a Kasauti verdict?",
     "Explain the 'Consistent' verdict for a gold item.",

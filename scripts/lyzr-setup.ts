@@ -86,9 +86,11 @@ export async function setup(o: SetupOpts): Promise<Ids> {
         prompt_injection: { enabled: false, threshold: 0.9 },
         secrets_detection: { enabled: true, action: "mask" },
         // Confirmed live: PII types use Presidio names (PHONE_NUMBER, EMAIL_ADDRESS); actions redact/block.
+        // No LOCATION: live probe 2026-12-01 showed it rewriting Hindi vowel signs (े, ा) and branch names
+        // as <LOCATION_n>; the live policy was updated the same day (eval/lyzr/out/agents-before-location/).
         pii_detection: {
           enabled: true,
-          types: { PERSON: "redact", PHONE_NUMBER: "redact", EMAIL_ADDRESS: "redact", LOCATION: "redact", CREDIT_CARD: "block" },
+          types: { PERSON: "redact", PHONE_NUMBER: "redact", EMAIL_ADDRESS: "redact", CREDIT_CARD: "block" },
           custom_pii: [],
         },
       },

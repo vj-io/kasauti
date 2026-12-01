@@ -44,7 +44,6 @@
   "created_at": "2026-12-01T04:44:56.322000",
   "updated_at": "2026-12-01T05:30:02.905000",
   "llm_credential_id": "lyzr_google",
-  "created_by": "vaibhavjangid128@gmail.com",
   "test_prompts": [
     "Explain 'Passed' gold test for earrings, next step pickup, locale 'en'.",
     "Explain 'Failed' gold test, purity not confirmed, locale 'hi'.",
