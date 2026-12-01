@@ -62,6 +62,28 @@ export function parseScaleReading(raw: string) {
   return { valueG, confidence: stable ? c : Math.min(c, 0.3), stable, raw };
 }
 
+// --- read-huid ---
+export const HUID_PROMPT = "Read the BIS hallmark in the attached close-up photo. Reply with the JSON object only.";
+
+/** Validates the huid-reader's JSON. The HUID must be exactly 6 of A-Z 0-9 (spaces dropped, upper-cased),
+ *  else null with zero confidence; a purity mark is kept only if it looks like one ("22K916", "916").
+ *  The operator always confirms or types the HUID, and it is never treated as proof of purity. */
+export function parseHuidReading(raw: string) {
+  const o = parseJsonObject(raw);
+  if (!o) return null;
+  const text = typeof o.huid === "string" ? o.huid.replace(/\s+/g, "").toUpperCase() : "";
+  const huid = /^[A-Z0-9]{6}$/.test(text) ? text : null;
+  const mark = typeof o.purity_mark === "string" ? o.purity_mark.replace(/\s+/g, "").toUpperCase() : "";
+  const c = typeof o.confidence === "number" ? Math.min(1, Math.max(0, o.confidence)) : 0;
+  return {
+    huid,
+    bisLogo: o.bis_logo === true,
+    purityMark: /^(\d{2}K)?\d{3}$/.test(mark) ? mark : null,
+    confidence: huid ? c : 0,
+    raw,
+  };
+}
+
 // --- ask ---
 export function askMessage(question: string, locale: Locale, recordId?: string): string {
   return JSON.stringify({ locale, question, ...(recordId ? { record_id: recordId } : {}) });

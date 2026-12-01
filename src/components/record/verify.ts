@@ -1,4 +1,4 @@
-import type { SignedRecord } from "@/lib/types";
+import type { RecordPayload, SignedRecord } from "@/lib/types";
 
 export type Seal = "valid" | "tampered" | "pending";
 
@@ -54,4 +54,21 @@ export function parseRecordLink(text: string): { id: string; key: string | undef
   if (!m) return null;
   const key = new URLSearchParams(url.hash.slice(1)).get("k") ?? undefined;
   return { id: m[1], key };
+}
+
+export type Change = { field: "karat" | "pieceType" | "weightAir" | "weightWater" | "waterTemp" | "outcome" | "huid" | "valuation"; from: string | number | boolean | null; to: string | number | boolean | null };
+
+/** What version `next` changed against `prev`, for "what changed" on the record page. The note is shown on its own. */
+export function versionChanges(prev: RecordPayload, next: RecordPayload): Change[] {
+  const pairs: [Change["field"], (p: RecordPayload) => Change["from"]][] = [
+    ["karat", (p) => p.declaration.karat],
+    ["pieceType", (p) => p.declaration.pieceType],
+    ["weightAir", (p) => p.measurement.weightAir.value],
+    ["weightWater", (p) => p.measurement.weightWater.value],
+    ["waterTemp", (p) => p.measurement.waterTempC.value],
+    ["outcome", (p) => p.verdict.outcome],
+    ["huid", (p) => p.huid?.value ?? null],
+    ["valuation", (p) => !!p.valuation],
+  ];
+  return pairs.flatMap(([field, get]) => (get(prev) === get(next) ? [] : [{ field, from: get(prev), to: get(next) }]));
 }

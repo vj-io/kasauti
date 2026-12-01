@@ -254,6 +254,12 @@ export function IssueStep(p: StepProps & { startNext: () => void }) {
             <span aria-hidden>✓ </span>
             {t(locale, d.consent?.registry ? "j.issue.itemRegistryYes" : "j.issue.itemRegistryNo")}
           </li>
+          {d.huid && (
+            <li>
+              <span aria-hidden>✓ </span>
+              {t(locale, "x.huid.label")}: <span className="font-mono font-semibold">{d.huid.value}</span>
+            </li>
+          )}
         </ul>
       </Card>
       <Note>{t(locale, "j.issue.privacy")}</Note>

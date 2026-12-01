@@ -8,7 +8,7 @@ import { createHash, randomUUID } from "node:crypto";
 import type { Locale } from "@/lib/types";
 import agentIds from "../../../lyzr/agent-ids.json";
 
-export type AgentKey = "scale-reader" | "explainer" | "policy-qa" | "risk-analyst" | "copilot";
+export type AgentKey = "scale-reader" | "huid-reader" | "explainer" | "policy-qa" | "risk-analyst" | "copilot";
 
 export const LYZR_BASE = "https://agent-prod.studio.lyzr.ai";
 const TIMEOUT_MS = 20_000;
@@ -26,6 +26,7 @@ export class LyzrError extends Error {
 
 const MOCK: Record<AgentKey, string> = {
   "scale-reader": '{"value_g": 12.34, "stable": true, "unit": "g", "confidence": 0.5, "note": "[mock]"}',
+  "huid-reader": '{"huid": "AB12CD", "bis_logo": true, "purity_mark": "22K916", "confidence": 0.5, "note": "[mock]"}',
   explainer:
     '{"headline": "[mock] Plain-language headline", "explanation": "[mock] The reasons above, said simply.", "next_step": "[mock] What to do next."}',
   "policy-qa": '{"answer": "[mock] Policy answers come from the knowledge base once Lyzr is set up.", "citations": ["kasauti-method.md"]}',

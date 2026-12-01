@@ -30,7 +30,7 @@ describe("lyzr-setup", () => {
     await setup({ root, dryRun: true, apiKey: "secret-key", ids: EMPTY_IDS, fetchImpl, log: (s) => lines.push(s) });
     expect(fetchImpl).not.toHaveBeenCalled();
     const out = lines.join("\n");
-    expect(out.match(/POST https:\/\/agent-prod\.studio\.lyzr\.ai\/v3\/agents\//g)).toHaveLength(5);
+    expect(out.match(/POST https:\/\/agent-prod\.studio\.lyzr\.ai\/v3\/agents\//g)).toHaveLength(6);
     expect(out).toContain("POST https://rai-prod.studio.lyzr.ai/v1/rai/policies");
     expect(out).toContain("POST https://rag-prod.studio.lyzr.ai/v3/rag/");
     expect(out).toContain("POST https://rag-prod.studio.lyzr.ai/v3/train/text/?rag_id=");

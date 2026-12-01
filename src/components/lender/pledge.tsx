@@ -11,8 +11,11 @@ import { fingerprintClient, t } from "./deps";
 import { pledgeOutcome, type CandidateMatch, type PledgeOutcome } from "./logic";
 
 type Pick = { id: string; key?: string };
-type Candidate = { recordId: string; version: number; orgName: string; orgKind: "jeweller" | "lender"; createdAt: string; fingerprint: Fingerprint };
-type Result = { outcome: PledgeOutcome; self: MatchResult | null; compared: number; logged: true | "queued" | string };
+/** From /api/registry/candidates: a consented record, or another lender's active pledge (recordId may be null). */
+type Candidate = { source?: "record" | "pledge"; pledgeId?: string; recordId: string | null; version: number | null; orgName: string; orgKind: "jeweller" | "lender"; createdAt: string; fingerprint: Fingerprint };
+/** Pledge registry write: done, or why not (an error message otherwise). */
+type Registry = "registered" | "noConsent" | "notOnFlag" | "notOnUncertain" | { error: string };
+type Result = { outcome: PledgeOutcome; self: MatchResult | null; compared: number; logged: true | "queued" | string; registry: Registry };
 
 export function Pledge() {
   return <LenderPage>{(s, locale) => <PledgeFlow session={s} locale={locale} />}</LenderPage>;
@@ -54,6 +57,7 @@ function PledgeRecord({ pick, session, locale, onRestart }: { pick: Pick; sessio
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<Result | null>(null);
+  const [consent, setConsent] = useState(false);
   useStepFocus(`${step}${result ? "r" : ""}`);
   const latest = state.status === "ready" ? (state.versions[0]?.record.payload ?? null) : null;
   const photos = usePhotos(latest, pick.key ?? null);
@@ -71,7 +75,9 @@ function PledgeRecord({ pick, session, locale, onRestart }: { pick: Pick; sessio
         excludeRecordId: payload.recordId,
       });
       const cands = Array.isArray(res) ? res : res.candidates;
-      const matched: CandidateMatch[] = await Promise.all(cands.map(async (c) => ({ ...c, match: await fingerprintClient.match(fp, c.fingerprint) })));
+      const matched: CandidateMatch[] = await Promise.all(
+        cands.map(async (c) => ({ ...c, recordId: c.recordId ?? c.pledgeId ?? "", match: await fingerprintClient.match(fp, c.fingerprint) })),
+      );
       const outcome = pledgeOutcome(self, matched);
       const event: CheckEvent = {
         id: crypto.randomUUID(),
@@ -85,13 +91,23 @@ function PledgeRecord({ pick, session, locale, onRestart }: { pick: Pick; sessio
           recordVersion: payload.version,
           selfMatch: self,
           compared: matched.length,
-          ...(outcome.kind === "flag" && { flaggedRecordId: outcome.hit.recordId, flaggedOrg: outcome.hit.orgName, flagScore: outcome.hit.match.score }),
+          ...(outcome.kind === "flag" && { flaggedRecordId: outcome.hit.recordId, flaggedOrg: outcome.hit.orgName, flagScore: outcome.hit.match.score, flaggedSource: outcome.hit.source ?? "record" }),
           branch: session.operator.branch,
         },
         createdAt: new Date().toISOString(),
       };
       const logged = await logCheck(event);
-      setResult({ outcome, self, compared: matched.length, logged });
+      // Only a clean check is registered, and only with the customer's consent.
+      let registry: Registry = outcome.result === "flag" ? "notOnFlag" : outcome.kind === "uncertain" ? "notOnUncertain" : consent ? "registered" : "noConsent";
+      if (registry === "registered")
+        await api("/api/registry/pledge", session.token, {
+          recordId: payload.recordId,
+          weightG: payload.measurement.weightAir.value,
+          pieceType: payload.declaration.pieceType,
+          fingerprint: fp,
+          consent: true,
+        }).catch((e) => (registry = { error: errText(e) }));
+      setResult({ outcome, self, compared: matched.length, logged, registry });
     } catch (e) {
       setError(t(locale, "lender.error.check", { error: errText(e) }));
     }
@@ -151,6 +167,13 @@ function PledgeRecord({ pick, session, locale, onRestart }: { pick: Pick; sessio
       <div className="wipe mt-5 space-y-4">
         {!latest.fingerprint && <Notice>{L("noFingerprint")}</Notice>}
         <CloseupCapture locale={locale} value={capture} onChange={setCapture} />
+        <label className="flex min-h-12 cursor-pointer items-start gap-3">
+          <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-1 h-6 w-6 shrink-0 accent-[var(--color-ink)]" />
+          <span className="min-w-0 [overflow-wrap:anywhere]">
+            <span className="font-semibold">{t(locale, "x.pledge.consent")}</span>
+            <span className="block text-ink-2">{t(locale, "x.pledge.consentHint")}</span>
+          </span>
+        </label>
         {error && <Notice tone="bad">{error}</Notice>}
         {capture &&
           (busy ? (
@@ -199,12 +222,15 @@ function PledgeResultView({
   const look = RESULT_LOOK[o.kind];
   const L = (k: string, p?: Record<string, string | number>) => t(locale, `lender.pledge.${k}`, p);
   const score = (s: number) => num(s, 2);
-  const title =
-    o.kind === "flag" || o.kind === "known"
+  const pledged = o.kind === "flag" && o.hit.source === "pledge";
+  const title = pledged
+    ? t(locale, "x.pledge.flagPledged", { org: o.hit.orgName, date: fmtDate(o.hit.createdAt, locale, false) })
+    : o.kind === "flag" || o.kind === "known"
       ? L(`result.${o.kind}`, { org: o.hit.orgName, date: fmtDate(o.hit.createdAt, locale, false) })
       : L(`result.${o.kind}`);
-  const body =
-    o.kind === "flag" || o.kind === "known"
+  const body = pledged
+    ? t(locale, "x.pledge.flagPledged.body", { org: o.hit.orgName, score: score(o.hit.match.score) })
+    : o.kind === "flag" || o.kind === "known"
       ? L(`result.${o.kind}.body`, { score: score(o.hit.match.score) })
       : o.kind === "mismatch" || o.kind === "match"
         ? L(`result.${o.kind}.body`, { score: score(o.score) })
@@ -255,6 +281,12 @@ function PledgeResultView({
               </dd>
             </div>
           )}
+          <div className="flex flex-wrap items-center justify-between gap-x-4 py-2">
+            <dt className="font-medium">{t(locale, "x.pledge.registry")}</dt>
+            <dd className="font-semibold">
+              {typeof result.registry === "string" ? t(locale, `x.pledge.${result.registry}`) : t(locale, "x.pledge.failed", { error: result.registry.error })}
+            </dd>
+          </div>
           <div className="flex flex-wrap items-center justify-between gap-x-4 py-2">
             <dt className="font-medium">{L("detail.log")}</dt>
             <dd>

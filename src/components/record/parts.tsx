@@ -6,8 +6,9 @@ import { Card, Medallion, OUTCOME_STYLE, ProvenanceBadge } from "@/components/ui
 import { num } from "@/lib/i18n";
 import type { Locale, Outcome, PhotoKind, Provenance, RecordPayload, Reading } from "@/lib/types";
 import { reasonText, t } from "@/components/lender/deps";
+import { probText } from "./format";
 import type { PhotoState } from "./use-record";
-import type { CheckedVersion, Seal } from "./verify";
+import { versionChanges, type Change, type CheckedVersion, type Seal } from "./verify";
 
 export type Tone = Outcome | "neutral";
 const TONE_BG: Record<Tone, string> = {
@@ -95,6 +96,11 @@ export function VerdictBlock({ payload, locale, untrusted }: { payload: RecordPa
           ].join(" · ")}
         </dd>
       </dl>
+      {payload.huid && (
+        <div className="mt-3">
+          <HuidPanel huid={payload.huid} locale={locale} />
+        </div>
+      )}
       {v.reasons.length > 0 && (
         <div className="mt-3">
           <p className="text-sm font-semibold text-ink-2">{t(locale, "lender.rec.reasons")}</p>
@@ -111,6 +117,54 @@ export function VerdictBlock({ payload, locale, untrusted }: { payload: RecordPa
         </div>
       )}
     </Card>
+  );
+}
+
+/** The hallmark HUID with how to check it, and the plain warning that it does not prove purity. */
+export function HuidPanel({ huid, locale }: { huid: NonNullable<RecordPayload["huid"]>; locale: Locale }) {
+  return (
+    <div className="rounded-sm border-2 border-ink bg-sand p-3 text-left">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+        <span className="mr-auto font-semibold">{t(locale, "x.huid.label")}</span>
+        <span className="font-mono text-xl font-bold tracking-[0.12em]">{huid.value}</span>
+        {prov(locale, huid.provenance)}
+      </div>
+      <p className="mt-2">{t(locale, "x.huid.verify", { huid: huid.value })}</p>
+      <p className="mt-1 text-ink-2">{t(locale, "x.huid.notProof")}</p>
+    </div>
+  );
+}
+
+/** What a correction changed against the version before it, then its reason (the version's note). */
+export function ChangeList({ prev, next, locale }: { prev: RecordPayload; next: RecordPayload; locale: Locale }) {
+  const changes = versionChanges(prev, next);
+  const val = (c: Change, v: Change["from"]) =>
+    v === null
+      ? "–"
+      : c.field === "karat"
+        ? `${v}K`
+        : c.field === "pieceType"
+          ? t(locale, `lender.piece.${v}`)
+          : c.field === "outcome"
+            ? t(locale, `outcome.${v}`)
+            : c.field === "weightAir" || c.field === "weightWater"
+              ? `${num(Number(v), 2)}${NB}g`
+              : c.field === "waterTemp"
+                ? `${num(Number(v), 1)}${NB}°C`
+                : String(v);
+  return (
+    <ul className="space-y-1">
+      {changes.length === 0 && <li className="text-ink-2">{t(locale, "x.change.none")}</li>}
+      {changes.map((c) => (
+        <li key={c.field} className="flex flex-wrap gap-x-2">
+          <span className="font-medium">{t(locale, `x.change.${c.field}`)}:</span>
+          <span className="tnum font-semibold">
+            {c.field === "valuation" ? t(locale, c.to ? "x.change.added" : "x.change.removed") : `${val(c, c.from)} → ${val(c, c.to)}`}
+          </span>
+        </li>
+      ))}
+      {next.note && <li>{t(locale, "x.change.reason", { note: next.note })}</li>}
+    </ul>
   );
 }
 
@@ -146,7 +200,6 @@ export function ReadingsTable({ payload, locale }: { payload: RecordPayload; loc
   const L = (k: string) => t(locale, `lender.rec.${k}`);
   // Abstain: the probability of "abstain" means nothing; show what the engine weighed instead.
   const u = v.outcome === "abstain" ? v.reasons.find((r) => r.code === "uncertainty_wide")?.params : undefined;
-  const pct = (x: unknown) => Math.round(Number(x) * 100);
   const simulated = [m.weightAir, m.weightWater, m.waterTempC].some((r) => r.provenance === "simulated") || m.probe?.provenance === "simulated";
   return (
     <Card>
@@ -177,15 +230,15 @@ export function ReadingsTable({ payload, locale }: { payload: RecordPayload; loc
             p="computed"
             locale={locale}
           />
-          {v.outcome !== "abstain" && <Row label={L("probability")} value={`${Math.round(v.confidence * 100)} %`} p="computed" locale={locale} />}
+          {v.outcome !== "abstain" && <Row label={L("probability")} value={`${probText(v.confidence)}${NB}%`} p="computed" locale={locale} />}
           {u && (
             <Row
               label={L("likely")}
               value={t(locale, "lender.rec.likelyValue", {
                 lead: t(locale, `outcome.${u.leadingOutcome}`),
-                leadPct: pct(u.leadingProbability),
+                leadPct: probText(Number(u.leadingProbability)),
                 next: t(locale, `outcome.${u.runnerUpOutcome}`),
-                nextPct: pct(u.runnerUpProbability),
+                nextPct: probText(Number(u.runnerUpProbability)),
               })}
               p="computed"
               locale={locale}

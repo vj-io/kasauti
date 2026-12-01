@@ -12,7 +12,9 @@ import { BackButton } from "./pledge";
 import type { DashboardData } from "./dashboard";
 
 type Pick = { id: string; key?: string };
-type Result = { pass: boolean; problems: ReleaseProblem[]; match: MatchResult | null; weight: WeightCheck; logged: true | "queued" | string };
+/** Pledge registry after a passed release: released, nothing was registered, or the error. null when the release failed. */
+type Registry = "released" | "none" | { error: string } | null;
+type Result = { pass: boolean; problems: ReleaseProblem[]; match: MatchResult | null; weight: WeightCheck; logged: true | "queued" | string; registry: Registry };
 
 export function Release() {
   return <LenderPage>{(s, locale) => <ReleaseFlow session={s} locale={locale} />}</LenderPage>;
@@ -118,7 +120,14 @@ function ReleaseCheck({ pick, session, locale, onRestart }: { pick: Pick; sessio
         createdAt: new Date().toISOString(),
       };
       const logged = await logCheck(event);
-      setResult({ ...out, match, weight, logged });
+      // Only a passed release frees the piece in the pledge registry; a blocked one stays pledged.
+      const registry: Registry = out.pass
+        ? await api<{ released: number }>("/api/registry/release", session.token, { recordId: payload.recordId }).then(
+            (r) => (r.released > 0 ? "released" : "none"),
+            (e) => ({ error: errText(e) }),
+          )
+        : null;
+      setResult({ ...out, match, weight, logged, registry });
     } catch (e) {
       setError(t(locale, "lender.error.check", { error: errText(e) }));
     }
@@ -317,6 +326,12 @@ function ReleaseResultView({
               ? t(locale, "lender.pledge.queued")
               : t(locale, "lender.pledge.logFailed", { error: result.logged })}
         </p>
+        {result.registry && (
+          <p className="mt-2 font-semibold">
+            {t(locale, "x.release.registry")}:{" "}
+            {typeof result.registry === "string" ? t(locale, `x.release.${result.registry}`) : t(locale, "x.release.failed", { error: result.registry.error })}
+          </p>
+        )}
       </Card>
 
       <button type="button" className="btn w-full sm:w-auto" onClick={onRestart}>

@@ -5,16 +5,17 @@ import { AppShell } from "@/components/app-shell";
 import { Actions, Choice, Field, Kicker, Note } from "@/components/jeweller/bits";
 import { Camera } from "@/components/jeweller/camera";
 import { connectBleProbe, PROBE_PROFILES, simulatedProbe, speak, t, type ProbeProfile, type ProbeSource } from "@/components/jeweller/deps";
-import { buildMeasurement, decideSafely, parseNumber, scaleProvenance, SHOTS, stepDone, STEPS } from "@/components/jeweller/logic";
+import { buildMeasurement, decideSafely, huidProvenance, normaliseHuid, parseNumber, scaleProvenance, SHOTS, stepDone, STEPS, type TestDraft } from "@/components/jeweller/logic";
 import { getPref, hasBluetooth, PREF, useCapability, usePref } from "@/components/jeweller/prefs";
+import { probText } from "@/components/record/format";
 import { Card, ProvenanceBadge, StepHeader } from "@/components/ui";
 import { LOCALES, num } from "@/lib/i18n";
 import { deletePhoto, getOperator, getPhoto, putPhoto, type Draft, type ScaleEntry } from "@/lib/offline/db";
 import type { Declaration, Karat, Locale, PhotoKind, PieceType } from "@/lib/types";
 
 export interface StepProps {
-  d: Draft;
-  update: (patch: Partial<Draft>) => void;
+  d: TestDraft;
+  update: (patch: Partial<TestDraft>) => void;
   go: (delta: number) => void;
   exit: () => void;
   locale: Locale;
@@ -140,7 +141,8 @@ export function PhotosStep(p: StepProps) {
     const id = await storeRaw(d, kind, jpeg, d.photos[kind]);
     const photos = { ...d.photos, [kind]: id };
     const firstEmpty = SHOTS.findIndex((k) => !photos[k]);
-    update({ photos, shot: firstEmpty === -1 ? d.shot : firstEmpty });
+    // A new close-up means a HUID read from the old one no longer has its photo.
+    update({ photos, shot: firstEmpty === -1 ? d.shot : firstEmpty, ...(kind === "closeup" && d.huid?.provenance !== "typed" && { huid: undefined }) });
   }
 
   return (
@@ -156,6 +158,7 @@ export function PhotosStep(p: StepProps) {
         <p className="text-ink-2">{t(locale, `j.shot.${kind}.hint`)}</p>
       </div>
       <Camera key={kind} shape="round" locale={locale} onAccepted={accepted} />
+      {kind === "closeup" && d.photos.closeup && <HuidCard key={d.photos.closeup} d={d} update={update} locale={locale} />}
       <div>
         <Kicker>{t(locale, "j.photos.taken")}</Kicker>
         <ol className="grid grid-cols-5 gap-2">
@@ -187,26 +190,120 @@ export function PhotosStep(p: StepProps) {
   );
 }
 
-// 3–4. Weigh in air / in water ---------------------------------------------------------------------
-
-async function readScale(jpeg: Blob): Promise<ScaleEntry["read"] | { error: string }> {
+/** Sends one photo to a reader route (read-scale, read-huid) with the operator token. */
+async function postPhoto(path: string, jpeg: Blob): Promise<{ ok: true; j: Record<string, unknown> } | { error: "offline" | "unread" }> {
   if (!navigator.onLine) return { error: "offline" };
   try {
     const op = await getOperator();
     const body = new FormData();
-    body.append("image", jpeg, "scale.jpg");
-    const res = await fetch("/api/ai/read-scale", {
-      method: "POST",
-      body,
-      headers: op?.token ? { authorization: `Bearer ${op.token}` } : {},
-      signal: AbortSignal.timeout(20000),
-    });
+    body.append("image", jpeg, "photo.jpg");
+    const res = await fetch(path, { method: "POST", body, headers: op?.token ? { authorization: `Bearer ${op.token}` } : {}, signal: AbortSignal.timeout(20000) });
     const j = await res.json().catch(() => ({}));
-    if (!res.ok || typeof j.valueG !== "number") return { error: "unread" };
-    return { valueG: j.valueG, confidence: typeof j.confidence === "number" ? j.confidence : 0, raw: j.raw };
+    return res.ok ? { ok: true, j } : { error: "unread" };
   } catch {
     return { error: navigator.onLine ? "unread" : "offline" };
   }
+}
+
+type HuidRead = { huid: string | null; bisLogo: boolean; purityMark: string | null; confidence: number };
+
+/** Optional hallmark on the close-up (PRD P1-4): the reader suggests, the operator confirms or types. Never proof of purity. */
+function HuidCard({ d, update, locale }: Pick<StepProps, "d" | "update" | "locale">) {
+  const [read, setRead] = useState<HuidRead | null>(null);
+  const [state, setState] = useState<"idle" | "busy" | "offline" | "unread">("idle");
+  const [typed, setTyped] = useState(d.huid && d.huid.provenance !== "read" ? d.huid.value : "");
+  const typedOk = normaliseHuid(typed);
+  const yesNo = (b: boolean) => t(locale, b ? "x.huid.yes" : "x.huid.no");
+
+  async function run() {
+    const id = d.photos.closeup;
+    const ph = id ? await getPhoto(id) : undefined;
+    if (!ph?.blob) return;
+    setState("busy");
+    const r = await postPhoto("/api/ai/read-huid", ph.blob);
+    if ("error" in r) return setState(r.error);
+    const huid = typeof r.j.huid === "string" ? normaliseHuid(r.j.huid) : null;
+    setRead({ huid, bisLogo: r.j.bisLogo === true, purityMark: typeof r.j.purityMark === "string" ? r.j.purityMark : null, confidence: Number(r.j.confidence) || 0 });
+    setState(huid ? "idle" : "unread");
+  }
+
+  return (
+    <Card>
+      <Kicker>{t(locale, "x.huid.title")}</Kicker>
+      <p className="text-ink-2">{t(locale, "x.huid.hint")}</p>
+      <button type="button" className="btn btn-secondary mt-3 w-full" disabled={state === "busy"} onClick={run}>
+        {t(locale, state === "busy" ? "x.huid.reading" : "x.huid.read")}
+      </button>
+      <div className="mt-3 space-y-3">
+        {state === "offline" && <Note tone="warn">{t(locale, "x.huid.offline")}</Note>}
+        {state === "unread" && <Note tone="warn">{t(locale, "x.huid.unread")}</Note>}
+        {read?.huid && (
+          <div className="rounded-md border-[2px] border-ink bg-paper p-3">
+            <p className="font-semibold">{t(locale, "x.huid.readerSays")}</p>
+            <p className="font-mono text-[1.75rem] leading-tight font-bold tracking-[0.12em]">{read.huid}</p>
+            <p className="mt-1 text-ink-2">
+              {t(locale, "x.huid.marks", { logo: yesNo(read.bisLogo), mark: read.purityMark ?? t(locale, "x.huid.none"), pct: probText(read.confidence) })}
+            </p>
+            <button
+              type="button"
+              aria-pressed={d.huid?.provenance === "read"}
+              className="btn btn-secondary mt-3 w-full"
+              onClick={() => {
+                setTyped("");
+                update({ huid: huidProvenance(read.huid!, undefined)! });
+              }}
+            >
+              <span aria-hidden>✓</span>
+              {t(locale, "x.huid.use", { huid: read.huid })}
+            </button>
+          </div>
+        )}
+        <Field
+          label={t(locale, "x.huid.type")}
+          value={typed}
+          autoComplete="off"
+          autoCapitalize="characters"
+          spellCheck={false}
+          maxLength={9}
+          className="font-mono uppercase tracking-[0.12em]"
+          onChange={(e) => {
+            setTyped(e.target.value);
+            const n = normaliseHuid(e.target.value);
+            update({ huid: n ? huidProvenance(read?.huid ?? undefined, n)! : undefined });
+          }}
+        />
+        {typed.trim() !== "" && !typedOk && <Note tone="warn">{t(locale, "x.huid.invalid")}</Note>}
+        {d.huid && (
+          <p className="flex flex-wrap items-center gap-2">
+            <span className="font-semibold">{t(locale, "x.huid.saved")}</span>
+            <span className="font-mono text-xl font-bold tracking-[0.12em]">{d.huid.value}</span>
+            <ProvenanceBadge provenance={d.huid.provenance} label={t(locale, `prov.${d.huid.provenance}`)} />
+            <button
+              type="button"
+              className="min-h-12 px-2 font-semibold underline underline-offset-4"
+              onClick={() => {
+                setTyped("");
+                update({ huid: undefined });
+              }}
+            >
+              {t(locale, "x.huid.clear")}
+            </button>
+          </p>
+        )}
+        <p className="text-ink-2">{t(locale, "x.huid.notProof")}</p>
+      </div>
+    </Card>
+  );
+}
+
+// 3–4. Weigh in air / in water ---------------------------------------------------------------------
+
+async function readScale(jpeg: Blob): Promise<ScaleEntry["read"] | { error: string }> {
+  const r = await postPhoto("/api/ai/read-scale", jpeg);
+  if ("error" in r) return r;
+  const j = r.j;
+  if (typeof j.valueG !== "number") return { error: "unread" };
+  return { valueG: j.valueG, confidence: typeof j.confidence === "number" ? j.confidence : 0, raw: j.raw as string | undefined };
 }
 
 const LOW_CONFIDENCE = 0.8;
@@ -276,7 +373,7 @@ export function ScaleStep(p: StepProps & { which: "air" | "water" }) {
         <Card plate={e.read.confidence < LOW_CONFIDENCE ? "var(--color-plated)" : undefined}>
           <Kicker>{t(locale, "j.scale.readerSays")}</Kicker>
           <p className="font-display text-[2.25rem] leading-none tnum">{num(e.read.valueG)} g</p>
-          <p className="mt-1 text-ink-2">{t(locale, "j.scale.confidence", { pct: Math.round(e.read.confidence * 100) })}</p>
+          <p className="mt-1 text-ink-2">{t(locale, "j.scale.confidence", { pct: probText(e.read.confidence) })}</p>
           {e.read.confidence < LOW_CONFIDENCE ? (
             <div className="mt-3">
               <Note tone="warn">{t(locale, "j.scale.lowConfidence")}</Note>

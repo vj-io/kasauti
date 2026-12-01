@@ -8,7 +8,7 @@ import { AppShell } from "@/components/app-shell";
 import { Actions, Note } from "@/components/jeweller/bits";
 import { t } from "@/components/jeweller/deps";
 import { IssueStep, ValueStep } from "@/components/jeweller/issue";
-import { stepDone, STEPS } from "@/components/jeweller/logic";
+import { stepDone, STEPS, type TestDraft } from "@/components/jeweller/logic";
 import { VerdictStep } from "@/components/jeweller/outcome";
 import { ConsentStep, DeclareStep, PhotosStep, ProbeStep, ScaleStep, type StepProps } from "@/components/jeweller/steps";
 import { useLocale } from "@/lib/locale-context";
@@ -30,7 +30,7 @@ function clamp(d: Draft): Draft {
 export function TestFlow() {
   const { locale } = useLocale();
   const router = useRouter();
-  const [d, setD] = useState<Draft | null>(null);
+  const [d, setD] = useState<TestDraft | null>(null);
   const [hasOp, setHasOp] = useState<boolean | null>(null);
 
   useEffect(() => {
@@ -44,7 +44,7 @@ export function TestFlow() {
     if (d) saveDraft(d).catch(() => {});
   }, [d]);
 
-  const update = useCallback((patch: Partial<Draft>) => {
+  const update = useCallback((patch: Partial<TestDraft>) => {
     setD((cur) => {
       if (!cur) return cur;
       const stale = !cur.issued && INVALIDATES.some((k) => k in patch) ? { verdict: undefined, valuation: undefined } : {};

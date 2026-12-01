@@ -1,9 +1,14 @@
 import { describe, expect, it } from "vitest";
 import type { Draft, LocalOperator } from "@/lib/offline/types";
+import { generateDeviceKey, signRecord, verifyRecord } from "@/lib/records/sign";
+import { samplePayload } from "@/lib/records/test-fixtures";
 import type { Verdict } from "@/lib/types";
 import {
   assemblePayload,
+  buildCorrection,
   buildMeasurement,
+  huidProvenance,
+  normaliseHuid,
   decideSafely,
   isSimulated,
   parseNumber,
@@ -153,5 +158,81 @@ describe("engine guards", () => {
     const above = safeValuation(rate, 10, { low: 23.0, high: 23.5 }, 22, []);
     expect("valuation" in above && [above.valuation.purityLow, above.valuation.purityHigh]).toEqual([22 / 24, 22 / 24]);
     expect(safeValuation({ ...rate, value: 0 }, 10, { low: 21, high: 22 }, 22, [])).toEqual({ error: expect.stringContaining("rate") });
+  });
+});
+
+describe("HUID", () => {
+  it("normalises to 6 letters or digits, else null", () => {
+    expect(normaliseHuid(" ab 12cd ")).toBe("AB12CD");
+    for (const bad of ["AB12C", "AB12CDE", "AB-12C", ""]) expect(normaliseHuid(bad)).toBeNull();
+  });
+  it("labels read, typed and agreement like a scale reading", () => {
+    expect(huidProvenance("AB12CD", undefined)).toEqual({ value: "AB12CD", provenance: "read" });
+    expect(huidProvenance(undefined, "AB12CD")).toEqual({ value: "AB12CD", provenance: "typed" });
+    expect(huidProvenance("AB12CD", "AB12CD")).toEqual({ value: "AB12CD", provenance: "read+typed" });
+    expect(huidProvenance("AB12CD", "AB12C0")).toEqual({ value: "AB12C0", provenance: "typed" });
+    expect(huidProvenance(undefined, undefined)).toBeNull();
+  });
+  it("goes into the payload, pointing at the issued close-up when the reader saw it", () => {
+    const op: LocalOperator = { localId: "L1", name: "Asha", role: "jeweller", orgName: "K", devicePubKey: "pub", status: "pending", createdAt: T };
+    const d = { ...draft({ consent: { at: T, method: "tap", registry: false, locale: "en" }, declaration: { karat: 22, pieceType: "ring", hollowPossible: false, hasStones: false } }), verdict: {} as Verdict };
+    const photos = [{ id: "enc-close", kind: "closeup" as const, sha256: "ab" }];
+    const args = { operator: op, scaleResolutionG: 0.01, recordId: "R1", now: T, photos };
+    expect(assemblePayload({ ...args, draft: { ...d, huid: { value: "AB12CD", provenance: "read" } } }).huid).toEqual({ value: "AB12CD", provenance: "read", photoId: "enc-close" });
+    expect(assemblePayload({ ...args, draft: { ...d, huid: { value: "AB12CD", provenance: "typed" } } }).huid).toEqual({ value: "AB12CD", provenance: "typed" });
+    expect("huid" in assemblePayload({ ...args, draft: d })).toBe(false);
+  });
+});
+
+describe("buildCorrection: version n+1 of an issued record", () => {
+  const key = generateDeviceKey();
+  const v1 = signRecord(samplePayload({ recordId: "rec_fix_0001", note: "DEMO SAMPLE" }), key.privateKey);
+  const later = "2026-12-02T09:00:00.000Z";
+
+  it("chains to the previous version, keeps photos and fingerprint, and re-runs the engine on a new karat", () => {
+    const r = buildCorrection(v1, { reason: "Customer declared 18K", karat: 18 }, "Ravi", later);
+    if (!("payload" in r)) throw new Error(r.error);
+    const p = r.payload;
+    expect(p).toMatchObject({ recordId: "rec_fix_0001", version: 2, prevHash: v1.payloadHash, createdAt: later });
+    expect(p.shop).toEqual({ ...v1.payload.shop, operatorName: "Ravi" });
+    expect(p.declaration.karat).toBe(18);
+    expect(p.verdict.declared.karat).toBe(18);
+    expect(p.verdict.engineVersion).toMatch(/^kasauti-engine@/); // the real engine, not the fixture's verdict
+    expect(p.photos).toEqual(v1.payload.photos);
+    expect(p.fingerprint).toEqual(v1.payload.fingerprint);
+    expect(p.measurement).toEqual(v1.payload.measurement);
+    expect(p.note).toBe("DEMO SAMPLE · Customer declared 18K"); // a demo record stays labelled demo
+    const v2 = signRecord(p, key.privateKey);
+    expect(verifyRecord(v2, undefined, v1)).toMatchObject({ device: true, chain: true });
+  });
+
+  it("a re-weigh replaces both weights as typed readings and drops a valuation slip that no longer fits", () => {
+    const withSlip = signRecord(
+      samplePayload({ recordId: "rec_fix_0002", valuation: { ratePerGram24k: { value: 7000, unit: "INR/g", provenance: "typed", at: T }, netWeightG: 12.34, purityLow: 0.875, purityHigh: 0.9167, valueLowINR: 1, valueHighINR: 2, deductions: [] } }),
+      key.privateKey,
+    );
+    const r = buildCorrection(withSlip, { reason: "Re-weighed", reweigh: { airG: 12.3, waterG: 11.62 } }, "Asha", later);
+    if (!("payload" in r)) throw new Error(r.error);
+    expect(r.payload.measurement.weightAir).toEqual({ value: 12.3, unit: "g", provenance: "typed", at: later });
+    expect(r.payload.measurement.weightWater).toEqual({ value: 11.62, unit: "g", provenance: "typed", at: later });
+    expect(r.payload.measurement.waterTempC).toEqual(withSlip.payload.measurement.waterTempC);
+    expect("valuation" in r.payload).toBe(false);
+    expect(r.payload.note).toBe("Re-weighed");
+  });
+
+  it("a note-only correction keeps the verdict and the slip; v3 chains to v2", () => {
+    const r2 = buildCorrection(v1, { reason: "Customer name spelt on the bill" }, "Asha", later);
+    if (!("payload" in r2)) throw new Error(r2.error);
+    expect(r2.payload.verdict).toEqual(v1.payload.verdict);
+    const v2 = signRecord(r2.payload, key.privateKey);
+    const r3 = buildCorrection(v2, { reason: "Re-weighed", reweigh: { airG: 12.34, waterG: 11.65 } }, "Asha", later);
+    if (!("payload" in r3)) throw new Error(r3.error);
+    expect(r3.payload).toMatchObject({ version: 3, prevHash: v2.payloadHash });
+    expect(verifyRecord(signRecord(r3.payload, key.privateKey), undefined, v2).chain).toBe(true);
+  });
+
+  it("refuses an empty reason and readings the engine cannot use", () => {
+    expect(buildCorrection(v1, { reason: "  " }, "Asha", later)).toEqual({ error: "reason" });
+    expect(buildCorrection(v1, { reason: "Re-weighed", reweigh: { airG: 10, waterG: 10.5 } }, "Asha", later)).toEqual({ error: expect.any(String) });
   });
 });
