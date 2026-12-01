@@ -16,7 +16,7 @@ Families exchanging or pledging old gold cannot check what they are told. Honest
 |---|---|
 | **Jeweller** | A counter test designed to take about 90 seconds: guided photos, the scale read from a photo, density from weighing in air and water, an optional eddy-current probe, and one of five honest verdicts with reasons. |
 | **Family** | A signed record (QR / WhatsApp link) with photos, readings and verdict, in Hindi, Kannada or English, read aloud, private by default. |
-| **Lender** | Check a record's signatures, flag a piece already recorded at another lender, block a swapped piece at release, and a branch risk dashboard. |
+| **Lender** | Check a record's signatures, flag a piece already pledged or recorded at another lender, block a swapped piece at release, and a branch risk dashboard. |
 
 Five verdicts: **Consistent** · **Likely plated** · **Likely hollow** · **Likely not gold** · **Can't judge — send to XRF**. Kasauti never claims an exact karat.
 
@@ -27,10 +27,14 @@ Five verdicts: **Consistent** · **Likely plated** · **Likely hollow** · **Lik
 - **Fingerprint**: ORB features of a close-up, matched on the phone (OpenCV.js in a web worker).
 - **Signed, append-only records**: Ed25519 on the device, countersigned by the server, hash-chained versions; photos AES-GCM encrypted in the browser with the key only in the share link.
 - **Offline first**: installable PWA; the whole test runs without network and syncs later without overwriting.
-- **Lyzr Studio agents** read the scale photo, explain verdicts in Hindi/Kannada/English, answer BIS/RBI rule questions with citations, and write lender risk briefs. A number guard discards any AI text that introduces a number. See [lyzr/README.md](lyzr/README.md).
+- **Lyzr Studio agents** read the scale display and the BIS hallmark (HUID) from photos, explain verdicts in Hindi/Kannada/English, answer BIS/RBI rule questions with citations from a knowledge base, and write lender risk briefs. A number guard discards any AI text that introduces a number. See [lyzr/README.md](lyzr/README.md).
 - **Probe hardware**: ESP32 + TI LDC1614 eddy-current probe over Web Bluetooth. See [firmware/README.md](firmware/README.md).
 
 Architecture and module contracts: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+## Live demo
+
+**https://kasauti-q2m5.onrender.com** (free tier: the first visit after a quiet spell can take about a minute to wake up). Sample record: [plated chain](https://kasauti-q2m5.onrender.com/r/demo-chain-plated-brass#k=hJBctgh6F7ulFmukR99LYeY21wdZKaDceK-Q-2PHLGY).
 
 ## Run it
 

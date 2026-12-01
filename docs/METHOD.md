@@ -34,7 +34,16 @@ A record is canonical JSON (sorted keys), hashed with SHA-256, signed with the j
 
 ## 6. Where AI is used (Lyzr Studio)
 
-Language models read and explain; they never measure or decide. The Lyzr agents: a **scale reader** (reads the display from a photo; the operator always confirms or types), an **explainer** (plain-language explanation in the customer's language; any reply that introduces a number not in the verdict is discarded), a **policy Q&A** agent over BIS and RBI rules with citations, a **risk analyst** for lender dashboards (aggregates only, no personal data), and a **copilot** manager agent that routes between them. Every AI feature has a template fallback, so the test works offline.
+Language models read and explain; they never measure or decide. Six Lyzr agents are live (ids in `lyzr/agent-ids.json`, setup in `scripts/lyzr-setup.ts`):
+
+- **scale-reader** (gpt-4o-mini, vision): reads the scale display from a photo; the operator always confirms or types, and the value carries its provenance.
+- **huid-reader** (gpt-4o-mini, vision): reads the BIS hallmark's 6-character HUID from the close-up; a server-side shape check rejects partial reads, the operator confirms, and the app says a HUID is not proof of purity (verify it on BIS Care).
+- **explainer** (Gemini 2.5 Flash, for fluent Hindi and Kannada): turns the verdict's own reasons into a plain explanation; any reply that introduces a number not in the verdict is discarded for the template text.
+- **policy-qa** (Gemini 2.5 Flash, knowledge base of BIS hallmarking, the RBI 2025 gold-lending directions and this method note): answers questions with citations. The app calls it directly: in live tests the **copilot** manager agent sometimes routed questions to the wrong agent, so routing is deterministic code.
+- **risk-analyst** (gpt-4o-mini): writes a lender's branch risk brief from aggregates only (no personal data), under the same number guard.
+- A Lyzr Responsible-AI policy redacts names, phone numbers, emails and locations and blocks card numbers; its prompt-injection check is off because it flagged ordinary RBI questions as attacks. The agents have no tools and answer only from their inputs.
+
+Every AI feature has a template or manual fallback, so a test works offline and without credits. Each server caps Lyzr calls per day.
 
 ## 7. What Kasauti never claims
 
