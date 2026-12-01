@@ -7,6 +7,7 @@ import { reasonText as oneReason, speak, t } from "@/components/jeweller/deps";
 import { buildMeasurement, isSimulated } from "@/components/jeweller/logic";
 import { getPref, PREF } from "@/components/jeweller/prefs";
 import { SimulatedLabel, StepFrame, type StepProps } from "@/components/jeweller/steps";
+import { probText } from "@/components/record/format";
 import { Card, Medallion, OUTCOME_STYLE, ProvenanceBadge } from "@/components/ui";
 import { LOCALES, num } from "@/lib/i18n";
 import type { Locale, Provenance, Reading, Verdict } from "@/lib/types";
@@ -19,12 +20,11 @@ export const reasonText = (v: Verdict, locale: Locale, n = 3) => v.reasons.slice
 export function likelyText(v: Verdict, locale: Locale, key: string): string | null {
   const u = v.outcome === "abstain" ? v.reasons.find((r) => r.code === "uncertainty_wide")?.params : undefined;
   if (!u) return null;
-  const pct = (x: unknown) => Math.round(Number(x) * 100);
   return t(locale, key, {
     lead: t(locale, `outcome.${u.leadingOutcome}`),
-    leadPct: pct(u.leadingProbability),
+    leadPct: probText(Number(u.leadingProbability)),
     next: t(locale, `outcome.${u.runnerUpOutcome}`),
-    nextPct: pct(u.runnerUpProbability),
+    nextPct: probText(Number(u.runnerUpProbability)),
   });
 }
 

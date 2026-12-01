@@ -6,6 +6,7 @@ import { Card, Medallion, OUTCOME_STYLE, ProvenanceBadge } from "@/components/ui
 import { num } from "@/lib/i18n";
 import type { Locale, Outcome, PhotoKind, Provenance, RecordPayload, Reading } from "@/lib/types";
 import { reasonText, t } from "@/components/lender/deps";
+import { probText } from "./format";
 import type { PhotoState } from "./use-record";
 import type { CheckedVersion, Seal } from "./verify";
 
@@ -146,7 +147,6 @@ export function ReadingsTable({ payload, locale }: { payload: RecordPayload; loc
   const L = (k: string) => t(locale, `lender.rec.${k}`);
   // Abstain: the probability of "abstain" means nothing; show what the engine weighed instead.
   const u = v.outcome === "abstain" ? v.reasons.find((r) => r.code === "uncertainty_wide")?.params : undefined;
-  const pct = (x: unknown) => Math.round(Number(x) * 100);
   const simulated = [m.weightAir, m.weightWater, m.waterTempC].some((r) => r.provenance === "simulated") || m.probe?.provenance === "simulated";
   return (
     <Card>
@@ -177,15 +177,15 @@ export function ReadingsTable({ payload, locale }: { payload: RecordPayload; loc
             p="computed"
             locale={locale}
           />
-          {v.outcome !== "abstain" && <Row label={L("probability")} value={`${Math.round(v.confidence * 100)} %`} p="computed" locale={locale} />}
+          {v.outcome !== "abstain" && <Row label={L("probability")} value={`${probText(v.confidence)}${NB}%`} p="computed" locale={locale} />}
           {u && (
             <Row
               label={L("likely")}
               value={t(locale, "lender.rec.likelyValue", {
                 lead: t(locale, `outcome.${u.leadingOutcome}`),
-                leadPct: pct(u.leadingProbability),
+                leadPct: probText(Number(u.leadingProbability)),
                 next: t(locale, `outcome.${u.runnerUpOutcome}`),
-                nextPct: pct(u.runnerUpProbability),
+                nextPct: probText(Number(u.runnerUpProbability)),
               })}
               p="computed"
               locale={locale}
