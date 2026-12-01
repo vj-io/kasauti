@@ -18,7 +18,7 @@ import { pathToFileURL } from "node:url";
 const AGENT = "https://agent-prod.studio.lyzr.ai";
 const RAG = "https://rag-prod.studio.lyzr.ai";
 const RAI = "https://rai-prod.studio.lyzr.ai";
-const KEYS = ["scale-reader", "explainer", "policy-qa", "risk-analyst", "copilot"] as const; // copilot last: it needs the others' ids
+const KEYS = ["scale-reader", "huid-reader", "explainer", "policy-qa", "risk-analyst", "copilot"] as const; // copilot last: it needs the others' ids
 type Key = (typeof KEYS)[number];
 
 export interface Ids {
@@ -27,7 +27,7 @@ export interface Ids {
   raiPolicy: { id: string; name: string } | null;
 }
 export const EMPTY_IDS: Ids = {
-  agents: { "scale-reader": null, explainer: null, "policy-qa": null, "risk-analyst": null, copilot: null },
+  agents: { "scale-reader": null, "huid-reader": null, explainer: null, "policy-qa": null, "risk-analyst": null, copilot: null },
   knowledgeBase: null,
   raiPolicy: null,
 };
