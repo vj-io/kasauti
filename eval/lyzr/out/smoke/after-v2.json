@@ -1,0 +1,180 @@
+{
+  "label": "after-v2",
+  "base": "http://localhost:3701",
+  "at": "2026-12-01T12:06:33.925Z",
+  "results": {
+    "explain en": {
+      "pass": true,
+      "status": 200,
+      "ms": 11977,
+      "body": {
+        "headline": "Likely gold only on the outside",
+        "explanation": "This piece has a density of 8.52 g/cm³. This measurement suggests it is similar to cheaper metals like brass or copper. It is likely only gold on the outside.",
+        "nextStep": "Do not accept it as gold; send it to XRF or an assaying centre to confirm.",
+        "source": "lyzr"
+      }
+    },
+    "explain hi": {
+      "pass": true,
+      "status": 200,
+      "ms": 9036,
+      "body": {
+        "headline": "शायद परत चढ़ा",
+        "explanation": "यह टुकड़ा बाहर से सोने जैसा दिख सकता है, पर अंदर सस्ती धातु हो सकती है। इसका घनत्व 8.52 g/cm³ है, जो पीतल, ताँबा या चाँदी जैसी सस्ती धातुओं के बराबर है। यह रीडिंग असली माप नहीं, बल्कि सिम्युलेटेड है।",
+        "nextStep": "इसे सोना मानकर न लें, पक्का करने के लिए XRF या जाँच केंद्र भेजें।",
+        "source": "lyzr"
+      }
+    },
+    "explain kn": {
+      "pass": true,
+      "status": 200,
+      "ms": 9825,
+      "body": {
+        "headline": "ಬಹುಶಃ ಲೇಪನ",
+        "explanation": "ಈ ಆಭರಣದ ಹೊರಭಾಗದಲ್ಲಿ ಮಾತ್ರ ಚಿನ್ನವಿರಬಹುದು, ಒಳಗೆ ಅಗ್ಗದ ಲೋಹ ಇರಬಹುದು. ಇದರ ಸಾಂದ್ರತೆ 8.52 g/cm³ ಇದೆ, ಇದು ಹಿತ್ತಾಳೆ ಅಥವಾ ತಾಮ್ರದಂತಹ ಅಗ್ಗದ ಲೋಹಗಳ ಸಾಂದ್ರತೆಗೆ ಸಮಾನವಾಗಿದೆ. ನಿಜವಾದ ಚಿನ್ನವು ಹೆಚ್ಚು ಭಾರವಾಗಿರುತ್ತದೆ.",
+        "nextStep": "ಇದನ್ನು ಚಿನ್ನ ಎಂದು ಸ್ವೀಕರಿಸಬೇಡಿ, ಖಚಿತಪಡಿಸಲು XRF ಅಥವಾ ಪರೀಕ್ಷಾ ಕೇಂದ್ರಕ್ಕೆ ಕಳುಹಿಸಿ.",
+        "source": "lyzr"
+      }
+    },
+    "ask": {
+      "pass": true,
+      "status": 200,
+      "ms": 3884,
+      "body": {
+        "answer": "For a gold loan up to Rs 2.5 lakh, the maximum loan-to-value (LTV) is up to 85%, according to the Reserve Bank of India (Lending Against Gold and Silver Collateral) Directions, 2025. Rules change, so always check the latest RBI notice and your lender's policy.",
+        "citations": [
+          "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859"
+        ],
+        "source": "lyzr"
+      }
+    },
+    "risk brief": {
+      "pass": true,
+      "status": 200,
+      "ms": 2664,
+      "body": {
+        "brief": "The Hubli branch shows 6 abstentions, which is noteworthy. Additionally, there are 2 pledge flags and 1 release failure. A closer look at the testing process and a potential audit of the vault is recommended. Consider re-testing the flagged pieces by XRF or at an assaying centre.",
+        "flags": [
+          "Hubli: release failure",
+          "Hubli: pledge flags"
+        ],
+        "source": "lyzr"
+      }
+    },
+    "read-scale": {
+      "pass": true,
+      "status": 200,
+      "ms": 3316,
+      "body": {
+        "valueG": 10.48,
+        "confidence": 0.95,
+        "stable": true,
+        "raw": "{\"value_g\": 10.48, \"stable\": true, \"unit\": \"g\", \"confidence\": 0.95}"
+      }
+    },
+    "ask record turn 1": {
+      "pass": true,
+      "status": 200,
+      "ms": 10000,
+      "body": {
+        "answer": "For a loan up to Rs 2.5 lakh, including a Rs 2 lakh loan, the Loan-to-Value (LTV) limit is up to 85%. The appraisal memo in the app computes the actual loan amounts. Please remember that rules can change, so always check the latest RBI notice. Kasauti's verdict for this piece is \"Consistent,\" but note that the probe reading was simulated and RBI requires the lender to assay the gold at sanction.",
+        "citations": [
+          "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859",
+          "kasauti-method.md"
+        ],
+        "source": "lyzr"
+      }
+    },
+    "ask record turn 2": {
+      "pass": true,
+      "status": 200,
+      "ms": 9779,
+      "body": {
+        "answer": "For a loan above Rs 5 lakh, including a Rs 6 lakh loan, the Loan-to-Value (LTV) limit is up to 75%. The appraisal memo in the app computes the actual loan amounts. Please remember that rules can change, so always check the latest RBI notice. The Kasauti verdict for this piece is \"Consistent,\" but note that the probe reading was simulated and RBI requires the lender to assay the gold at sanction.",
+        "citations": [
+          "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859",
+          "kasauti-method.md"
+        ],
+        "source": "lyzr"
+      }
+    },
+    "memo": {
+      "pass": true,
+      "status": 200,
+      "ms": 17521,
+      "body": {
+        "numbers": {
+          "netWeightG": 10.28,
+          "deductionsG": 0.2,
+          "rateINRPerG24k": 7450,
+          "loanINR": 60000,
+          "karatRange": {
+            "low": 20.983840791280542,
+            "high": 22
+          },
+          "purityPct": {
+            "low": 87.43,
+            "high": 91.67
+          },
+          "valueINR": {
+            "low": 66961,
+            "high": 70204
+          },
+          "ltvPct": 85,
+          "ltvBandUpToINR": 250000,
+          "maxLoanINR": {
+            "low": 56916,
+            "high": 59673
+          },
+          "loanVsMax": "exceeds"
+        },
+        "findings": {
+          "checks": [
+            "assay_at_sanction",
+            "no_huid",
+            "release_recheck"
+          ],
+          "redFlags": [
+            "simulated"
+          ]
+        },
+        "narrative": {
+          "summary": "The loan of Rs 60000 exceeds the maximum possible loan, which ranges from Rs 56916 to Rs 59673, even though the piece's verdict is Consistent.",
+          "rules": [
+            {
+              "text": "For loans up to Rs 2.5 lakh, the Loan-to-Value (LTV) limit is up to 85%.",
+              "citation": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859"
+            },
+            {
+              "text": "Lenders must assay the gold at sanction with the borrower present, and explain deductions for stones and fastenings.",
+              "citation": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859"
+            },
+            {
+              "text": "Gold must be valued at the lower of the average closing price over the previous 30 days and the previous day's closing price, as published by IBJA or a SEBI-regulated commodity exchange, for the gold's actual purity.",
+              "citation": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859"
+            },
+            {
+              "text": "Kasauti is a screening test and does not replace the assaying RBI requires lenders to do.",
+              "citation": "kasauti-method.md"
+            }
+          ],
+          "checks": [
+            "The lender must assay the gold at sanction.",
+            "No HUID was found on the record; the lender must rely on their own assaying.",
+            "At release, re-check the close-up photo and weight against this record."
+          ],
+          "redFlags": [
+            "Some readings in this record are simulated, not measured."
+          ]
+        },
+        "source": "lyzr",
+        "ltvSource": {
+          "source": "RBI (Lending Against Gold and Silver Collateral) Directions, 2025, para 19",
+          "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859"
+        },
+        "at": "2026-12-01T12:06:33.922Z",
+        "saved": false
+      }
+    }
+  }
+}

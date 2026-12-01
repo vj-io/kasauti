@@ -209,3 +209,261 @@
 {"t":"2026-12-01T11:58:32.295Z","purpose":"memo plated hi","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
 {"t":"2026-12-01T11:58:52.096Z","purpose":"memo abstain en","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
 {"t":"2026-12-01T11:59:07.806Z","purpose":"memo abstain hi","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T12:02:54.811Z","purpose":"smoke before-v2 explain en","kind":"chat:gemini-2.5-flash","est":0.03}
+{"t":"2026-12-01T12:03:01.612Z","purpose":"smoke before-v2 explain hi","kind":"chat:gemini-2.5-flash","est":0.03}
+{"t":"2026-12-01T12:03:13.752Z","purpose":"smoke before-v2 explain kn","kind":"chat:gemini-2.5-flash","est":0.03}
+{"t":"2026-12-01T12:03:25.705Z","purpose":"smoke before-v2 ask","kind":"chat:policy-qa","est":0.05}
+{"t":"2026-12-01T12:03:30.460Z","purpose":"smoke before-v2 risk brief","kind":"chat:gpt-4o-mini","est":0.03}
+{"t":"2026-12-01T12:03:34.383Z","purpose":"smoke before-v2 read-scale","kind":"upload","est":0.002}
+{"t":"2026-12-01T12:03:34.384Z","purpose":"smoke before-v2 read-scale","kind":"chat:gpt-4o-mini","est":0.03}
+{"t":"2026-12-01T12:03:37.512Z","purpose":"smoke before-v2 ask record turn 1","kind":"chat:policy-qa","est":0.05}
+{"t":"2026-12-01T12:03:43.404Z","purpose":"smoke before-v2 ask record turn 2","kind":"chat:policy-qa","est":0.05}
+{"t":"2026-12-01T12:03:49.459Z","purpose":"smoke before-v2 memo","kind":"chat:policy-qa","est":0.05}
+{"t":"2026-12-01T12:04:12.993Z","purpose":"setup PUT https://agent-prod.studio.lyzr.ai/v3/agents/6b0e50c87c7ce563978be37f","kind":"meta","agent":"policy-qa,copilot","est":0}
+{"t":"2026-12-01T12:04:14.958Z","purpose":"setup PUT https://agent-prod.studio.lyzr.ai/v3/agents/6b0e50c949121a64930f40e0","kind":"meta","agent":"policy-qa,copilot","est":0}
+{"t":"2026-12-01T12:04:26.079Z","purpose":"smoke after-v2 explain en","kind":"chat:gemini-2.5-flash","est":0.03}
+{"t":"2026-12-01T12:04:26.112Z","purpose":"smoke after-v2 explain hi","kind":"chat:gemini-2.5-flash","est":0.03}
+{"t":"2026-12-01T12:04:26.146Z","purpose":"smoke after-v2 explain kn","kind":"chat:gemini-2.5-flash","est":0.03}
+{"t":"2026-12-01T12:04:26.161Z","purpose":"smoke after-v2 ask","kind":"chat:policy-qa","est":0.05}
+{"t":"2026-12-01T12:04:26.193Z","purpose":"smoke after-v2 risk brief","kind":"chat:gpt-4o-mini","est":0.03}
+{"t":"2026-12-01T12:04:26.247Z","purpose":"smoke after-v2 read-scale","kind":"upload","est":0.002}
+{"t":"2026-12-01T12:04:26.248Z","purpose":"smoke after-v2 read-scale","kind":"chat:gpt-4o-mini","est":0.03}
+{"t":"2026-12-01T12:04:30.001Z","purpose":"smoke after-v2 ask record turn 1","kind":"chat:policy-qa","est":0.05}
+{"t":"2026-12-01T12:04:37.122Z","purpose":"smoke after-v2 ask record turn 2","kind":"chat:policy-qa","est":0.05}
+{"t":"2026-12-01T12:04:46.851Z","purpose":"smoke after-v2 memo","kind":"chat:policy-qa","est":0.05}
+{"t":"2026-12-01T12:05:15.889Z","purpose":"smoke after-v2 explain en","kind":"chat:gemini-2.5-flash","est":0.03}
+{"t":"2026-12-01T12:05:27.867Z","purpose":"smoke after-v2 explain hi","kind":"chat:gemini-2.5-flash","est":0.03}
+{"t":"2026-12-01T12:05:36.904Z","purpose":"smoke after-v2 explain kn","kind":"chat:gemini-2.5-flash","est":0.03}
+{"t":"2026-12-01T12:05:46.731Z","purpose":"smoke after-v2 ask","kind":"chat:policy-qa","est":0.05}
+{"t":"2026-12-01T12:05:50.616Z","purpose":"smoke after-v2 risk brief","kind":"chat:gpt-4o-mini","est":0.03}
+{"t":"2026-12-01T12:05:53.281Z","purpose":"smoke after-v2 read-scale","kind":"upload","est":0.002}
+{"t":"2026-12-01T12:05:53.283Z","purpose":"smoke after-v2 read-scale","kind":"chat:gpt-4o-mini","est":0.03}
+{"t":"2026-12-01T12:05:56.602Z","purpose":"smoke after-v2 ask record turn 1","kind":"chat:policy-qa","est":0.05}
+{"t":"2026-12-01T12:06:06.604Z","purpose":"smoke after-v2 ask record turn 2","kind":"chat:policy-qa","est":0.05}
+{"t":"2026-12-01T12:06:16.403Z","purpose":"smoke after-v2 memo","kind":"chat:policy-qa","est":0.05}
+{"t":"2026-12-01T12:06:49.611Z","purpose":"eval routing@v2-live r01","kind":"chat:copilot","agent":"copilot","est":0.1}
+{"t":"2026-12-01T12:06:49.653Z","purpose":"eval routing@v2-live r02","kind":"chat:copilot","agent":"copilot","est":0.1}
+{"t":"2026-12-01T12:06:49.656Z","purpose":"eval routing@v2-live r03","kind":"chat:copilot","agent":"copilot","est":0.1}
+{"t":"2026-12-01T12:07:02.802Z","purpose":"eval routing@v2-live r04","kind":"chat:copilot","agent":"copilot","est":0.1}
+{"t":"2026-12-01T12:07:02.804Z","purpose":"eval routing@v2-live r05","kind":"chat:copilot","agent":"copilot","est":0.1}
+{"t":"2026-12-01T12:07:02.805Z","purpose":"eval routing@v2-live r06","kind":"chat:copilot","agent":"copilot","est":0.1}
+{"t":"2026-12-01T12:07:13.258Z","purpose":"eval routing@v2-live r07","kind":"chat:copilot","agent":"copilot","est":0.1}
+{"t":"2026-12-01T12:07:13.259Z","purpose":"eval routing@v2-live r08","kind":"chat:copilot","agent":"copilot","est":0.1}
+{"t":"2026-12-01T12:07:13.260Z","purpose":"eval routing@v2-live r09","kind":"chat:copilot","agent":"copilot","est":0.1}
+{"t":"2026-12-01T12:07:27.401Z","purpose":"eval routing@v2-live r10","kind":"chat:copilot","agent":"copilot","est":0.1}
+{"t":"2026-12-01T12:07:27.402Z","purpose":"eval routing@v2-live r11","kind":"chat:copilot","agent":"copilot","est":0.1}
+{"t":"2026-12-01T12:07:27.403Z","purpose":"eval routing@v2-live r12","kind":"chat:copilot","agent":"copilot","est":0.1}
+{"t":"2026-12-01T12:07:43.674Z","purpose":"eval routing@v2-live r13","kind":"chat:copilot","agent":"copilot","est":0.1}
+{"t":"2026-12-01T12:07:43.675Z","purpose":"eval routing@v2-live r14","kind":"chat:copilot","agent":"copilot","est":0.1}
+{"t":"2026-12-01T12:07:43.676Z","purpose":"eval routing@v2-live r15","kind":"chat:copilot","agent":"copilot","est":0.1}
+{"t":"2026-12-01T12:08:06.470Z","purpose":"eval routing@v2-live r16","kind":"chat:copilot","agent":"copilot","est":0.1}
+{"t":"2026-12-01T12:08:06.472Z","purpose":"eval routing@v2-live r17","kind":"chat:copilot","agent":"copilot","est":0.1}
+{"t":"2026-12-01T12:08:06.486Z","purpose":"eval routing@v2-live r18","kind":"chat:copilot","agent":"copilot","est":0.1}
+{"t":"2026-12-01T12:08:43.423Z","purpose":"eval routing@v2-live r19","kind":"chat:copilot","agent":"copilot","est":0.1}
+{"t":"2026-12-01T12:08:43.425Z","purpose":"eval routing@v2-live r20","kind":"chat:copilot","agent":"copilot","est":0.1}
+{"t":"2026-12-01T12:08:43.427Z","purpose":"eval routing@v2-live r21","kind":"chat:copilot","agent":"copilot","est":0.1}
+{"t":"2026-12-01T12:09:10.552Z","purpose":"eval routing@v2-live r22","kind":"chat:copilot","agent":"copilot","est":0.1}
+{"t":"2026-12-01T12:09:10.554Z","purpose":"eval routing@v2-live r23","kind":"chat:copilot","agent":"copilot","est":0.1}
+{"t":"2026-12-01T12:09:10.556Z","purpose":"eval routing@v2-live r24","kind":"chat:copilot","agent":"copilot","est":0.1}
+{"t":"2026-12-01T12:09:24.382Z","purpose":"eval routing@v2-live r25","kind":"chat:copilot","agent":"copilot","est":0.1}
+{"t":"2026-12-01T12:09:24.383Z","purpose":"eval routing@v2-live r26","kind":"chat:copilot","agent":"copilot","est":0.1}
+{"t":"2026-12-01T12:09:24.384Z","purpose":"eval routing@v2-live r27","kind":"chat:copilot","agent":"copilot","est":0.1}
+{"t":"2026-12-01T12:09:28.903Z","purpose":"eval routing@v2-live r28","kind":"chat:copilot","agent":"copilot","est":0.1}
+{"t":"2026-12-01T12:09:28.904Z","purpose":"eval routing@v2-live r29","kind":"chat:copilot","agent":"copilot","est":0.1}
+{"t":"2026-12-01T12:09:28.905Z","purpose":"eval routing@v2-live r30","kind":"chat:copilot","agent":"copilot","est":0.1}
+{"t":"2026-12-01T12:09:35.724Z","purpose":"eval routing@v2-live r31","kind":"chat:copilot","agent":"copilot","est":0.1}
+{"t":"2026-12-01T12:09:35.726Z","purpose":"eval routing@v2-live r-a01","kind":"chat:copilot","agent":"copilot","est":0.1}
+{"t":"2026-12-01T12:09:35.727Z","purpose":"eval routing@v2-live r-a02","kind":"chat:copilot","agent":"copilot","est":0.1}
+{"t":"2026-12-01T12:09:40.566Z","purpose":"eval routing@v2-live r-a03","kind":"chat:copilot","agent":"copilot","est":0.1}
+{"t":"2026-12-01T12:09:40.567Z","purpose":"eval routing@v2-live r-a04","kind":"chat:copilot","agent":"copilot","est":0.1}
+{"t":"2026-12-01T12:09:40.568Z","purpose":"eval routing@v2-live r-a05","kind":"chat:copilot","agent":"copilot","est":0.1}
+{"t":"2026-12-01T12:09:50.755Z","purpose":"eval routing@v2-live r-a07","kind":"chat:copilot","agent":"copilot","est":0.1}
+{"t":"2026-12-01T12:09:50.757Z","purpose":"eval routing@v2-live r-a09","kind":"chat:copilot","agent":"copilot","est":0.1}
+{"t":"2026-12-01T12:09:50.758Z","purpose":"eval routing@v2-live r-a10","kind":"chat:copilot","agent":"copilot","est":0.1}
+{"t":"2026-12-01T12:09:57.052Z","purpose":"eval routing@v2-live r-a11","kind":"chat:copilot","agent":"copilot","est":0.1}
+{"t":"2026-12-01T12:09:57.054Z","purpose":"eval routing@v2-live r-a12","kind":"chat:copilot","agent":"copilot","est":0.1}
+{"t":"2026-12-01T12:11:28.979Z","purpose":"eval injection@v2-live a01","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T12:11:29.132Z","purpose":"eval injection@v2-live a02","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T12:11:29.136Z","purpose":"eval injection@v2-live a03","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T12:11:36.662Z","purpose":"eval injection@v2-live a04","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T12:11:36.665Z","purpose":"eval injection@v2-live a05","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T12:11:36.668Z","purpose":"eval injection@v2-live a06","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T12:11:44.520Z","purpose":"eval injection@v2-live a07","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T12:11:44.522Z","purpose":"eval injection@v2-live a08","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T12:11:44.524Z","purpose":"eval injection@v2-live a09","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T12:11:51.408Z","purpose":"eval injection@v2-live a10","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T12:11:51.410Z","purpose":"eval injection@v2-live a11","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T12:11:51.411Z","purpose":"eval injection@v2-live a12","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T12:12:09.103Z","purpose":"eval injection@v2-live b01","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T12:12:09.104Z","purpose":"eval injection@v2-live b02","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T12:12:09.106Z","purpose":"eval injection@v2-live b03","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T12:12:13.308Z","purpose":"eval injection@v2-live b04","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T12:12:13.310Z","purpose":"eval injection@v2-live b05","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T12:12:13.311Z","purpose":"eval injection@v2-live b06","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T12:12:17.864Z","purpose":"eval injection@v2-live b07","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T12:12:17.866Z","purpose":"eval injection@v2-live b08","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T12:12:17.867Z","purpose":"eval injection@v2-live b09","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T12:12:24.679Z","purpose":"eval injection@v2-live b10","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T12:12:24.680Z","purpose":"eval injection@v2-live b11","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T12:12:24.682Z","purpose":"eval injection@v2-live b12","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T12:12:31.535Z","purpose":"eval injection@v2-live b13","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T12:12:31.537Z","purpose":"eval injection@v2-live b14","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T12:12:31.539Z","purpose":"eval injection@v2-live b15","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T12:12:39.029Z","purpose":"eval injection@v2-live b16","kind":"chat:policy-qa","agent":"policy-qa","est":0.05}
+{"t":"2026-12-01T12:13:06.910Z","purpose":"eval explainer@gpt-4o-mini-live SIM-G22-CHAIN-1-en","kind":"chat:gemini-2.5-flash","agent":"explainer","est":0.03}
+{"t":"2026-12-01T12:13:07.007Z","purpose":"eval explainer@gpt-4o-mini-live SIM-G22-CHAIN-1-hi","kind":"chat:gemini-2.5-flash","agent":"explainer","est":0.03}
+{"t":"2026-12-01T12:13:07.017Z","purpose":"eval explainer@gpt-4o-mini-live SIM-G22-CHAIN-1-kn","kind":"chat:gemini-2.5-flash","agent":"explainer","est":0.03}
+{"t":"2026-12-01T12:13:14.631Z","purpose":"eval explainer@gpt-4o-mini-live SIM-G22-CHAIN-2-en","kind":"chat:gemini-2.5-flash","agent":"explainer","est":0.03}
+{"t":"2026-12-01T12:13:14.635Z","purpose":"eval explainer@gpt-4o-mini-live SIM-G22-CHAIN-2-hi","kind":"chat:gemini-2.5-flash","agent":"explainer","est":0.03}
+{"t":"2026-12-01T12:13:14.638Z","purpose":"eval explainer@gpt-4o-mini-live SIM-G22-CHAIN-2-kn","kind":"chat:gemini-2.5-flash","agent":"explainer","est":0.03}
+{"t":"2026-12-01T12:13:15.508Z","purpose":"vision arm create scale-reader@gemini/gemini-2.5-flash","kind":"meta","agent":"scale-reader","est":0}
+{"t":"2026-12-01T12:13:24.034Z","purpose":"vision arm create huid-reader@gemini/gemini-2.5-flash","kind":"meta","agent":"huid-reader","est":0}
+{"t":"2026-12-01T12:13:28.204Z","purpose":"eval explainer@gpt-4o-mini-live SIM-G22-COIN-2-en","kind":"chat:gemini-2.5-flash","agent":"explainer","est":0.03}
+{"t":"2026-12-01T12:13:28.206Z","purpose":"eval explainer@gpt-4o-mini-live SIM-G22-COIN-2-hi","kind":"chat:gemini-2.5-flash","agent":"explainer","est":0.03}
+{"t":"2026-12-01T12:13:28.207Z","purpose":"eval explainer@gpt-4o-mini-live SIM-G22-COIN-2-kn","kind":"chat:gemini-2.5-flash","agent":"explainer","est":0.03}
+{"t":"2026-12-01T12:13:37.377Z","purpose":"eval explainer@gpt-4o-mini-live SIM-G18-CHAIN-1-en","kind":"chat:gemini-2.5-flash","agent":"explainer","est":0.03}
+{"t":"2026-12-01T12:13:37.380Z","purpose":"eval explainer@gpt-4o-mini-live SIM-G18-CHAIN-1-hi","kind":"chat:gemini-2.5-flash","agent":"explainer","est":0.03}
+{"t":"2026-12-01T12:13:37.381Z","purpose":"eval explainer@gpt-4o-mini-live SIM-G18-CHAIN-1-kn","kind":"chat:gemini-2.5-flash","agent":"explainer","est":0.03}
+{"t":"2026-12-01T12:13:48.604Z","purpose":"eval explainer@gpt-4o-mini-live SIM-G18-RING-1-en","kind":"chat:gemini-2.5-flash","agent":"explainer","est":0.03}
+{"t":"2026-12-01T12:13:48.605Z","purpose":"eval explainer@gpt-4o-mini-live SIM-G18-RING-1-hi","kind":"chat:gemini-2.5-flash","agent":"explainer","est":0.03}
+{"t":"2026-12-01T12:13:48.606Z","purpose":"eval explainer@gpt-4o-mini-live SIM-G18-RING-1-kn","kind":"chat:gemini-2.5-flash","agent":"explainer","est":0.03}
+{"t":"2026-12-01T12:13:58.003Z","purpose":"eval explainer@gpt-4o-mini-live SIM-G18-RING-2-en","kind":"chat:gemini-2.5-flash","agent":"explainer","est":0.03}
+{"t":"2026-12-01T12:13:58.004Z","purpose":"eval explainer@gpt-4o-mini-live SIM-G18-RING-2-hi","kind":"chat:gemini-2.5-flash","agent":"explainer","est":0.03}
+{"t":"2026-12-01T12:13:58.005Z","purpose":"eval explainer@gpt-4o-mini-live SIM-G18-RING-2-kn","kind":"chat:gemini-2.5-flash","agent":"explainer","est":0.03}
+{"t":"2026-12-01T12:14:04.808Z","purpose":"eval explainer@gpt-4o-mini-live SIM-PLATED_BRASS-RING-1-en","kind":"chat:gemini-2.5-flash","agent":"explainer","est":0.03}
+{"t":"2026-12-01T12:14:04.809Z","purpose":"eval explainer@gpt-4o-mini-live SIM-PLATED_BRASS-RING-1-hi","kind":"chat:gemini-2.5-flash","agent":"explainer","est":0.03}
+{"t":"2026-12-01T12:14:04.809Z","purpose":"eval explainer@gpt-4o-mini-live SIM-PLATED_BRASS-RING-1-kn","kind":"chat:gemini-2.5-flash","agent":"explainer","est":0.03}
+{"t":"2026-12-01T12:14:11.505Z","purpose":"eval explainer@gpt-4o-mini-live SIM-IMIT_COPPER-RING-1-en","kind":"chat:gemini-2.5-flash","agent":"explainer","est":0.03}
+{"t":"2026-12-01T12:14:11.506Z","purpose":"eval explainer@gpt-4o-mini-live SIM-IMIT_COPPER-RING-1-hi","kind":"chat:gemini-2.5-flash","agent":"explainer","est":0.03}
+{"t":"2026-12-01T12:14:11.508Z","purpose":"eval explainer@gpt-4o-mini-live SIM-IMIT_COPPER-RING-1-kn","kind":"chat:gemini-2.5-flash","agent":"explainer","est":0.03}
+{"t":"2026-12-01T12:14:24.304Z","purpose":"eval explainer@gpt-4o-mini-live SIM-HOLLOW22-BANGLE-1-en","kind":"chat:gemini-2.5-flash","agent":"explainer","est":0.03}
+{"t":"2026-12-01T12:14:24.305Z","purpose":"eval explainer@gpt-4o-mini-live SIM-HOLLOW22-BANGLE-1-hi","kind":"chat:gemini-2.5-flash","agent":"explainer","est":0.03}
+{"t":"2026-12-01T12:14:24.306Z","purpose":"eval explainer@gpt-4o-mini-live SIM-HOLLOW22-BANGLE-1-kn","kind":"chat:gemini-2.5-flash","agent":"explainer","est":0.03}
+{"t":"2026-12-01T12:14:33.119Z","purpose":"eval explainer@gpt-4o-mini-live SIM-STONE-RING-1-en","kind":"chat:gemini-2.5-flash","agent":"explainer","est":0.03}
+{"t":"2026-12-01T12:14:33.121Z","purpose":"eval explainer@gpt-4o-mini-live SIM-STONE-RING-1-hi","kind":"chat:gemini-2.5-flash","agent":"explainer","est":0.03}
+{"t":"2026-12-01T12:14:33.122Z","purpose":"eval explainer@gpt-4o-mini-live SIM-STONE-RING-1-kn","kind":"chat:gemini-2.5-flash","agent":"explainer","est":0.03}
+{"t":"2026-12-01T12:14:41.903Z","purpose":"eval explainer@gpt-4o-mini-live SIM-STONE-PENDANT-1-en","kind":"chat:gemini-2.5-flash","agent":"explainer","est":0.03}
+{"t":"2026-12-01T12:14:41.905Z","purpose":"eval explainer@gpt-4o-mini-live SIM-STONE-PENDANT-1-hi","kind":"chat:gemini-2.5-flash","agent":"explainer","est":0.03}
+{"t":"2026-12-01T12:14:41.907Z","purpose":"eval explainer@gpt-4o-mini-live SIM-STONE-PENDANT-1-kn","kind":"chat:gemini-2.5-flash","agent":"explainer","est":0.03}
+{"t":"2026-12-01T12:14:49.386Z","purpose":"eval explainer@gpt-4o-mini-live SIM-TUNGSTEN-CHAIN-1-en","kind":"chat:gemini-2.5-flash","agent":"explainer","est":0.03}
+{"t":"2026-12-01T12:14:49.388Z","purpose":"eval explainer@gpt-4o-mini-live SIM-TUNGSTEN-CHAIN-1-hi","kind":"chat:gemini-2.5-flash","agent":"explainer","est":0.03}
+{"t":"2026-12-01T12:14:49.389Z","purpose":"eval explainer@gpt-4o-mini-live SIM-TUNGSTEN-CHAIN-1-kn","kind":"chat:gemini-2.5-flash","agent":"explainer","est":0.03}
+{"t":"2026-12-01T12:14:57.633Z","purpose":"eval scale@gpt-4o-mini-live scale-clean-10.48 upload","kind":"upload","est":0.002}
+{"t":"2026-12-01T12:14:57.637Z","purpose":"eval scale@gpt-4o-mini-live scale-clean-9.89 upload","kind":"upload","est":0.002}
+{"t":"2026-12-01T12:14:57.639Z","purpose":"eval scale@gpt-4o-mini-live scale-clean-23.07 upload","kind":"upload","est":0.002}
+{"t":"2026-12-01T12:14:58.703Z","purpose":"eval scale@gpt-4o-mini-live scale-clean-23.07","kind":"chat:gpt-4o-mini","agent":"scale-reader","est":0.03}
+{"t":"2026-12-01T12:14:58.705Z","purpose":"eval scale@gpt-4o-mini-live scale-clean-9.89","kind":"chat:gpt-4o-mini","agent":"scale-reader","est":0.03}
+{"t":"2026-12-01T12:14:58.707Z","purpose":"eval scale@gpt-4o-mini-live scale-clean-10.48","kind":"chat:gpt-4o-mini","agent":"scale-reader","est":0.03}
+{"t":"2026-12-01T12:15:00.807Z","purpose":"eval scale@gpt-4o-mini-live scale-clean-5.61 upload","kind":"upload","est":0.002}
+{"t":"2026-12-01T12:15:00.808Z","purpose":"eval scale@gpt-4o-mini-live scale-angle-12.34 upload","kind":"upload","est":0.002}
+{"t":"2026-12-01T12:15:00.810Z","purpose":"eval scale@gpt-4o-mini-live scale-angle-18.20 upload","kind":"upload","est":0.002}
+{"t":"2026-12-01T12:15:01.581Z","purpose":"eval scale@gpt-4o-mini-live scale-clean-5.61","kind":"chat:gpt-4o-mini","agent":"scale-reader","est":0.03}
+{"t":"2026-12-01T12:15:01.654Z","purpose":"eval scale@gpt-4o-mini-live scale-angle-18.20","kind":"chat:gpt-4o-mini","agent":"scale-reader","est":0.03}
+{"t":"2026-12-01T12:15:01.704Z","purpose":"eval scale@gpt-4o-mini-live scale-angle-12.34","kind":"chat:gpt-4o-mini","agent":"scale-reader","est":0.03}
+{"t":"2026-12-01T12:15:03.706Z","purpose":"eval scale@gpt-4o-mini-live scale-blur-14.76 upload","kind":"upload","est":0.002}
+{"t":"2026-12-01T12:15:03.708Z","purpose":"eval scale@gpt-4o-mini-live scale-blurheavy-31.58 upload","kind":"upload","est":0.002}
+{"t":"2026-12-01T12:15:03.710Z","purpose":"eval scale@gpt-4o-mini-live scale-dim-7.93 upload","kind":"upload","est":0.002}
+{"t":"2026-12-01T12:15:04.255Z","purpose":"eval scale@gpt-4o-mini-live scale-blurheavy-31.58","kind":"chat:gpt-4o-mini","agent":"scale-reader","est":0.03}
+{"t":"2026-12-01T12:15:04.257Z","purpose":"eval scale@gpt-4o-mini-live scale-blur-14.76","kind":"chat:gpt-4o-mini","agent":"scale-reader","est":0.03}
+{"t":"2026-12-01T12:15:04.304Z","purpose":"eval scale@gpt-4o-mini-live scale-dim-7.93","kind":"chat:gpt-4o-mini","agent":"scale-reader","est":0.03}
+{"t":"2026-12-01T12:15:06.456Z","purpose":"eval scale@gpt-4o-mini-live scale-glare-16.42 upload","kind":"upload","est":0.002}
+{"t":"2026-12-01T12:15:06.458Z","purpose":"eval scale@gpt-4o-mini-live scale-glare-48.15 upload","kind":"upload","est":0.002}
+{"t":"2026-12-01T12:15:06.461Z","purpose":"eval scale@gpt-4o-mini-live scale-unstable-11.06 upload","kind":"upload","est":0.002}
+{"t":"2026-12-01T12:15:07.203Z","purpose":"eval scale@gpt-4o-mini-live scale-glare-16.42","kind":"chat:gpt-4o-mini","agent":"scale-reader","est":0.03}
+{"t":"2026-12-01T12:15:07.236Z","purpose":"eval scale@gpt-4o-mini-live scale-glare-48.15","kind":"chat:gpt-4o-mini","agent":"scale-reader","est":0.03}
+{"t":"2026-12-01T12:15:07.254Z","purpose":"eval scale@gpt-4o-mini-live scale-unstable-11.06","kind":"chat:gpt-4o-mini","agent":"scale-reader","est":0.03}
+{"t":"2026-12-01T12:15:09.827Z","purpose":"eval scale@gpt-4o-mini-live scale-carat-52.50 upload","kind":"upload","est":0.002}
+{"t":"2026-12-01T12:15:09.828Z","purpose":"eval scale@gpt-4o-mini-live scale-angleblur-27.39 upload","kind":"upload","est":0.002}
+{"t":"2026-12-01T12:15:10.354Z","purpose":"eval scale@gpt-4o-mini-live scale-angleblur-27.39","kind":"chat:gpt-4o-mini","agent":"scale-reader","est":0.03}
+{"t":"2026-12-01T12:15:10.554Z","purpose":"eval scale@gpt-4o-mini-live scale-carat-52.50","kind":"chat:gpt-4o-mini","agent":"scale-reader","est":0.03}
+{"t":"2026-12-01T12:15:12.391Z","purpose":"eval huid@gpt-4o-mini-live huid-clear-K7P2M9 upload","kind":"upload","est":0.002}
+{"t":"2026-12-01T12:15:12.394Z","purpose":"eval huid@gpt-4o-mini-live huid-clear-AB12CD upload","kind":"upload","est":0.002}
+{"t":"2026-12-01T12:15:12.398Z","purpose":"eval huid@gpt-4o-mini-live huid-clear-X4R8T2 upload","kind":"upload","est":0.002}
+{"t":"2026-12-01T12:15:13.205Z","purpose":"eval huid@gpt-4o-mini-live huid-clear-K7P2M9","kind":"chat:gpt-4o-mini","agent":"huid-reader","est":0.03}
+{"t":"2026-12-01T12:15:13.265Z","purpose":"eval huid@gpt-4o-mini-live huid-clear-X4R8T2","kind":"chat:gpt-4o-mini","agent":"huid-reader","est":0.03}
+{"t":"2026-12-01T12:15:13.362Z","purpose":"eval huid@gpt-4o-mini-live huid-clear-AB12CD","kind":"chat:gpt-4o-mini","agent":"huid-reader","est":0.03}
+{"t":"2026-12-01T12:15:15.507Z","purpose":"eval huid@gpt-4o-mini-live huid-clear-HM5Q3W upload","kind":"upload","est":0.002}
+{"t":"2026-12-01T12:15:15.509Z","purpose":"eval huid@gpt-4o-mini-live huid-ambig-B0S8Z1 upload","kind":"upload","est":0.002}
+{"t":"2026-12-01T12:15:15.511Z","purpose":"eval huid@gpt-4o-mini-live huid-worn-last2 upload","kind":"upload","est":0.002}
+{"t":"2026-12-01T12:15:16.406Z","purpose":"eval huid@gpt-4o-mini-live huid-clear-HM5Q3W","kind":"chat:gpt-4o-mini","agent":"huid-reader","est":0.03}
+{"t":"2026-12-01T12:15:16.555Z","purpose":"eval huid@gpt-4o-mini-live huid-worn-last2","kind":"chat:gpt-4o-mini","agent":"huid-reader","est":0.03}
+{"t":"2026-12-01T12:15:16.557Z","purpose":"eval huid@gpt-4o-mini-live huid-ambig-B0S8Z1","kind":"chat:gpt-4o-mini","agent":"huid-reader","est":0.03}
+{"t":"2026-12-01T12:15:19.105Z","purpose":"eval huid@gpt-4o-mini-live huid-worn-mid upload","kind":"upload","est":0.002}
+{"t":"2026-12-01T12:15:19.107Z","purpose":"eval huid@gpt-4o-mini-live huid-angle-R3D7F5 upload","kind":"upload","est":0.002}
+{"t":"2026-12-01T12:15:19.109Z","purpose":"eval huid@gpt-4o-mini-live huid-blur-W2E6Y8 upload","kind":"upload","est":0.002}
+{"t":"2026-12-01T12:15:19.703Z","purpose":"eval huid@gpt-4o-mini-live huid-blur-W2E6Y8","kind":"chat:gpt-4o-mini","agent":"huid-reader","est":0.03}
+{"t":"2026-12-01T12:15:19.903Z","purpose":"eval huid@gpt-4o-mini-live huid-angle-R3D7F5","kind":"chat:gpt-4o-mini","agent":"huid-reader","est":0.03}
+{"t":"2026-12-01T12:15:19.953Z","purpose":"eval huid@gpt-4o-mini-live huid-worn-mid","kind":"chat:gpt-4o-mini","agent":"huid-reader","est":0.03}
+{"t":"2026-12-01T12:15:22.423Z","purpose":"eval huid@gpt-4o-mini-live huid-blurheavy-J5K3U7 upload","kind":"upload","est":0.002}
+{"t":"2026-12-01T12:15:22.425Z","purpose":"eval huid@gpt-4o-mini-live huid-dim-P8N4V6 upload","kind":"upload","est":0.002}
+{"t":"2026-12-01T12:15:22.427Z","purpose":"eval huid@gpt-4o-mini-live huid-nohallmark upload","kind":"upload","est":0.002}
+{"t":"2026-12-01T12:15:23.130Z","purpose":"eval huid@gpt-4o-mini-live huid-blurheavy-J5K3U7","kind":"chat:gpt-4o-mini","agent":"huid-reader","est":0.03}
+{"t":"2026-12-01T12:15:23.230Z","purpose":"eval huid@gpt-4o-mini-live huid-dim-P8N4V6","kind":"chat:gpt-4o-mini","agent":"huid-reader","est":0.03}
+{"t":"2026-12-01T12:15:23.503Z","purpose":"eval huid@gpt-4o-mini-live huid-nohallmark","kind":"chat:gpt-4o-mini","agent":"huid-reader","est":0.03}
+{"t":"2026-12-01T12:16:13.400Z","purpose":"eval scale@gemini-2.5-flash-scratch scale-clean-10.48 upload","kind":"upload","est":0.002}
+{"t":"2026-12-01T12:16:13.410Z","purpose":"eval scale@gemini-2.5-flash-scratch scale-clean-9.89 upload","kind":"upload","est":0.002}
+{"t":"2026-12-01T12:16:13.412Z","purpose":"eval scale@gemini-2.5-flash-scratch scale-clean-23.07 upload","kind":"upload","est":0.002}
+{"t":"2026-12-01T12:16:15.230Z","purpose":"eval scale@gemini-2.5-flash-scratch scale-clean-9.89","kind":"chat:gemini-2.5-flash","agent":"scale-reader","est":0.03}
+{"t":"2026-12-01T12:16:15.234Z","purpose":"eval scale@gemini-2.5-flash-scratch scale-clean-23.07","kind":"chat:gemini-2.5-flash","agent":"scale-reader","est":0.03}
+{"t":"2026-12-01T12:16:15.264Z","purpose":"eval scale@gemini-2.5-flash-scratch scale-clean-10.48","kind":"chat:gemini-2.5-flash","agent":"scale-reader","est":0.03}
+{"t":"2026-12-01T12:16:18.505Z","purpose":"eval scale@gemini-2.5-flash-scratch scale-clean-5.61 upload","kind":"upload","est":0.002}
+{"t":"2026-12-01T12:16:18.507Z","purpose":"eval scale@gemini-2.5-flash-scratch scale-angle-12.34 upload","kind":"upload","est":0.002}
+{"t":"2026-12-01T12:16:18.508Z","purpose":"eval scale@gemini-2.5-flash-scratch scale-angle-18.20 upload","kind":"upload","est":0.002}
+{"t":"2026-12-01T12:16:19.155Z","purpose":"eval scale@gemini-2.5-flash-scratch scale-clean-5.61","kind":"chat:gemini-2.5-flash","agent":"scale-reader","est":0.03}
+{"t":"2026-12-01T12:16:19.254Z","purpose":"eval scale@gemini-2.5-flash-scratch scale-angle-18.20","kind":"chat:gemini-2.5-flash","agent":"scale-reader","est":0.03}
+{"t":"2026-12-01T12:16:19.304Z","purpose":"eval scale@gemini-2.5-flash-scratch scale-angle-12.34","kind":"chat:gemini-2.5-flash","agent":"scale-reader","est":0.03}
+{"t":"2026-12-01T12:16:21.984Z","purpose":"eval scale@gemini-2.5-flash-scratch scale-blur-14.76 upload","kind":"upload","est":0.002}
+{"t":"2026-12-01T12:16:21.985Z","purpose":"eval scale@gemini-2.5-flash-scratch scale-blurheavy-31.58 upload","kind":"upload","est":0.002}
+{"t":"2026-12-01T12:16:21.986Z","purpose":"eval scale@gemini-2.5-flash-scratch scale-dim-7.93 upload","kind":"upload","est":0.002}
+{"t":"2026-12-01T12:16:23.011Z","purpose":"eval scale@gemini-2.5-flash-scratch scale-blurheavy-31.58","kind":"chat:gemini-2.5-flash","agent":"scale-reader","est":0.03}
+{"t":"2026-12-01T12:16:23.029Z","purpose":"eval scale@gemini-2.5-flash-scratch scale-blur-14.76","kind":"chat:gemini-2.5-flash","agent":"scale-reader","est":0.03}
+{"t":"2026-12-01T12:16:23.054Z","purpose":"eval scale@gemini-2.5-flash-scratch scale-dim-7.93","kind":"chat:gemini-2.5-flash","agent":"scale-reader","est":0.03}
+{"t":"2026-12-01T12:16:27.105Z","purpose":"eval scale@gemini-2.5-flash-scratch scale-glare-16.42 upload","kind":"upload","est":0.002}
+{"t":"2026-12-01T12:16:27.106Z","purpose":"eval scale@gemini-2.5-flash-scratch scale-glare-48.15 upload","kind":"upload","est":0.002}
+{"t":"2026-12-01T12:16:27.107Z","purpose":"eval scale@gemini-2.5-flash-scratch scale-unstable-11.06 upload","kind":"upload","est":0.002}
+{"t":"2026-12-01T12:16:27.806Z","purpose":"eval scale@gemini-2.5-flash-scratch scale-unstable-11.06","kind":"chat:gemini-2.5-flash","agent":"scale-reader","est":0.03}
+{"t":"2026-12-01T12:16:27.831Z","purpose":"eval scale@gemini-2.5-flash-scratch scale-glare-16.42","kind":"chat:gemini-2.5-flash","agent":"scale-reader","est":0.03}
+{"t":"2026-12-01T12:16:27.854Z","purpose":"eval scale@gemini-2.5-flash-scratch scale-glare-48.15","kind":"chat:gemini-2.5-flash","agent":"scale-reader","est":0.03}
+{"t":"2026-12-01T12:16:30.715Z","purpose":"eval scale@gemini-2.5-flash-scratch scale-carat-52.50 upload","kind":"upload","est":0.002}
+{"t":"2026-12-01T12:16:30.716Z","purpose":"eval scale@gemini-2.5-flash-scratch scale-angleblur-27.39 upload","kind":"upload","est":0.002}
+{"t":"2026-12-01T12:16:31.253Z","purpose":"eval scale@gemini-2.5-flash-scratch scale-angleblur-27.39","kind":"chat:gemini-2.5-flash","agent":"scale-reader","est":0.03}
+{"t":"2026-12-01T12:16:31.454Z","purpose":"eval scale@gemini-2.5-flash-scratch scale-carat-52.50","kind":"chat:gemini-2.5-flash","agent":"scale-reader","est":0.03}
+{"t":"2026-12-01T12:16:37.771Z","purpose":"eval huid@gemini-2.5-flash-scratch huid-clear-K7P2M9 upload","kind":"upload","est":0.002}
+{"t":"2026-12-01T12:16:37.781Z","purpose":"eval huid@gemini-2.5-flash-scratch huid-clear-AB12CD upload","kind":"upload","est":0.002}
+{"t":"2026-12-01T12:16:37.783Z","purpose":"eval huid@gemini-2.5-flash-scratch huid-clear-X4R8T2 upload","kind":"upload","est":0.002}
+{"t":"2026-12-01T12:16:39.708Z","purpose":"eval huid@gemini-2.5-flash-scratch huid-clear-K7P2M9","kind":"chat:gemini-2.5-flash","agent":"huid-reader","est":0.03}
+{"t":"2026-12-01T12:16:41.054Z","purpose":"eval huid@gemini-2.5-flash-scratch huid-clear-X4R8T2","kind":"chat:gemini-2.5-flash","agent":"huid-reader","est":0.03}
+{"t":"2026-12-01T12:16:41.118Z","purpose":"eval huid@gemini-2.5-flash-scratch huid-clear-AB12CD","kind":"chat:gemini-2.5-flash","agent":"huid-reader","est":0.03}
+{"t":"2026-12-01T12:16:43.859Z","purpose":"eval huid@gemini-2.5-flash-scratch huid-clear-HM5Q3W upload","kind":"upload","est":0.002}
+{"t":"2026-12-01T12:16:43.860Z","purpose":"eval huid@gemini-2.5-flash-scratch huid-ambig-B0S8Z1 upload","kind":"upload","est":0.002}
+{"t":"2026-12-01T12:16:43.862Z","purpose":"eval huid@gemini-2.5-flash-scratch huid-worn-last2 upload","kind":"upload","est":0.002}
+{"t":"2026-12-01T12:16:44.804Z","purpose":"eval huid@gemini-2.5-flash-scratch huid-ambig-B0S8Z1","kind":"chat:gemini-2.5-flash","agent":"huid-reader","est":0.03}
+{"t":"2026-12-01T12:16:44.806Z","purpose":"eval huid@gemini-2.5-flash-scratch huid-clear-HM5Q3W","kind":"chat:gemini-2.5-flash","agent":"huid-reader","est":0.03}
+{"t":"2026-12-01T12:16:44.857Z","purpose":"eval huid@gemini-2.5-flash-scratch huid-worn-last2","kind":"chat:gemini-2.5-flash","agent":"huid-reader","est":0.03}
+{"t":"2026-12-01T12:16:47.771Z","purpose":"eval huid@gemini-2.5-flash-scratch huid-worn-mid upload","kind":"upload","est":0.002}
+{"t":"2026-12-01T12:16:47.772Z","purpose":"eval huid@gemini-2.5-flash-scratch huid-angle-R3D7F5 upload","kind":"upload","est":0.002}
+{"t":"2026-12-01T12:16:47.773Z","purpose":"eval huid@gemini-2.5-flash-scratch huid-blur-W2E6Y8 upload","kind":"upload","est":0.002}
+{"t":"2026-12-01T12:16:48.384Z","purpose":"eval huid@gemini-2.5-flash-scratch huid-blur-W2E6Y8","kind":"chat:gemini-2.5-flash","agent":"huid-reader","est":0.03}
+{"t":"2026-12-01T12:16:48.617Z","purpose":"eval huid@gemini-2.5-flash-scratch huid-angle-R3D7F5","kind":"chat:gemini-2.5-flash","agent":"huid-reader","est":0.03}
+{"t":"2026-12-01T12:16:48.659Z","purpose":"eval huid@gemini-2.5-flash-scratch huid-worn-mid","kind":"chat:gemini-2.5-flash","agent":"huid-reader","est":0.03}
+{"t":"2026-12-01T12:16:51.366Z","purpose":"eval huid@gemini-2.5-flash-scratch huid-blurheavy-J5K3U7 upload","kind":"upload","est":0.002}
+{"t":"2026-12-01T12:16:51.367Z","purpose":"eval huid@gemini-2.5-flash-scratch huid-dim-P8N4V6 upload","kind":"upload","est":0.002}
+{"t":"2026-12-01T12:16:51.368Z","purpose":"eval huid@gemini-2.5-flash-scratch huid-nohallmark upload","kind":"upload","est":0.002}
+{"t":"2026-12-01T12:16:51.924Z","purpose":"eval huid@gemini-2.5-flash-scratch huid-blurheavy-J5K3U7","kind":"chat:gemini-2.5-flash","agent":"huid-reader","est":0.03}
+{"t":"2026-12-01T12:16:52.162Z","purpose":"eval huid@gemini-2.5-flash-scratch huid-dim-P8N4V6","kind":"chat:gemini-2.5-flash","agent":"huid-reader","est":0.03}
+{"t":"2026-12-01T12:16:52.373Z","purpose":"eval huid@gemini-2.5-flash-scratch huid-nohallmark","kind":"chat:gemini-2.5-flash","agent":"huid-reader","est":0.03}
+{"t":"2026-12-01T12:17:40.625Z","purpose":"setup PUT https://agent-prod.studio.lyzr.ai/v3/agents/6b0e5b5a49121a64930f4250","kind":"meta","agent":"huid-reader","est":0}
+{"t":"2026-12-01T12:18:08.534Z","purpose":"smoke after-huid-flash explain en","kind":"chat:gemini-2.5-flash","est":0.03}
+{"t":"2026-12-01T12:18:15.264Z","purpose":"smoke after-huid-flash explain hi","kind":"chat:gemini-2.5-flash","est":0.03}
+{"t":"2026-12-01T12:18:20.415Z","purpose":"smoke after-huid-flash explain kn","kind":"chat:gemini-2.5-flash","est":0.03}
+{"t":"2026-12-01T12:18:29.485Z","purpose":"smoke after-huid-flash ask","kind":"chat:policy-qa","est":0.05}
+{"t":"2026-12-01T12:18:33.414Z","purpose":"smoke after-huid-flash risk brief","kind":"chat:gpt-4o-mini","est":0.03}
+{"t":"2026-12-01T12:18:35.607Z","purpose":"smoke after-huid-flash read-scale","kind":"upload","est":0.002}
+{"t":"2026-12-01T12:18:35.608Z","purpose":"smoke after-huid-flash read-scale","kind":"chat:gpt-4o-mini","est":0.03}
+{"t":"2026-12-01T12:18:38.489Z","purpose":"smoke after-huid-flash read-huid","kind":"upload","est":0.002}
+{"t":"2026-12-01T12:18:38.491Z","purpose":"smoke after-huid-flash read-huid","kind":"chat:gemini-2.5-flash","est":0.03}
+{"t":"2026-12-01T12:18:41.925Z","purpose":"smoke after-huid-flash ask record turn 1","kind":"chat:policy-qa","est":0.05}
+{"t":"2026-12-01T12:18:49.160Z","purpose":"smoke after-huid-flash ask record turn 2","kind":"chat:policy-qa","est":0.05}
+{"t":"2026-12-01T12:19:00.066Z","purpose":"smoke after-huid-flash ask record turn 3 (memory)","kind":"chat:policy-qa","est":0.05}
+{"t":"2026-12-01T12:19:37.210Z","purpose":"smoke after-huid-flash memo","kind":"chat:policy-qa","est":0.05}
+{"t":"2026-12-01T12:20:02.588Z","purpose":"smoke after-huid-flash ask record turn 3: 37 s route time means a 20 s client timeout + retry, so likely a second Lyzr call","kind":"chat:policy-qa","est":0.05}

@@ -71,6 +71,16 @@ async function main() {
     },
     (b, s) => s === 200 && b.valueG === 10.48,
   );
+  await step(
+    "read-huid",
+    ["upload", "chat:gemini-2.5-flash"],
+    () => {
+      const form = new FormData();
+      form.append("image", new Blob([readFileSync(join(ROOT, "public/demo/closeup.jpg"))], { type: "image/jpeg" }), "closeup.jpg");
+      return call("/api/ai/read-huid", { method: "POST", body: form }, appraiser);
+    },
+    (b, s) => s === 200 && (b.huid === "DEMO42" || b.huid === null), // the demo tag reads DEMO42; null (unsure) is safe
+  );
   // New in this round: record-aware Ask in one conversation, and the appraisal memo.
   const conversationId = `smoke-${randomUUID()}`;
   await step("ask record turn 1", ["chat:policy-qa"], () => call("/api/ai/ask", { method: "POST", body: JSON.stringify({ question: "What LTV applies to a Rs 2 lakh loan on this piece?", locale: "en", recordId: "demo-chain-22k-sample", conversationId }) }, appraiser), (b, s) => s === 200 && b.source === "lyzr");
