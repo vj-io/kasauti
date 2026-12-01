@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { __resetLyzr, callAgent, callsToday, LyzrError, lyzrReady, uploadAsset } from "./client";
+import { __resetLyzr, callAgent, callsToday, lyzrReady, uploadAsset } from "./client";
 
 const ok = (response: string) => new Response(JSON.stringify({ response }), { status: 200 });
 let fetchMock: ReturnType<typeof vi.fn>;
@@ -44,10 +44,9 @@ describe("callAgent", () => {
     vi.stubEnv("LYZR_API_KEY", "");
     expect(lyzrReady("explainer")).toBe(false);
     await expect(callAgent("explainer", "x")).rejects.toMatchObject({ code: "not_configured" });
-    vi.stubEnv("LYZR_API_KEY", "k");
-    expect(lyzrReady("risk-analyst")).toBe(false); // no id in env or lyzr/agent-ids.json
-    await expect(callAgent("risk-analyst", "x")).rejects.toBeInstanceOf(LyzrError);
     expect(fetchMock).not.toHaveBeenCalled();
+    vi.stubEnv("LYZR_API_KEY", "k");
+    expect(lyzrReady("risk-analyst")).toBe(true); // id from lyzr/agent-ids.json (written by lyzr-setup)
   });
 
   it("caches by agent + message + locale", async () => {
@@ -118,12 +117,12 @@ describe("callAgent", () => {
 });
 
 describe("uploadAsset", () => {
-  it("posts multipart 'file' and reads the asset id from any documented-looking field", async () => {
-    fetchMock.mockResolvedValueOnce(new Response(JSON.stringify({ asset_id: "a-1" }), { status: 200 }));
+  it("posts multipart 'files' and reads the asset id from the live response shape", async () => {
+    fetchMock.mockResolvedValueOnce(new Response(JSON.stringify({ results: [{ success: true, asset_id: "a-1", type: "image" }] }), { status: 200 }));
     expect(await uploadAsset(new Blob([new Uint8Array([1, 2])], { type: "image/jpeg" }), "s.jpg")).toBe("a-1");
     const [url, init] = fetchMock.mock.calls[0];
     expect(url).toBe("https://agent-prod.studio.lyzr.ai/v3/assets/upload");
-    expect((init.body as FormData).get("file")).toBeInstanceOf(Blob);
+    expect((init.body as FormData).get("files")).toBeInstanceOf(Blob);
     fetchMock.mockResolvedValueOnce(new Response(JSON.stringify([{ id: "a-2" }]), { status: 200 }));
     expect(await uploadAsset(new Blob(["x"]), "s.jpg")).toBe("a-2");
     fetchMock.mockResolvedValueOnce(new Response(JSON.stringify({ ok: true }), { status: 200 }));

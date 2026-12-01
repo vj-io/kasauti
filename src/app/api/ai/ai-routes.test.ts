@@ -160,7 +160,7 @@ describe("parseScaleReading", () => {
 });
 
 describe("POST /api/ai/ask", () => {
-  it("needs a token, then answers through the copilot with citations", async () => {
+  it("needs a token, then answers through the grounded policy-qa agent with citations", async () => {
     expect((await ask(post({ question: "What is HUID?", locale: "en" }, false))).status).toBe(401);
     vi.stubEnv("LYZR_MOCK", "1");
     const r = await (await ask(post({ question: "What is HUID?", locale: "en" }))).json();
@@ -172,12 +172,13 @@ describe("POST /api/ai/ask", () => {
     expect(res.status).toBe(503);
   });
   it("keeps a plain-text answer and pulls URLs out as citations", async () => {
-    configure("COPILOT");
+    configure("POLICY_QA");
     fetchMock.mockResolvedValue(lyzrReply("LTV is capped. See https://rbi.org.in/x for details."));
     expect(await (await ask(post({ question: "LTV?", locale: "en" }))).json()).toEqual({
       answer: "LTV is capped. See https://rbi.org.in/x for details.",
       citations: ["https://rbi.org.in/x"],
     });
+    expect(JSON.parse(fetchMock.mock.calls[0][1].body).agent_id).toBe("id-POLICY_QA");
   });
 });
 

@@ -78,9 +78,11 @@ export async function setup(o: SetupOpts): Promise<Ids> {
         banned_topics: { enabled: false, topics: [] },
         keywords: { enabled: false, keywords: [] },
         toxicity_check: { enabled: true, threshold: 0.4 },
-        prompt_injection: { enabled: true, threshold: 0.3 },
+        // Off: live test 2026-12-01 scored a plain RBI loan-to-value question 0.95 "injection". The agents have
+        // no tools and answer only from the knowledge base; PII redaction and toxicity stay on.
+        prompt_injection: { enabled: false, threshold: 0.9 },
         secrets_detection: { enabled: true, action: "mask" },
-        // UNCONFIRMED: PII type keys and action values (ADK names: PERSON, PHONE, EMAIL, LOCATION, CREDIT_CARD; REDACT/BLOCK).
+        // Confirmed live: PII types use Presidio names (PHONE_NUMBER, EMAIL_ADDRESS); actions redact/block.
         pii_detection: {
           enabled: true,
           types: { PERSON: "redact", PHONE_NUMBER: "redact", EMAIL_ADDRESS: "redact", LOCATION: "redact", CREDIT_CARD: "block" },

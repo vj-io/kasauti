@@ -141,17 +141,17 @@ function pickId(v: unknown): string | null {
   if (Array.isArray(v)) return v.length ? pickId(v[0]) : null;
   if (v && typeof v === "object") {
     const o = v as Record<string, unknown>;
-    for (const k of ["asset_id", "id", "_id", "asset_ids", "assets"]) if (o[k] !== undefined) return pickId(o[k]);
+    for (const k of ["asset_id", "id", "_id", "asset_ids", "assets", "results"]) if (o[k] !== undefined) return pickId(o[k]);
   }
   return null;
 }
 
-/** Uploads an image for multimodal chat; returns its asset id. Flow UNCONFIRMED (lyzr/README.md). */
+/** Uploads an image for multimodal chat; returns its asset id (upload confirmed live 2026-12-01). */
 export async function uploadAsset(file: Blob, filename: string): Promise<string> {
   if (mock()) return "mock-asset";
   if (!process.env.LYZR_API_KEY) throw new LyzrError("not_configured", "LYZR_API_KEY is not set");
   const form = new FormData();
-  form.append("file", file, filename);
+  form.append("files", file, filename); // confirmed live 2026-12-01: field "files" → {results:[{asset_id}]}
   const data = await send(`${LYZR_BASE}/v3/assets/upload`, {
     method: "POST",
     headers: { "x-api-key": process.env.LYZR_API_KEY },
