@@ -14,6 +14,14 @@ export const demoPhotoKey = (recordId: string) => bytesToB64url(hexBytes(sha256H
 export const SAMPLE_RECORD_ID = "demo-chain-22k-sample";
 export const SAMPLE_WEIGHT_G = 10.48;
 
+/** Bundled sample photos (public/demo/<name>.jpg, thumbnails in thumb/), by capture screen. */
+export const SAMPLE_PHOTOS = {
+  round: ["angle-1", "angle-2", "angle-3", "angle-4", "closeup", "closeup-other"],
+  display: ["scale-10.48", "scale-9.89", "scale-9.25"],
+  closeup: ["closeup", "closeup-other"],
+} as const;
+export type SampleName = (typeof SAMPLE_PHOTOS)[keyof typeof SAMPLE_PHOTOS][number];
+
 /** Put in every record that used a bundled sample photo, so it is never mistaken for a real piece. */
 export const DEMO_SAMPLE_NOTE = "DEMO SAMPLE: made with the demo's sample photos, not a real piece.";
 

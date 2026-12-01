@@ -3,11 +3,16 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { AppShell } from "@/components/app-shell";
+import { demoPhotoKey, SAMPLE_PHOTOS, SAMPLE_RECORD_ID } from "@/app/demo/samples";
+import { SamplePhotos } from "@/components/jeweller/camera";
 import { Card } from "@/components/ui";
-import type { CheckEvent, Locale, Operator } from "@/lib/types";
+import type { CheckEvent, Locale, Operator, Role } from "@/lib/types";
 import { DISPLAY } from "@/components/record/parts";
 import { parseRecordLink } from "@/components/record/verify";
-import { assessQuality, fingerprintClient, getOperator, logEvent, t, useLocale } from "./deps";
+import { listRecords } from "@/lib/offline/db";
+import { useDemoSlot } from "@/lib/offline/demo";
+import { warmUpEngine } from "@/lib/offline/engine";
+import { assessQuality, getOperator, logEvent, t, useLocale } from "./deps";
 
 /** JSON call to our API with the operator's Bearer token. Throws the server's `{ error }` text. */
 export async function api<T>(path: string, token: string | null, body?: unknown): Promise<T> {
@@ -86,9 +91,31 @@ export function Shell({ children }: { children: ReactNode }) {
   );
 }
 
+/** Shown instead of a lender page to a jeweller's phone, rather than a 403 at the last step. */
+function RoleGate({ locale }: { locale: Locale }) {
+  return (
+    <Card plate="var(--color-hollow)">
+      <h1 className="text-xl font-bold">{t(locale, "d.gate.title")}</h1>
+      <p className="mt-2">{t(locale, "d.gate.body")}</p>
+      <div className="mt-4 grid gap-3">
+        <Link href="/demo" className="btn">
+          {t(locale, "d.gate.demo")}
+        </Link>
+        <Link href="/onboard" className="btn btn-secondary">
+          {t(locale, "d.gate.role")}
+        </Link>
+      </div>
+    </Card>
+  );
+}
+
+// Pledge, release and the dashboard log against a lender's branch; Ask is open to every role.
+const LENDER_ROLES: Role[] = ["appraiser", "risk"];
+
 /** Lender page frame: shell + the operator session gate. Children get the session and locale. */
 export function LenderPage({ children }: { children: (s: Session, locale: Locale) => ReactNode }) {
   const { locale } = useLocale();
+  const path = usePathname();
   const [session, setSession] = useState<Session | "pending" | null | undefined>(undefined);
   useEffect(() => {
     getOperator().then(
@@ -108,6 +135,8 @@ export function LenderPage({ children }: { children: (s: Session, locale: Locale
             {t(locale, "lender.setup.action")}
           </Link>
         </Card>
+      ) : path !== "/ask" && !LENDER_ROLES.includes(session.operator.role) ? (
+        <RoleGate locale={locale} />
       ) : (
         children(session, locale)
       )}
@@ -171,8 +200,9 @@ export type Capture = { blob: Blob; url: string };
 export function CloseupCapture({ locale, value, onChange }: { locale: Locale; value: Capture | null; onChange: (c: Capture | null) => void }) {
   const [issues, setIssues] = useState<string[]>([]);
   const [busy, setBusy] = useState(false);
+  const demo = useDemoSlot();
   useEffect(() => {
-    fingerprintClient.warmUp().catch(() => {}); // load OpenCV while the photo is being framed
+    warmUpEngine(); // load OpenCV while the photo is being framed (through the service worker's cache)
   }, []);
   async function take(f: File) {
     setBusy(true);
@@ -205,6 +235,31 @@ export function CloseupCapture({ locale, value, onChange }: { locale: Locale; va
       ) : (
         <CameraButton label={t(locale, value || issues.length ? "lender.capture.retake" : "lender.capture.take")} onFile={take} secondary={!!value} />
       )}
+      {demo && <SamplePhotos names={SAMPLE_PHOTOS.closeup} locale={locale} disabled={busy} onPick={take} />}
+    </div>
+  );
+}
+
+/** Judge demo only: open the seeded sample chain, or the last record this phone issued, without a QR or a pasted link. */
+function DemoRecordShortcuts({ locale, onPick }: { locale: Locale; onPick: (p: { id: string; key?: string }) => void }) {
+  const [last, setLast] = useState<{ id: string; key: string } | null>(null);
+  useEffect(() => {
+    listRecords().then((rs) => rs[0] && setLast({ id: rs[0].recordId, key: rs[0].keyB64 }), () => {});
+  }, []);
+  return (
+    <div className="space-y-2 rounded-md border-[2.5px] border-dashed border-ink bg-sand p-3">
+      <p className="flex flex-wrap items-center gap-2 font-semibold">
+        <span className="rounded-full border-[2px] border-ink bg-cream px-2 text-[13px] font-bold tracking-[0.14em]">{t(locale, "d.band.label")}</span>
+        {t(locale, "d.pick.title")}
+      </p>
+      <button type="button" className="btn btn-secondary w-full" onClick={() => onPick({ id: SAMPLE_RECORD_ID, key: demoPhotoKey(SAMPLE_RECORD_ID) })}>
+        {t(locale, "d.pick.sample")}
+      </button>
+      {last && (
+        <button type="button" className="btn btn-secondary w-full" onClick={() => onPick(last)}>
+          {t(locale, "d.pick.last")}
+        </button>
+      )}
     </div>
   );
 }
@@ -218,6 +273,7 @@ export function RecordPicker({ locale, onPick }: { locale: Locale; onPick: (p: {
   const [text, setText] = useState("");
   const [error, setError] = useState<string | null>(null);
   const inputId = useId();
+  const demo = useDemoSlot();
   async function scan(f: File) {
     setError(null);
     try {
@@ -232,6 +288,7 @@ export function RecordPicker({ locale, onPick }: { locale: Locale; onPick: (p: {
   }
   return (
     <div className="space-y-4">
+      {demo && <DemoRecordShortcuts locale={locale} onPick={onPick} />}
       {hasDetector ? (
         <div className="space-y-2">
           <CameraButton label={t(locale, "lender.pick.scan")} onFile={scan} />

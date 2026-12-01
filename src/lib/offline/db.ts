@@ -1,7 +1,8 @@
 // IndexedDB on the phone: tests in progress, records, photos, outbox, device key, operator.
 import { openDB, type DBSchema, type IDBPDatabase } from "idb";
+import { DEMO_SAMPLE_NOTE } from "@/app/demo/samples";
 import { signRecord, type DeviceKey } from "@/lib/records/sign";
-import type { CheckEvent } from "@/lib/types";
+import type { CheckEvent, RecordPayload } from "@/lib/types";
 import { runSync, type SyncReport, type SyncStore } from "./sync";
 import type { Draft, LocalOperator, LocalPhoto, LocalRecord, OutboxItem } from "./types";
 
@@ -52,6 +53,26 @@ export async function saveOperator(op: LocalOperator) {
 export const getDeviceKey = async () => (await db()).get("deviceKey", SELF);
 export const saveDeviceKey = async (k: StoredDeviceKey) => void (await (await db()).put("deviceKey", k, SELF));
 
+// Other profiles kept on this phone (judge demo): an operator and its device key under one slot.
+// The active profile is always the one under SELF.
+export async function getProfile(slot: string): Promise<{ op?: LocalOperator; key?: StoredDeviceKey }> {
+  const d = await db();
+  return { op: await d.get("operator", slot), key: await d.get("deviceKey", slot) };
+}
+export async function putProfile(slot: string, op: LocalOperator, key: StoredDeviceKey) {
+  const tx = (await db()).transaction(["operator", "deviceKey"], "readwrite");
+  await Promise.all([tx.objectStore("operator").put(op, slot), tx.objectStore("deviceKey").put(key, slot), tx.done]);
+}
+export async function dropProfile(slot: string) {
+  const tx = (await db()).transaction(["operator", "deviceKey"], "readwrite");
+  await Promise.all([tx.objectStore("operator").delete(slot), tx.objectStore("deviceKey").delete(slot), tx.done]);
+}
+/** Makes `op` (signing with `key`) this phone's operator; none → back to a phone never set up. */
+export async function setActiveProfile(op?: LocalOperator, key?: StoredDeviceKey) {
+  await (op && key ? putProfile(SELF, op, key) : dropProfile(SELF));
+  changed();
+}
+
 // tests in progress
 export const saveDraft = async (d: Draft) => void (await (await db()).put("tests", d));
 export async function latestOpenDraft(): Promise<Draft | undefined> {
@@ -73,8 +94,19 @@ const nextSeq = () => Date.now() * 1000 + (seqN++ % 1000);
 
 const eventItem = (e: CheckEvent): OutboxItem => ({ key: `event:${e.id}`, kind: "event", ref: e.id, recordId: e.recordId, event: e, seq: nextSeq(), tries: 0 });
 
-/** Saves an issued record, its encrypted photos and its "test" check event, and queues them, in one transaction. */
+/** The demo's bundled sample photos reach the test as Files with this name prefix (structured
+ *  clone keeps a File's name in IndexedDB), so an issued record can say it used them. */
+export const SAMPLE_FILE_PREFIX = "kasauti-demo-sample-";
+export const isSamplePhoto = (b?: Blob) => typeof File !== "undefined" && b instanceof File && b.name.startsWith(SAMPLE_FILE_PREFIX);
+export const withSampleNote = (p: RecordPayload): RecordPayload =>
+  p.note?.includes(DEMO_SAMPLE_NOTE) ? p : { ...p, note: p.note ? `${DEMO_SAMPLE_NOTE} ${p.note}` : DEMO_SAMPLE_NOTE };
+
+/** Saves an issued record, its encrypted photos and its "test" check event, and queues them, in one transaction.
+ *  A record made with any demo sample photo is re-signed with the DEMO SAMPLE note first: every
+ *  record passes through here, so no sample can reach a record unlabelled. */
 export async function saveIssued(rec: LocalRecord, photos: LocalPhoto[], rawPhotoIds: string[], event?: CheckEvent) {
+  const raws = await Promise.all(rawPhotoIds.map((id) => getPhoto(id)));
+  if (raws.some((ph) => isSamplePhoto(ph?.blob))) rec = { ...rec, signed: await idbSyncStore.sign(withSampleNote(rec.signed.payload)) };
   const d = await db();
   const tx = d.transaction(["records", "photos", "outbox"], "readwrite");
   await tx.objectStore("records").put(rec);

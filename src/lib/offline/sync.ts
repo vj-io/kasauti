@@ -59,14 +59,18 @@ export async function runSync(store: SyncStore, fetchFn: typeof fetch = fetch): 
           orgKind: op.role === "jeweller" ? "jeweller" : "lender",
           branch: op.branch,
           devicePubKey: op.devicePubKey,
+          joinCode: op.joinCode?.trim() || undefined,
         }),
       });
       if (!res.ok) {
+        const error = (await res.json().catch(() => null))?.error;
+        if (typeof error === "string") await store.saveOperator({ ...op, error });
         report.errors++;
         return report;
       }
       const body = await res.json();
-      op = { ...op, status: "registered", token: body.token, operator: body.operator };
+      op = { ...op, status: "registered", token: body.token, operator: body.operator, joinCode: undefined, error: undefined };
+      if (body.joinCode) op.issuedJoinCode = body.joinCode;
       await store.saveOperator(op);
       report.registered = true;
     }

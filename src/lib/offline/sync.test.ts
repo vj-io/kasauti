@@ -137,6 +137,25 @@ describe("runSync", () => {
     expect(report.posted).toBe(0);
   });
 
+  it("sends the join code; a refusal is kept on the operator so setup can ask again", async () => {
+    const { s, store } = memStore({ op: { ...pendingOp, joinCode: "WRONG-CODE" }, records: [rec("r1")], outbox: [ob("record", "r1", 1)] });
+    const { fn, calls } = fakeFetch({ "POST /api/operators": () => json(403, { error: "join_code_wrong" }) });
+    const report = await runSync(store, fn);
+    expect(JSON.parse(String(calls[0].init.body)).joinCode).toBe("WRONG-CODE");
+    expect(s.op).toMatchObject({ status: "pending", error: "join_code_wrong" });
+    expect(calls).toHaveLength(1);
+    expect(report).toMatchObject({ registered: false, errors: 1, posted: 0 });
+  });
+
+  it("a new org's code comes back once: kept to show, and the sent code and old error are dropped", async () => {
+    const { s, store } = memStore({ op: { ...pendingOp, orgName: "Ganga Gold House", joinCode: "  ", error: "join_code_required" } });
+    const { fn } = fakeFetch({ "POST /api/operators": () => json(201, { operator: { id: "o1", orgId: "org9" }, token: "T", joinCode: "ABCD-EFGH" }) });
+    await runSync(store, fn);
+    expect(s.op).toMatchObject({ status: "registered", token: "T", issuedJoinCode: "ABCD-EFGH" });
+    expect(s.op?.joinCode).toBeUndefined();
+    expect(s.op?.error).toBeUndefined();
+  });
+
   it("on 409 keeps the local copy, stores the server copy beside it, and never re-sends", async () => {
     const op = { ...pendingOp, status: "registered" as const, token: "T" };
     const before = rec("r1");

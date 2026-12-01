@@ -1,11 +1,15 @@
 "use client";
 // Photo capture: live viewfinder (getUserMedia) when the phone allows it, the system camera
-// (<input capture>) always. Every photo is downscaled, JPEG-encoded and passed through the
-// quality gate before it is accepted.
-import { useEffect, useRef, useState } from "react";
+// (<input capture>) always, and in the judge demo the bundled sample photos. Every photo is
+// downscaled, JPEG-encoded and passed through the quality gate before it is accepted.
+import { useEffect, useId, useRef, useState } from "react";
+import { SAMPLE_PHOTOS, type SampleName } from "@/app/demo/samples";
 import { Note } from "@/components/jeweller/bits";
-import { assessQuality, fingerprintClient, t } from "@/components/jeweller/deps";
+import { assessQuality, t } from "@/components/jeweller/deps";
 import { hasLiveCamera, useCapability } from "@/components/jeweller/prefs";
+import { SAMPLE_FILE_PREFIX } from "@/lib/offline/db";
+import { useDemoSlot } from "@/lib/offline/demo";
+import { warmUpEngine, type EngineState } from "@/lib/offline/engine";
 import type { Locale } from "@/lib/types";
 
 type Issue = "blurry" | "dark" | "bright";
@@ -47,6 +51,71 @@ function Guide({ shape, locale }: { shape: "round" | "display"; locale: Locale }
   );
 }
 
+/** A bundled sample photo as a File: the name marks it, so a record made with it says DEMO SAMPLE (offline/db saveIssued). */
+async function sampleFile(name: SampleName): Promise<File> {
+  const res = await fetch(`/demo/${name}.jpg`);
+  if (!res.ok) throw new Error(`sample ${name}: HTTP ${res.status}`);
+  return new File([await res.blob()], `${SAMPLE_FILE_PREFIX}${name}.jpg`, { type: "image/jpeg" });
+}
+
+/** Judge demo only: tap a bundled sample instead of taking a photo. Shown on a sand ground with a DEMO tag. */
+export function SamplePhotos({ names, locale, disabled, onPick }: { names: readonly SampleName[]; locale: Locale; disabled?: boolean; onPick: (f: File) => void }) {
+  const id = useId();
+  const rows = names.length <= 3 && names[0]?.startsWith("scale"); // long labels: one per row
+  return (
+    <section aria-labelledby={id} className="rounded-md border-[2.5px] border-dashed border-ink bg-sand p-3">
+      <div className="flex flex-wrap items-center gap-2">
+        <span className="rounded-full border-[2px] border-ink bg-cream px-2 text-[13px] font-bold tracking-[0.14em]">{t(locale, "d.band.label")}</span>
+        <h2 id={id} className="font-semibold">
+          {t(locale, "d.sample.title")}
+        </h2>
+      </div>
+      <p className="mt-1 text-[15px] leading-snug">{t(locale, "d.sample.hint")}</p>
+      <ul className={`mt-3 grid gap-2 ${rows ? "" : names.length === 2 ? "grid-cols-2" : "grid-cols-3"}`}>
+        {names.map((n) => (
+          <li key={n}>
+            <button
+              type="button"
+              disabled={disabled}
+              onClick={() => sampleFile(n).then(onPick, () => {})}
+              className={`w-full overflow-hidden rounded-sm border-[2.5px] border-ink bg-cream text-left disabled:opacity-45 ${rows ? "flex min-h-14 items-center gap-3" : "block"}`}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element -- small static thumbnail */}
+              <img src={`/demo/thumb/${n}.jpg`} alt="" width={240} height={180} className={`aspect-[4/3] object-cover ${rows ? "w-24 shrink-0" : "w-full"}`} />
+              <span className={`block font-semibold leading-tight ${rows ? "py-1 pr-2" : "px-1.5 py-1 text-[15px]"}`}>
+                <span className="sr-only">{t(locale, "d.sample.badge")}: </span>
+                {t(locale, `d.sample.${n}`)}
+              </span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+const ENGINE_GLYPH: Record<EngineState | "loading", string> = { loading: "◌", "offline-ready": "✓", ready: "◐", unavailable: "!" };
+
+/** The piece-fingerprint engine, loaded while the operator frames the shot; says whether it works offline. */
+function EngineStatus({ locale }: { locale: Locale }) {
+  const [state, setState] = useState<EngineState | "loading">("loading");
+  useEffect(() => {
+    let live = true;
+    warmUpEngine().then((s) => live && setState(s));
+    return () => {
+      live = false;
+    };
+  }, []);
+  return (
+    <p role="status" className="flex items-start gap-2 text-[15px] leading-snug text-ink-2">
+      <span aria-hidden className="font-bold text-ink">
+        {ENGINE_GLYPH[state]}
+      </span>
+      {t(locale, `d.engine.${state}`)}
+    </p>
+  );
+}
+
 export function Camera({ shape, locale, onAccepted }: { shape: "round" | "display"; locale: Locale; onAccepted: (jpeg: Blob) => void | Promise<void> }) {
   const video = useRef<HTMLVideoElement>(null);
   const file = useRef<HTMLInputElement>(null);
@@ -55,12 +124,7 @@ export function Camera({ shape, locale, onAccepted }: { shape: "round" | "displa
   const live = canLive ? started : "off";
   const [busy, setBusy] = useState(false);
   const [issue, setIssue] = useState<Issue | null>(null);
-
-  // Load OpenCV in the worker while the operator frames the shot, so issuing the record (and an
-  // offline test later) does not wait for the 13 MB file. The service worker keeps it.
-  useEffect(() => {
-    if (shape === "round") fingerprintClient.warmUp().catch(() => {});
-  }, [shape]);
+  const demo = useDemoSlot();
 
   useEffect(() => {
     let stream: MediaStream | null = null;
@@ -87,7 +151,8 @@ export function Camera({ shape, locale, onAccepted }: { shape: "round" | "displa
       const r = await prepPhoto(src);
       if (!r.ok) return setIssue(r.issues[0]);
       setIssue(null);
-      await onAccepted(r.jpeg);
+      // A sample keeps its marked name through the re-encode.
+      await onAccepted(src instanceof File && src.name.startsWith(SAMPLE_FILE_PREFIX) ? new File([r.jpeg], src.name, { type: "image/jpeg" }) : r.jpeg);
     } catch {
       setIssue("blurry");
     } finally {
@@ -123,6 +188,8 @@ export function Camera({ shape, locale, onAccepted }: { shape: "round" | "displa
           </button>
         )}
       </div>
+      {shape === "round" && <EngineStatus locale={locale} />}
+      {demo && <SamplePhotos names={SAMPLE_PHOTOS[shape]} locale={locale} disabled={busy} onPick={accept} />}
       <input
         ref={file}
         type="file"

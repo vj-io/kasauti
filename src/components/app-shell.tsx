@@ -2,11 +2,13 @@
 // App frame: top bar (wordmark, sync status, language) and a bottom tab bar (4 tabs).
 // Screens pass their primary actions in `actions`; they sit just above the tabs, in the thumb zone.
 import Link from "next/link";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useId, useState, type ReactNode } from "react";
+import { DEMO_PROFILES, homeFor, type DemoSlot } from "@/app/demo/samples";
 import { LOCALES } from "@/lib/i18n";
 import { t } from "@/components/jeweller/deps";
 import { useLocale } from "@/lib/locale-context";
 import { listRecords, pendingCount, SYNC_EVENT, syncing, syncNow } from "@/lib/offline/db";
+import { switchProfile, useDemoSlot } from "@/lib/offline/demo";
 import type { Locale } from "@/lib/types";
 
 export type Tab = "test" | "records" | "lender" | "settings";
@@ -103,11 +105,53 @@ function SyncBadge({ v, locale }: { v: SyncView | null; locale: Locale }) {
   );
 }
 
+/** Judge demo only: which demo profile is active, and a switch to any other. Clearly marked DEMO. */
+function DemoBand({ slot, locale }: { slot: DemoSlot; locale: Locale }) {
+  const id = useId();
+  const [busy, setBusy] = useState(false);
+  async function change(next: DemoSlot) {
+    setBusy(true);
+    try {
+      const op = await switchProfile(next);
+      window.location.assign(homeFor(op.role)); // a fresh page: every screen re-reads the new operator
+    } catch {
+      setBusy(false);
+    }
+  }
+  return (
+    <div className="border-t-[2px] border-dashed border-ink bg-sand">
+      <div className="mx-auto flex max-w-md items-center gap-2 px-[16px] py-[4px]">
+        <span className="shrink-0 rounded-full border-[2px] border-ink bg-cream px-[8px] text-[13px] font-bold leading-[22px] tracking-[0.14em]">{t(locale, "d.band.label")}</span>
+        <label className="sr-only" htmlFor={id}>
+          {t(locale, "d.band.switch")}
+        </label>
+        <select
+          id={id}
+          value={slot}
+          disabled={busy}
+          onChange={(e) => change(e.target.value as DemoSlot)}
+          className="min-h-[48px] min-w-0 flex-1 truncate rounded-md border-[2px] border-ink bg-cream px-[8px] text-[16px] font-semibold"
+        >
+          {DEMO_PROFILES.map((p) => (
+            <option key={p.slot} value={p.slot}>
+              {t(locale, `d.profile.${p.slot}`)}
+            </option>
+          ))}
+        </select>
+        <Link href="/demo" className="inline-flex min-h-[48px] shrink-0 items-center px-[4px] text-[16px] font-semibold underline decoration-2 underline-offset-4">
+          {t(locale, "d.band.guide")}
+        </Link>
+      </div>
+    </div>
+  );
+}
+
 // The header and tab bar are system chrome: fixed sizes, like a native tab bar, so they stay one row
-// at 200 % text while the content scales.
-export function AppShell({ tab, actions, children }: { tab?: Tab; actions?: ReactNode; children: ReactNode }) {
+// at 200 % text while the content scales. `bare` drops the tab bar (the first-visit intro).
+export function AppShell({ tab, actions, bare, children }: { tab?: Tab; actions?: ReactNode; bare?: boolean; children: ReactNode }) {
   const { locale, setLocale } = useLocale();
   const sync = useSyncView();
+  const demo = useDemoSlot();
 
   useEffect(() => {
     if (process.env.NODE_ENV === "production" && "serviceWorker" in navigator) {
@@ -139,13 +183,14 @@ export function AppShell({ tab, actions, children }: { tab?: Tab; actions?: Reac
             ))}
           </select>
         </div>
+        {demo && <DemoBand slot={demo} locale={locale} />}
       </header>
 
       <main className="mx-auto w-full max-w-md flex-1 px-4 pb-6 pt-5">{children}</main>
 
       <div className="sticky bottom-0 z-20">
-        {actions && <div className="mx-auto max-w-md border-t-[2.5px] border-ink bg-paper px-4 pb-3 pt-3">{actions}</div>}
-        <nav aria-label={t(locale, "j.shell.tabs")} className="border-t-[2.5px] border-ink bg-cream pb-[env(safe-area-inset-bottom)]">
+        {actions && <div className={`mx-auto max-w-md border-t-[2.5px] border-ink bg-paper px-4 pt-3 ${bare ? "pb-[max(0.75rem,env(safe-area-inset-bottom))]" : "pb-3"}`}>{actions}</div>}
+        {!bare && <nav aria-label={t(locale, "j.shell.tabs")} className="border-t-[2.5px] border-ink bg-cream pb-[env(safe-area-inset-bottom)]">
           <ul className="mx-auto grid max-w-md grid-cols-4">
             {TABS.map((x) => {
               const on = x.id === tab;
@@ -174,7 +219,7 @@ export function AppShell({ tab, actions, children }: { tab?: Tab; actions?: Reac
               );
             })}
           </ul>
-        </nav>
+        </nav>}
       </div>
     </div>
   );
