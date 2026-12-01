@@ -25,6 +25,14 @@ export interface LocalOperator {
   token?: string;
   operator?: Operator;
   createdAt: string;
+  /** Join code to send at registration (an existing org that has one needs it); dropped once registered. */
+  joinCode?: string;
+  /** Why the server refused the sign-up, e.g. "join_code_required" | "join_code_wrong"; cleared on success. */
+  error?: string;
+  /** The code the server made for a NEW org, shown to this first operator to share; cleared once seen. */
+  issuedJoinCode?: string;
+  /** Set on the judge-demo profiles (/demo): which demo role this is. */
+  demo?: string;
 }
 
 export type SyncState = "queued" | "synced" | "conflict" | "error";

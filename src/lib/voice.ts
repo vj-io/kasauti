@@ -14,17 +14,61 @@ export function pickVoice(voices: SpeechSynthesisVoice[], locale: Locale): Speec
 
 const engine = () => (typeof window !== "undefined" && "speechSynthesis" in window ? window.speechSynthesis : null);
 
-/** Speaks `text`; false when the browser has no voice for the locale, so the UI can say so. */
-export function speak(text: string, locale: Locale): boolean {
-  const synth = engine();
-  const voice = synth && pickVoice(synth.getVoices(), locale);
-  if (!synth || !voice) return false;
+// Chrome fills the voice list a moment after it is first asked for, and announces it with
+// `voiceschanged`. Ask once at load, so the list is usually there by the first tap.
+const VOICE_WAIT_MS = 1500;
+let settled = false; // the engine has reported its voices, or a bounded wait ended without any
+let waiting: Promise<void> | null = null;
+engine()?.getVoices();
+
+function voicesReady(synth: SpeechSynthesis): Promise<void> {
+  if (settled || synth.getVoices().length) {
+    settled = true;
+    return Promise.resolve();
+  }
+  waiting ??= new Promise<void>((resolve) => {
+    const done = () => {
+      settled = true;
+      waiting = null;
+      clearTimeout(timer);
+      synth.removeEventListener("voiceschanged", done);
+      resolve();
+    };
+    const timer = setTimeout(done, VOICE_WAIT_MS);
+    synth.addEventListener("voiceschanged", done);
+  });
+  return waiting;
+}
+
+function say(synth: SpeechSynthesis, voice: SpeechSynthesisVoice, text: string) {
   synth.cancel();
   const u = new SpeechSynthesisUtterance(text);
   u.voice = voice;
   u.lang = voice.lang;
   u.rate = 0.95;
   synth.speak(u);
+}
+
+/** Speaks `text`; false when the browser has no voice for the locale, so the UI can say so.
+ *  While the voice list is still loading it waits (≤ 1.5 s) before deciding, and returns true
+ *  meanwhile: callers stay synchronous. If the wait ends with no voice for the locale, nothing is
+ *  spoken and the next call returns false.
+ *  ponytail: that first tap is silent without a "no voice" note; a callback would fix it at the
+ *  cost of changing every caller. */
+export function speak(text: string, locale: Locale): boolean {
+  const synth = engine();
+  if (!synth) return false;
+  if (settled || synth.getVoices().length) {
+    settled = true;
+    const voice = pickVoice(synth.getVoices(), locale);
+    if (!voice) return false;
+    say(synth, voice, text);
+    return true;
+  }
+  voicesReady(synth).then(() => {
+    const voice = pickVoice(synth.getVoices(), locale);
+    if (voice) say(synth, voice, text);
+  });
   return true;
 }
 
@@ -32,12 +76,7 @@ export function speak(text: string, locale: Locale): boolean {
 export async function canSpeak(locale: Locale): Promise<boolean> {
   const synth = engine();
   if (!synth) return false;
-  if (!synth.getVoices().length) {
-    await new Promise<void>((resolve) => {
-      synth.addEventListener("voiceschanged", () => resolve(), { once: true });
-      setTimeout(resolve, 1500);
-    });
-  }
+  await voicesReady(synth);
   return !!pickVoice(synth.getVoices(), locale);
 }
 

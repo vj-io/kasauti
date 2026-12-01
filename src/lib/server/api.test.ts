@@ -39,9 +39,17 @@ async function callJson(h: Handler, opts: Parameters<typeof call>[1] = {}) {
   return { status: res.status, body: (await res.json()) as any, res };
 }
 
-async function register(input: Partial<{ name: string; role: string; orgName: string; orgKind: string; branch: string; devicePubKey: string }>) {
+// The demo orgs' public join codes (migration 0002). register() sends the right one unless a test sets joinCode.
+const DEMO_CODES: Record<string, string> = {
+  "Kundanvi Jewels (demo)": "KUNDANVI-DEMO",
+  "Lender A — Co-op Bank (demo)": "LENDER-A-DEMO",
+  "Lender B — NBFC (demo)": "LENDER-B-DEMO",
+};
+
+async function register(input: Partial<{ name: string; role: string; orgName: string; orgKind: string; branch: string; devicePubKey: string; joinCode: string }>) {
+  const orgName = input.orgName ?? "Kundanvi Jewels (demo)";
   return callJson(operatorsRoute.POST, {
-    body: { name: "Asha", role: "jeweller", orgName: "Kundanvi Jewels (demo)", orgKind: "jeweller", devicePubKey: generateDeviceKey().publicKey, ...input },
+    body: { name: "Asha", role: "jeweller", orgName, orgKind: "jeweller", devicePubKey: generateDeviceKey().publicKey, joinCode: DEMO_CODES[orgName], ...input },
   });
 }
 
@@ -82,6 +90,46 @@ describe("API flow", () => {
     expect((await register({ orgName: "Lender A — Co-op Bank (demo)", orgKind: "jeweller" })).status).toBe(409);
     expect((await register({ devicePubKey: "nothex" })).status).toBe(400);
     expect((await callJson(operatorsRoute.POST, { raw: "{not json", headers: { "content-type": "application/json" } })).status).toBe(400);
+  });
+
+  it("POST /api/operators: joining an org that has a join code needs the code", async () => {
+    const lenderA = { role: "risk", orgName: "Lender A — Co-op Bank (demo)", orgKind: "lender" };
+    const missing = await register({ ...lenderA, joinCode: undefined });
+    expect([missing.status, missing.body.error]).toEqual([403, "join_code_required"]);
+    const blank = await register({ ...lenderA, joinCode: "   " });
+    expect([blank.status, blank.body.error]).toEqual([403, "join_code_required"]);
+    const wrong = await register({ ...lenderA, joinCode: "LENDER-B-DEMO" });
+    expect([wrong.status, wrong.body.error]).toEqual([403, "join_code_wrong"]);
+    expect((await register({ ...lenderA, joinCode: 42 as unknown as string })).status).toBe(400);
+    expect((await register({ ...lenderA, joinCode: "X".repeat(65) })).status).toBe(400);
+
+    const right = await register({ ...lenderA, joinCode: "  lender-a-demo " }); // trimmed, case-insensitive
+    expect(right.status).toBe(201);
+    expect(right.body.operator).toMatchObject({ orgId: "org_demo_lender_a", role: "risk" });
+    expect(right.body.joinCode).toBeUndefined(); // only the org's creator ever sees its code
+  });
+
+  it("POST /api/operators: a new org gets a join code, returned once, that then admits colleagues", async () => {
+    const first = await register({ orgName: "Ganga Gold House", joinCode: undefined });
+    expect(first.status).toBe(201);
+    const code: string = first.body.joinCode;
+    expect(code).toMatch(/^[A-HJ-NP-Z2-9]{4}-[A-HJ-NP-Z2-9]{4}$/);
+
+    const other = await register({ orgName: "Sagar Jewels", joinCode: undefined });
+    expect(other.body.joinCode).not.toBe(code);
+
+    expect((await register({ orgName: "Ganga Gold House", joinCode: undefined })).body.error).toBe("join_code_required");
+    expect((await register({ orgName: "Ganga Gold House", joinCode: other.body.joinCode })).body.error).toBe("join_code_wrong");
+    const colleague = await register({ name: "Kiran", orgName: "Ganga Gold House", joinCode: code.toLowerCase() });
+    expect(colleague.status).toBe(201);
+    expect(colleague.body.operator.orgId).toBe(first.body.operator.orgId);
+    expect(colleague.body.joinCode).toBeUndefined();
+
+    // An org made before join codes existed (null hash) stays open.
+    const { getDb } = await import("@/db");
+    const { orgs } = await import("@/db/schema");
+    await (await getDb()).insert(orgs).values({ id: "org_legacy_open", name: "Old Open Shop", kind: "jeweller" });
+    expect((await register({ orgName: "Old Open Shop", joinCode: undefined })).status).toBe(201);
   });
 
   it("GET /api/orgs lists org names and kinds for the onboarding picker, nothing else", async () => {
