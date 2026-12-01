@@ -29,4 +29,7 @@ services:
       # Credits cap (120 credits total). Never set LYZR_MOCK here.
       - key: LYZR_MAX_CALLS_PER_DAY
         value: "100"
+      # Base URL printed in the seed's sample record links (Render logs).
+      - key: SEED_BASE_URL
+        value: https://kasauti-q2m5.onrender.com
 
