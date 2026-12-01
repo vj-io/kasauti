@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
-import type { SignedRecord } from "@/lib/types";
-import { checkVersions, parseRecordLink } from "./verify";
+import { samplePayload } from "@/lib/records/test-fixtures";
+import type { RecordPayload, SignedRecord } from "@/lib/types";
+import { checkVersions, parseRecordLink, versionChanges } from "./verify";
 
 function rec(version: number, hash: string, prevHash: string | null, extra: Partial<SignedRecord> = {}): SignedRecord {
   return {
@@ -90,5 +91,27 @@ describe("parseRecordLink", () => {
     expect(parseRecordLink("")).toBeNull();
     expect(parseRecordLink("https://x.in/other/abc")).toBeNull();
     expect(parseRecordLink("has spaces in it")).toBeNull();
+  });
+});
+
+describe("versionChanges: what a correction changed", () => {
+  const v1 = samplePayload();
+  it("lists karat, weights, verdict, HUID and a dropped valuation slip; nothing when only the note changed", () => {
+    const v2 = samplePayload({
+      version: 2,
+      declaration: { ...v1.declaration, karat: 18 },
+      measurement: { ...v1.measurement, weightAir: { ...v1.measurement.weightAir, value: 12.3 } },
+      verdict: { ...v1.verdict, outcome: "plated" },
+      huid: { value: "AB12CD", provenance: "typed" },
+      note: "Customer declared 18K",
+    });
+    expect(versionChanges({ ...v1, valuation: {} as RecordPayload["valuation"] }, v2)).toEqual([
+      { field: "karat", from: 22, to: 18 },
+      { field: "weightAir", from: 12.34, to: 12.3 },
+      { field: "outcome", from: "consistent", to: "plated" },
+      { field: "huid", from: null, to: "AB12CD" },
+      { field: "valuation", from: true, to: false },
+    ]);
+    expect(versionChanges(v1, { ...v1, version: 2, note: "typo" })).toEqual([]);
   });
 });

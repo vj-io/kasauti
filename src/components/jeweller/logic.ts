@@ -1,6 +1,6 @@
 // Pure helpers for the test flow. No browser APIs here, so vitest covers them.
 import type { Draft, LocalOperator, ScaleEntry } from "@/lib/offline/types";
-import type { Declaration, Measurement, PhotoKind, Reading, RecordPayload, Valuation, Verdict } from "@/lib/types";
+import type { Declaration, Karat, Measurement, PhotoKind, Reading, RecordPayload, SignedRecord, Valuation, Verdict } from "@/lib/types";
 import { valuate } from "@/lib/valuation";
 import { decide } from "@/lib/verdict/fuse";
 
@@ -29,6 +29,10 @@ export function safeValuation(
   return guard(() => ({ valuation: valuate(rate, netWeightG, { low: Math.min(karatRange.low, high), high }, deductions) }));
 }
 
+/** A test in progress plus the optional hallmark HUID. ponytail: kept beside Draft (src/lib/offline/types.ts
+ *  is not this module's); IndexedDB stores the whole object, so the field persists. */
+export type TestDraft = Draft & { huid?: RecordPayload["huid"] };
+
 export const STEPS = ["consent", "photos", "air", "water", "probe", "declare", "verdict", "value", "issue"] as const;
 export type StepName = (typeof STEPS)[number];
 
@@ -47,6 +51,18 @@ export function parseNumber(s: string, max = Infinity): number | null {
   if (!/^\d+(\.\d+)?$/.test(t)) return null;
   const n = Number(t);
   return n > 0 && n <= max ? n : null;
+}
+
+/** A BIS HUID: exactly 6 of A-Z 0-9 once spaces are dropped and letters upper-cased; else null. */
+export function normaliseHuid(s: string): string | null {
+  const v = s.replace(/\s+/g, "").toUpperCase();
+  return /^[A-Z0-9]{6}$/.test(v) ? v : null;
+}
+
+/** Same rule as a scale reading: the reader's HUID accepted → "read"; typed the same → "read+typed"; else "typed". */
+export function huidProvenance(read: string | undefined, typed: string | undefined): { value: string; provenance: "read" | "typed" | "read+typed" } | null {
+  if (typed === undefined) return read === undefined ? null : { value: read, provenance: "read" };
+  return { value: typed, provenance: read === typed ? "read+typed" : "typed" };
 }
 
 export function buildMeasurement(d: Draft, scaleResolutionG: number): Measurement | null {
@@ -108,7 +124,7 @@ export function isSimulated(m: Measurement): boolean {
 }
 
 export function assemblePayload(a: {
-  draft: Draft;
+  draft: TestDraft;
   operator: LocalOperator;
   scaleResolutionG: number;
   recordId: string;
@@ -137,6 +153,61 @@ export function assemblePayload(a: {
     ...(a.fingerprint ? { fingerprint: a.fingerprint } : {}),
     photos: a.photos,
     consent: { at: c.at, method: c.method, locale: c.locale, registry: c.registry },
+    ...(d.huid ? { huid: huidWithPhoto(d.huid, a.photos) } : {}),
+  };
+}
+
+/** The reader saw the close-up, so a read HUID points at the issued (encrypted) close-up photo. */
+function huidWithPhoto(h: NonNullable<RecordPayload["huid"]>, photos: RecordPayload["photos"]): NonNullable<RecordPayload["huid"]> {
+  const photoId = h.provenance === "typed" ? undefined : photos.find((p) => p.kind === "closeup")?.id;
+  return { value: h.value, provenance: h.provenance, ...(photoId ? { photoId } : {}) };
+}
+
+export interface Correction {
+  /** Why: shown on the record as this version's note. */
+  reason: string;
+  /** Customer declared a different karat. */
+  karat?: Karat;
+  /** Weighed again: both weights, typed (water weight without air weight would mix two weighings). */
+  reweigh?: { airG: number; waterG: number };
+}
+
+/** A demo record keeps its DEMO SAMPLE label through corrections. */
+const correctionNote = (prev: string | undefined, reason: string) => (prev?.startsWith("DEMO SAMPLE") ? `DEMO SAMPLE · ${reason}` : reason);
+
+/**
+ * PRD P0-6: a correction is version n+1, chained to version n by prevHash and signed on this phone; nothing is
+ * edited in place. Photos, fingerprint, consent and HUID carry over. A new karat or weight re-runs the engine
+ * (a verdict is never edited by hand) and drops the valuation slip, which was priced on the old numbers.
+ */
+export function buildCorrection(prev: SignedRecord, c: Correction, operatorName: string, now: string): { payload: RecordPayload } | { error: string } {
+  const reason = c.reason.trim();
+  if (!reason || reason.length > 300) return { error: "reason" };
+  const p = prev.payload;
+  const declaration: Declaration = { ...p.declaration, ...(c.karat !== undefined && { karat: c.karat }) };
+  const typed = (value: number): Reading => ({ value, unit: "g", provenance: "typed", at: now });
+  const measurement: Measurement = c.reweigh ? { ...p.measurement, weightAir: typed(c.reweigh.airG), weightWater: typed(c.reweigh.waterG) } : p.measurement;
+  const changed = !!c.reweigh || declaration.karat !== p.declaration.karat;
+  let verdict = p.verdict;
+  if (changed) {
+    const r = decideSafely(measurement, declaration);
+    if ("error" in r) return r;
+    verdict = r.verdict;
+  }
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars -- dropped on purpose when the numbers change
+  const { valuation, ...rest } = p;
+  return {
+    payload: {
+      ...(changed ? rest : p),
+      version: p.version + 1,
+      prevHash: prev.payloadHash,
+      createdAt: now,
+      shop: { ...p.shop, operatorName },
+      declaration,
+      measurement,
+      verdict,
+      note: correctionNote(p.note, reason),
+    },
   };
 }
 
