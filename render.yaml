@@ -1,4 +1,5 @@
-# Render Blueprint (https://render.com/docs/blueprint-spec): one Node web service + one Postgres.
+# Render Blueprint (https://render.com/docs/blueprint-spec): one Node web service. Postgres is hosted
+# elsewhere (Neon free tier: no expiry); paste its connection string as DATABASE_URL.
 # Secrets marked sync: false are asked for once in the Dashboard when the Blueprint is first applied.
 services:
   - type: web
@@ -16,10 +17,9 @@ services:
     envVars:
       - key: NODE_VERSION
         value: "22"
+      # Neon "direct" (unpooled) connection string, sslmode=require
       - key: DATABASE_URL
-        fromDatabase:
-          name: kasauti-db
-          property: connectionString
+        sync: false
       # hex 32-byte ed25519 seed; make one with `pnpm tsx scripts/gen-signing-key.ts`
       - key: KASAUTI_SIGNING_KEY
         sync: false
@@ -29,10 +29,3 @@ services:
       - key: LYZR_MAX_CALLS_PER_DAY
         value: "100"
 
-databases:
-  - name: kasauti-db
-    plan: free
-    region: singapore
-    databaseName: kasauti
-    user: kasauti
-    ipAllowList: [] # internal connections only

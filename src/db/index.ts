@@ -16,7 +16,12 @@ async function open(): Promise<Db> {
     const { default: postgres } = await import("postgres");
     const { drizzle } = await import("drizzle-orm/postgres-js");
     const { migrate } = await import("drizzle-orm/postgres-js/migrator");
-    const db = drizzle({ client: postgres(url, { max: 5, onnotice: () => {} }), schema });
+    // Hosted Postgres (Neon and others) hands out URLs with libpq-only parameters such as
+    // channel_binding that postgres-js would forward to the server as settings; drop them.
+    // prepare: false keeps it working behind a transaction-mode pooler too.
+    const u = new URL(url);
+    u.searchParams.delete("channel_binding");
+    const db = drizzle({ client: postgres(u.toString(), { max: 5, prepare: false, onnotice: () => {} }), schema });
     await migrate(db, { migrationsFolder });
     return db as unknown as Db;
   }
