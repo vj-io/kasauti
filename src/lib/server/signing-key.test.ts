@@ -13,8 +13,19 @@ describe("loadServerKey", () => {
     expect(k).toEqual({ privateKey: seed, publicKey: publicKeyFromPrivate(seed) });
   });
 
-  it("rejects a key that is not 64 hex characters", () => {
+  it("rejects a key that is neither 64 hex characters nor a 32+ character secret", () => {
     expect(() => loadServerKey({ KASAUTI_SIGNING_KEY: "abc" }, "/nonexistent")).toThrow(/64 hex/);
+  });
+
+  it("derives a stable key from a generated secret (Render generateValue)", () => {
+    const secret = "q2VbN0m8T5x1kL7pR3sZ9wY4hJ6cF2aD+gE8uI0oP1Q="; // base64 of 32 random bytes, Render's shape
+    const a = loadServerKey({ KASAUTI_SIGNING_KEY: secret, NODE_ENV: "production" }, "/nonexistent");
+    const b = loadServerKey({ KASAUTI_SIGNING_KEY: secret, NODE_ENV: "production" }, "/nonexistent");
+    expect(a).toEqual(b);
+    expect(a.privateKey).toMatch(/^[0-9a-f]{64}$/);
+    expect(a.publicKey).toBe(publicKeyFromPrivate(a.privateKey));
+    const other = loadServerKey({ KASAUTI_SIGNING_KEY: secret.replace("q", "r"), NODE_ENV: "production" }, "/nonexistent");
+    expect(other.privateKey).not.toBe(a.privateKey);
   });
 
   it("refuses to sign in production without a key", () => {

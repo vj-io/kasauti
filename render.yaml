@@ -20,9 +20,10 @@ services:
       # Neon "direct" (unpooled) connection string, sslmode=require
       - key: DATABASE_URL
         sync: false
-      # hex 32-byte ed25519 seed; make one with `pnpm tsx scripts/gen-signing-key.ts`
+      # Render generates a random secret once; the server hashes it into the ed25519 seed.
+      # Never change it after records exist: old countersignatures would stop verifying.
       - key: KASAUTI_SIGNING_KEY
-        sync: false
+        generateValue: true
       - key: LYZR_API_KEY
         sync: false
       # Credits cap (120 credits total). Never set LYZR_MOCK here.
