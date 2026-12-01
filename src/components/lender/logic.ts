@@ -20,6 +20,8 @@ export interface CandidateMatch {
   orgName: string;
   /** A jeweller's test record is not a pledge; only a lender's record raises a flag. */
   orgKind: "jeweller" | "lender";
+  /** "pledge": another lender registered this piece at pledge (no full test record needed). */
+  source?: "record" | "pledge";
   createdAt: string;
   match: MatchResult;
 }

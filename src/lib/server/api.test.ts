@@ -214,7 +214,7 @@ describe("API flow", () => {
     const hit = await find({ weightG: 12.4, pieceType: "bangle" }); // 0.06 g off, window 0.062 g
     expect(hit.status).toBe(200);
     expect(hit.body).toEqual([
-      { recordId: "rec_flow_0001", version: 2, orgName: "Kundanvi Jewels (demo)", orgKind: "jeweller", createdAt: v1.payload.createdAt, fingerprint: v1.payload.fingerprint },
+      { source: "record", recordId: "rec_flow_0001", version: 2, orgName: "Kundanvi Jewels (demo)", orgKind: "jeweller", createdAt: v1.payload.createdAt, fingerprint: v1.payload.fingerprint },
     ]);
     expect((await find({ weightG: 12.41, pieceType: "bangle" })).body).toEqual([]); // 0.07 g off, window 0.062 g
     expect((await find({ weightG: 12.34, pieceType: "chain" })).body).toEqual([]);
