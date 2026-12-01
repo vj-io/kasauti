@@ -1,5 +1,6 @@
 // Shapes persisted on the phone (IndexedDB). Server shapes come from src/lib/types.ts.
 import type {
+  CheckEvent,
   Declaration,
   Locale,
   Operator,
@@ -56,10 +57,11 @@ export interface LocalPhoto {
 }
 
 export interface OutboxItem {
-  key: string; // "record:<id>:<version>" | "photo:<id>"
-  kind: "record" | "photo";
-  ref: string; // recordId (record) or photo id (photo)
-  recordId?: string; // photos: the record they belong to
+  key: string; // "record:<id>:<version>" | "photo:<id>" | "event:<id>"
+  kind: "record" | "photo" | "event";
+  ref: string; // recordId (record), photo id (photo) or event id (event)
+  recordId?: string; // photos and events: the record they belong to
+  event?: CheckEvent; // events: the body for POST /api/events
   seq: number;
   tries: number;
   error?: string;

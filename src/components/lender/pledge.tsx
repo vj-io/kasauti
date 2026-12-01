@@ -6,13 +6,13 @@ import { num } from "@/lib/i18n";
 import type { CheckEvent, Fingerprint, Locale, MatchResult, RecordPayload } from "@/lib/types";
 import { Chip, closeupOf, fmtDate, PhotoFigure, ReadingsTable, SealPanel, shortId, VerdictBlock } from "@/components/record/parts";
 import { usePhotos, useRecord } from "@/components/record/use-record";
-import { api, CloseupCapture, errText, LenderPage, Notice, RecordPicker, rememberKey, useStepFocus, type Capture, type Session } from "./common";
+import { api, CloseupCapture, errText, LenderPage, logCheck, Notice, RecordPicker, rememberKey, useStepFocus, type Capture, type Session } from "./common";
 import { fingerprintClient, t } from "./deps";
 import { pledgeOutcome, type CandidateMatch, type PledgeOutcome } from "./logic";
 
 type Pick = { id: string; key?: string };
 type Candidate = { recordId: string; version: number; orgName: string; createdAt: string; fingerprint: Fingerprint };
-type Result = { outcome: PledgeOutcome; self: MatchResult | null; compared: number; logged: true | string };
+type Result = { outcome: PledgeOutcome; self: MatchResult | null; compared: number; logged: true | "queued" | string };
 
 export function Pledge() {
   return <LenderPage>{(s, locale) => <PledgeFlow session={s} locale={locale} />}</LenderPage>;
@@ -90,10 +90,7 @@ function PledgeRecord({ pick, session, locale, onRestart }: { pick: Pick; sessio
         },
         createdAt: new Date().toISOString(),
       };
-      const logged = await api("/api/events", session.token, event).then(
-        () => true as const,
-        (e) => errText(e),
-      );
+      const logged = await logCheck(event);
       setResult({ outcome, self, compared: matched.length, logged });
     } catch (e) {
       setError(t(locale, "lender.error.check", { error: errText(e) }));
@@ -262,6 +259,8 @@ function PledgeResultView({
                 <Chip tone="neutral" glyph="✓">
                   {L("logged")}
                 </Chip>
+              ) : result.logged === "queued" ? (
+                <span className="font-semibold">{L("queued")}</span>
               ) : (
                 <span className="font-semibold">{L("logFailed", { error: result.logged })}</span>
               )}

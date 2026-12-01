@@ -44,7 +44,6 @@ export function useRecord(id: string | null) {
 
 export type PhotoState = { status: "ok"; url: string } | { status: "mismatch" } | { status: "failed" };
 
-const b64url = (s: string) => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
 const hex = (b: ArrayBuffer) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, "0")).join("");
 
 /**
@@ -71,7 +70,7 @@ export function usePhotos(payload: RecordPayload | null, key: string | null) {
           if (!res.ok || !iv || !cryptoKey) throw new Error("unavailable");
           if (hex(await crypto.subtle.digest("SHA-256", ciphertext)) !== p.sha256) s = { status: "mismatch" };
           else {
-            const plain = await decryptPhoto(cryptoKey, { iv: b64url(iv), ciphertext });
+            const plain = await decryptPhoto(cryptoKey, { iv, ciphertext });
             const url = URL.createObjectURL(new Blob([plain as BlobPart], { type: "image/jpeg" }));
             urls.push(url);
             s = { status: "ok", url };

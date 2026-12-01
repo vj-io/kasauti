@@ -5,7 +5,7 @@ import type { CSSProperties, ReactNode } from "react";
 import { Card, Medallion, OUTCOME_STYLE, ProvenanceBadge } from "@/components/ui";
 import { num } from "@/lib/i18n";
 import type { Locale, Outcome, PhotoKind, Provenance, RecordPayload, Reading } from "@/lib/types";
-import { t } from "@/components/lender/deps";
+import { reasonText, t } from "@/components/lender/deps";
 import type { PhotoState } from "./use-record";
 import type { CheckedVersion, Seal } from "./verify";
 
@@ -104,7 +104,7 @@ export function VerdictBlock({ payload, locale, untrusted }: { payload: RecordPa
                 <span aria-hidden className="text-ink-2">
                   —
                 </span>
-                <span>{t(locale, `reason.${r.code}`, r.params)}</span>
+                <span>{reasonText(locale, r)}</span>
               </li>
             ))}
           </ul>
@@ -144,9 +144,22 @@ export function ReadingsTable({ payload, locale }: { payload: RecordPayload; loc
   const m = payload.measurement;
   const v = payload.verdict;
   const L = (k: string) => t(locale, `lender.rec.${k}`);
+  // Abstain: the probability of "abstain" means nothing; show what the engine weighed instead.
+  const u = v.outcome === "abstain" ? v.reasons.find((r) => r.code === "uncertainty_wide")?.params : undefined;
+  const pct = (x: unknown) => Math.round(Number(x) * 100);
+  const simulated = [m.weightAir, m.weightWater, m.waterTempC].some((r) => r.provenance === "simulated") || m.probe?.provenance === "simulated";
   return (
     <Card>
       <SectionTitle>{L("readings")}</SectionTitle>
+      {simulated && (
+        <p className="mb-3 rounded-sm border-2 border-ink bg-sand p-2">
+          <span className="mr-2 font-bold tracking-[0.08em]">
+            <span aria-hidden>◇ </span>
+            {t(locale, "j.simulated")}
+          </span>
+          {t(locale, "j.verdict.simulatedNote")}
+        </p>
+      )}
       <dl>
           <Row label={L("weightAir")} at={m.weightAir.at} value={reading(m.weightAir, 2, "g")} p={m.weightAir.provenance} locale={locale} />
           <Row label={L("weightWater")} at={m.weightWater.at} value={reading(m.weightWater, 2, "g")} p={m.weightWater.provenance} locale={locale} />
@@ -160,11 +173,24 @@ export function ReadingsTable({ payload, locale }: { payload: RecordPayload; loc
           />
           <Row
             label={L("karatRange")}
-            value={v.karatRange ? `${range(num(v.karatRange.low, 1), num(v.karatRange.high, 1))}${NB}K` : L("karatNone")}
+            value={v.outcome === "hollow" ? L("karatHollow") : v.karatRange ? `${range(num(v.karatRange.low, 1), num(v.karatRange.high, 1))}${NB}K` : L("karatNone")}
             p="computed"
             locale={locale}
           />
-          <Row label={L("probability")} value={`${Math.round(v.confidence * 100)} %`} p="computed" locale={locale} />
+          {v.outcome !== "abstain" && <Row label={L("probability")} value={`${Math.round(v.confidence * 100)} %`} p="computed" locale={locale} />}
+          {u && (
+            <Row
+              label={L("likely")}
+              value={t(locale, "lender.rec.likelyValue", {
+                lead: t(locale, `outcome.${u.leadingOutcome}`),
+                leadPct: pct(u.leadingProbability),
+                next: t(locale, `outcome.${u.runnerUpOutcome}`),
+                nextPct: pct(u.runnerUpProbability),
+              })}
+              p="computed"
+              locale={locale}
+            />
+          )}
           {m.probe && (
             <>
               <Row label={L("probeSurface")} value={num(m.probe.surfaceIndex, 2)} p={m.probe.provenance} locale={locale} />

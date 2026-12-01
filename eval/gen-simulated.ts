@@ -6,6 +6,7 @@
 // not evidence of accuracy on real pieces.
 import { writeFileSync } from "node:fs";
 import { waterDensity } from "../src/lib/physics/density";
+import { PROFILE_VALUES } from "../src/lib/probe/simulated";
 import { COLUMNS } from "./metrics";
 
 export const SEED = 20261201;
@@ -93,7 +94,7 @@ export function generate(seed = SEED): string {
         case "imit_brass": rho = u(8.4, 8.7); truth = "imitation"; probe = [0.28, 0.28, 0]; break;
         case "imit_copper": rho = u(8.8, 8.9); truth = "imitation"; probe = [0.92, 0.95, 0]; break;
         case "imit_zinc": rho = u(6.6, 7.0); truth = "imitation"; probe = [0.27, 0.27, 0]; break;
-        case "hollow22": rho = u(17.7, 17.9) * (1 - u(0.15, 0.4)); truth = "hollow"; hollowPossible = i % 2; probe = [0.22, 0.08, 0]; break;
+        case "hollow22": rho = u(17.7, 17.9) * (1 - u(0.15, 0.4)); truth = "hollow"; hollowPossible = i % 2; probe = [0.22, PROFILE_VALUES.hollow22.depth, 0]; break; // the app's simulator: thin wall, depth 0.04
         case "stone": {
           const metal = r() < 0.5 ? u(17.7, 17.9) : u(15.2, 15.9);
           karat = metal > 17 ? 22 : 18;

@@ -88,8 +88,9 @@ export function toCase(row: Row): Case | Excluded {
   const measurement: Measurement = {
     weightAir: { value: wa, unit: "g", provenance: "typed", at: AT },
     weightWater: { value: ww, unit: "g", provenance: "typed", at: AT },
-    waterTempC: temp === undefined
-      ? { value: ASSUMED_WATER_TEMP_C, unit: "degC", provenance: "assumed", at: AT }
+    // Optional temp_assumed column (docs/DATA-CAPTURE.md): 1 = a room temperature was written, not measured.
+    waterTempC: temp === undefined || bool(f.temp_assumed ?? "") === true
+      ? { value: temp ?? ASSUMED_WATER_TEMP_C, unit: "degC", provenance: "assumed", at: AT }
       : { value: temp, unit: "degC", provenance: "measured", at: AT },
     scaleResolutionG: SCALE_RESOLUTION_G,
   };

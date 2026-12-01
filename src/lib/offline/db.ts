@@ -1,5 +1,7 @@
 // IndexedDB on the phone: tests in progress, records, photos, outbox, device key, operator.
 import { openDB, type DBSchema, type IDBPDatabase } from "idb";
+import { signRecord, type DeviceKey } from "@/lib/records/sign";
+import type { CheckEvent } from "@/lib/types";
 import { runSync, type SyncReport, type SyncStore } from "./sync";
 import type { Draft, LocalOperator, LocalPhoto, LocalRecord, OutboxItem } from "./types";
 
@@ -69,8 +71,10 @@ export const deletePhoto = async (id: string) => (await db()).delete("photos", i
 let seqN = 0;
 const nextSeq = () => Date.now() * 1000 + (seqN++ % 1000);
 
-/** Saves an issued record and its encrypted photos, and queues them, in one transaction. */
-export async function saveIssued(rec: LocalRecord, photos: LocalPhoto[], rawPhotoIds: string[]) {
+const eventItem = (e: CheckEvent): OutboxItem => ({ key: `event:${e.id}`, kind: "event", ref: e.id, recordId: e.recordId, event: e, seq: nextSeq(), tries: 0 });
+
+/** Saves an issued record, its encrypted photos and its "test" check event, and queues them, in one transaction. */
+export async function saveIssued(rec: LocalRecord, photos: LocalPhoto[], rawPhotoIds: string[], event?: CheckEvent) {
   const d = await db();
   const tx = d.transaction(["records", "photos", "outbox"], "readwrite");
   await tx.objectStore("records").put(rec);
@@ -79,9 +83,21 @@ export async function saveIssued(rec: LocalRecord, photos: LocalPhoto[], rawPhot
     await tx.objectStore("photos").put(p);
     await tx.objectStore("outbox").put({ key: `photo:${p.id}`, kind: "photo", ref: p.id, recordId: rec.recordId, seq: nextSeq(), tries: 0 });
   }
+  if (event) await tx.objectStore("outbox").put(eventItem(event));
   for (const id of rawPhotoIds) await tx.objectStore("photos").delete(id);
   await tx.done;
   changed();
+}
+
+/** Queues a check event (pledge, release) and tries to send it now. "queued": kept on this phone until online. */
+export async function logEvent(e: CheckEvent): Promise<"sent" | "queued"> {
+  const item = eventItem(e);
+  await (await db()).put("outbox", item);
+  changed();
+  const queued = async () => !!(await (await db()).get("outbox", item.key));
+  // Twice: a sync already in flight may have read the outbox before this item was added.
+  for (let i = 0; i < 2 && navigator.onLine && (await queued()); i++) await syncNow().catch(() => {});
+  return (await queued()) ? "queued" : "sent";
 }
 
 export async function listRecords(): Promise<LocalRecord[]> {
@@ -117,6 +133,11 @@ export const idbSyncStore: SyncStore = {
   putRecord: async (r) => void (await (await db()).put("records", r)),
   photo: getPhoto,
   putPhoto,
+  sign: async (payload) => {
+    const key = (await getDeviceKey()) as DeviceKey | undefined;
+    if (!key) throw new Error("no device key on this phone");
+    return signRecord(payload, key.privateKey);
+  },
 };
 
 let running: Promise<SyncReport> | null = null;

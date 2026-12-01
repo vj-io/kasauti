@@ -3,24 +3,13 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Card } from "@/components/ui";
 import { num } from "@/lib/i18n";
+import type { Dashboard as DashboardData, DashboardBranch as BranchRow } from "@/lib/server/dashboard";
 import type { CheckEvent, Locale, Outcome } from "@/lib/types";
 import { Chip, fmtShort, OutcomeChip, shortId, type Tone } from "@/components/record/parts";
 import { api, errText, LenderPage, Notice, PageTitle, type Session } from "./common";
 import { t } from "./deps";
 
-/** Assumed GET /api/dashboard shape (W3 owns it): per-branch aggregates + the last 20 events. */
-export interface BranchRow {
-  branch: string;
-  tests: number;
-  outcomes: Partial<Record<Outcome, number>>;
-  abstentions: number;
-  pledgeFlags: number;
-  releaseFailures: number;
-}
-export interface DashboardData {
-  branches: BranchRow[];
-  events: CheckEvent[];
-}
+export type { DashboardData };
 type Brief = { brief: string; flags?: string[]; source?: "lyzr" | "template" };
 
 const OUTCOME_COLS: Outcome[] = ["consistent", "plated", "hollow", "not_gold"];
@@ -34,7 +23,7 @@ function DashboardBody({ session, locale }: { session: Session; locale: Locale }
   const [attempt, setAttempt] = useState(0);
   useEffect(() => {
     api<DashboardData>("/api/dashboard", session.token).then(
-      (d) => setData({ branches: d.branches ?? [], events: d.events ?? [] }),
+      (d) => setData(d),
       (e) => setData(errText(e)),
     );
   }, [session.token, attempt]);
@@ -63,7 +52,7 @@ function DashboardBody({ session, locale }: { session: Session; locale: Locale }
         <>
           <BranchTable rows={data.branches} locale={locale} />
           <div className="grid gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
-            <EventsTable events={data.events} locale={locale} />
+            <EventsTable events={data.recent} locale={locale} />
             <RiskBrief rows={data.branches} session={session} locale={locale} />
           </div>
         </>
@@ -87,16 +76,19 @@ function Count({ n, tone, glyph }: { n: number; tone?: Tone; glyph?: string }) {
 
 function BranchTable({ rows, locale }: { rows: BranchRow[]; locale: Locale }) {
   const L = (k: string) => t(locale, `lender.dash.${k}`);
+  const zero = { consistent: 0, plated: 0, hollow: 0, not_gold: 0, abstain: 0 };
   const total: BranchRow = rows.reduce<BranchRow>(
     (a, r) => ({
       branch: L("total"),
       tests: a.tests + r.tests,
-      outcomes: Object.fromEntries(OUTCOME_COLS.map((o) => [o, (a.outcomes[o] ?? 0) + (r.outcomes?.[o] ?? 0)])),
+      outcomes: Object.fromEntries(Object.keys(zero).map((o) => [o, a.outcomes[o as Outcome] + r.outcomes[o as Outcome]])) as BranchRow["outcomes"],
       abstentions: a.abstentions + r.abstentions,
+      pledges: a.pledges + r.pledges,
       pledgeFlags: a.pledgeFlags + r.pledgeFlags,
+      releases: a.releases + r.releases,
       releaseFailures: a.releaseFailures + r.releaseFailures,
     }),
-    { branch: L("total"), tests: 0, outcomes: {}, abstentions: 0, pledgeFlags: 0, releaseFailures: 0 },
+    { branch: L("total"), tests: 0, outcomes: zero, abstentions: 0, pledges: 0, pledgeFlags: 0, releases: 0, releaseFailures: 0 },
   );
   const head = [L("col.tests"), ...OUTCOME_COLS.map((o) => t(locale, `lender.outcome.short.${o}`)), L("col.abstain"), L("col.flags"), L("col.releaseFail")];
   const line = (r: BranchRow, foot = false) => {
@@ -108,9 +100,9 @@ function BranchTable({ rows, locale }: { rows: BranchRow[]; locale: Locale }) {
       <Count key="r" n={r.releaseFailures} tone="not_gold" glyph="✕" />,
     ];
     return (
-      <tr key={r.branch} className={`border-t-[1.5px] border-ink/15 max-md:grid max-md:grid-cols-2 max-md:gap-x-6 max-md:py-2 ${foot ? "border-t-[2.5px] border-ink font-bold" : ""}`}>
+      <tr key={foot ? "_total" : (r.branch ?? "_none")} className={`border-t-[1.5px] border-ink/15 max-md:grid max-md:grid-cols-2 max-md:gap-x-6 max-md:py-2 ${foot ? "border-t-[2.5px] border-ink font-bold" : ""}`}>
         <th scope="row" className="py-2 pr-3 text-left font-semibold max-md:col-span-2 max-md:text-lg">
-          {r.branch}
+          {r.branch ?? L("branchNone")}
         </th>
         {cells.map((c, i) => (
           <td key={i} data-label={head[i]} className={`tnum py-2 text-right md:px-2 ${cellLabel} ${i >= cells.length - 2 ? "max-md:col-span-2" : ""}`}>
@@ -228,7 +220,7 @@ function RiskBrief({ rows, session, locale }: { rows: BranchRow[]; session: Sess
   async function write() {
     setBusy(true);
     try {
-      setBrief(await api<Brief>("/api/ai/risk-brief", session.token, { aggregates: { org: session.operator.orgName, branches: rows } }));
+      setBrief(await api<Brief>("/api/ai/risk-brief", session.token, { aggregates: { org: session.operator.orgName, branches: rows }, locale }));
     } catch (e) {
       setBrief(errText(e));
     }

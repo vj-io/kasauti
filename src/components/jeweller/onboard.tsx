@@ -3,12 +3,13 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AppShell } from "@/components/app-shell";
 import { Actions, Choice, Field, Note } from "@/components/jeweller/bits";
-import { newDeviceKey, t } from "@/components/jeweller/deps";
+import { fingerprintClient, newDeviceKey, t } from "@/components/jeweller/deps";
 import { useLocale } from "@/lib/locale-context";
 import { getOperator, saveDeviceKey, saveOperator, syncNow, type LocalOperator } from "@/lib/offline/db";
 import type { Role } from "@/lib/types";
 
 const ROLES: Role[] = ["jeweller", "appraiser", "risk"];
+type Org = { id: string; name: string; kind: "jeweller" | "lender" };
 
 export function Onboard() {
   const { locale } = useLocale();
@@ -20,6 +21,17 @@ export function Onboard() {
   const [branch, setBranch] = useState("");
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState<"registered" | "queued" | null>(null);
+  const [orgs, setOrgs] = useState<Org[]>([]);
+
+  useEffect(() => {
+    // Setting up the phone is the one visit sure to be online: fetch the fingerprint engine now
+    // (the service worker keeps it), so the first test can run with no network.
+    fingerprintClient.warmUp().catch(() => {});
+    fetch("/api/orgs", { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j: { orgs?: Org[] } | null) => setOrgs(j?.orgs ?? []))
+      .catch(() => {}); // offline: typing the name still works
+  }, []);
 
   useEffect(() => {
     getOperator().then((op) => {
@@ -33,6 +45,7 @@ export function Onboard() {
   }, []);
 
   const lender = role !== "jeweller";
+  const choices = orgs.filter((o) => o.kind === (lender ? "lender" : "jeweller"));
   const ready = name.trim() && orgName.trim();
 
   async function save() {
@@ -117,6 +130,19 @@ export function Onboard() {
             ))}
           </div>
         </fieldset>
+        {choices.length > 0 && (
+          <fieldset>
+            <legend className="mb-2 font-semibold">{t(locale, "j.onboard.pickOrg")}</legend>
+            <div className="grid gap-2">
+              {choices.map((o) => (
+                <Choice key={o.id} on={orgName === o.name} onClick={() => setOrgName(o.name)} className="!items-start text-left [overflow-wrap:anywhere]">
+                  {o.name}
+                </Choice>
+              ))}
+            </div>
+            <p className="mt-2 text-ink-2">{t(locale, "j.onboard.orNew")}</p>
+          </fieldset>
+        )}
         <Field
           label={t(locale, lender ? "j.onboard.lenderOrg" : "j.onboard.shop")}
           value={orgName}

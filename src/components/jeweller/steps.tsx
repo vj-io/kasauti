@@ -4,13 +4,13 @@ import { useEffect, useState, type ReactNode } from "react";
 import { AppShell } from "@/components/app-shell";
 import { Actions, Choice, Field, Kicker, Note } from "@/components/jeweller/bits";
 import { Camera } from "@/components/jeweller/camera";
-import { connectBleProbe, decide, PROBE_PROFILES, simulatedProbe, speak, t, type ProbeProfile } from "@/components/jeweller/deps";
-import { buildMeasurement, parseNumber, scaleProvenance, SHOTS, stepDone, STEPS } from "@/components/jeweller/logic";
+import { connectBleProbe, PROBE_PROFILES, simulatedProbe, speak, t, type ProbeProfile, type ProbeSource } from "@/components/jeweller/deps";
+import { buildMeasurement, decideSafely, parseNumber, scaleProvenance, SHOTS, stepDone, STEPS } from "@/components/jeweller/logic";
 import { getPref, hasBluetooth, PREF, useCapability, usePref } from "@/components/jeweller/prefs";
 import { Card, ProvenanceBadge, StepHeader } from "@/components/ui";
 import { LOCALES, num } from "@/lib/i18n";
 import { deletePhoto, getOperator, getPhoto, putPhoto, type Draft, type ScaleEntry } from "@/lib/offline/db";
-import type { Declaration, Karat, Locale, PhotoKind, PieceType, ProbeReading } from "@/lib/types";
+import type { Declaration, Karat, Locale, PhotoKind, PieceType } from "@/lib/types";
 
 export interface StepProps {
   d: Draft;
@@ -24,10 +24,7 @@ export function StepFrame({ d, locale, title, next, back, children }: Pick<StepP
   return (
     <AppShell tab="test" actions={<Actions back={back && { label: t(locale, "j.back"), onClick: back }} next={next} />}>
       <div className="space-y-5">
-        {/* ui.tsx's StepHeader has no min-width guard; at 200 % text a long title word pushed it past 360 px. */}
-        <div className="[&_h1]:text-[min(1.75rem,9.5vw)] [&_h1]:[overflow-wrap:anywhere] [&_header>div]:min-w-0">
-          <StepHeader step={d.step + 1} of={STEPS.length} title={title} ofLabel={t(locale, "j.stepOf")} />
-        </div>
+        <StepHeader step={d.step + 1} of={STEPS.length} title={title} ofLabel={t(locale, "j.stepOf")} />
         <div key={`${d.step}.${d.shot}`} className="wipe space-y-5">
           {children}
         </div>
@@ -350,14 +347,22 @@ export function ProbeStep(p: StepProps) {
   const { d, update, go, locale } = p;
   const [profile, setProfile] = usePref(PREF.probeProfile);
   const [state, setState] = useState<"idle" | "busy" | string>("idle");
+  const [cal, setCal] = useState<string | null>(null);
   const hasBt = useCapability(hasBluetooth);
   const r = d.probe;
 
-  async function take(src: () => Promise<{ read(): Promise<ProbeReading> }>) {
+  async function take(src: () => Promise<ProbeSource>) {
     setState("busy");
+    setCal(null);
     try {
-      const reading = await (await src()).read();
-      update({ probe: reading });
+      const probe = await src();
+      try {
+        // The probe streams readings only once calibrated: try a reading, else run the coupon calibration first.
+        const reading = await probe.read().catch(async () => (await probe.calibrate(), probe.read()));
+        update({ probe: reading });
+      } finally {
+        probe.disconnect();
+      }
       setState("idle");
     } catch (e) {
       setState(e instanceof Error ? e.message : String(e));
@@ -374,7 +379,7 @@ export function ProbeStep(p: StepProps) {
     >
       <p className="text-ink-2">{t(locale, "j.probe.hint")}</p>
       {hasBt ? (
-        <button type="button" className="btn btn-secondary w-full" disabled={state === "busy"} onClick={() => take(connectBleProbe)}>
+        <button type="button" className="btn btn-secondary w-full" disabled={state === "busy"} onClick={() => take(() => connectBleProbe({ onCal: setCal }))}>
           {t(locale, "j.probe.connect")}
         </button>
       ) : (
@@ -405,6 +410,11 @@ export function ProbeStep(p: StepProps) {
           {t(locale, "j.probe.simulate")}
         </button>
       </Card>
+      {cal && state === "busy" && (
+        <div aria-live="polite">
+          <Note tone={cal === "fail" ? "bad" : "info"}>{t(locale, `j.probe.cal.${cal}`)}</Note>
+        </div>
+      )}
       {state !== "idle" && state !== "busy" && <Note tone="warn">{t(locale, "j.probe.bleFailed", { error: state })}</Note>}
 
       {r && (
@@ -497,11 +507,15 @@ export function DeclareStep(p: StepProps) {
   const x = d.declaration ?? {};
   const set = (patch: Partial<Declaration>) => update({ declaration: { ...x, ...patch } });
   const ok = stepDone(d, STEPS.indexOf("declare"));
+  const [invalid, setInvalid] = useState<string | null>(null);
 
   function decideNow() {
     const m = buildMeasurement(d, Number(getPref(PREF.scaleRes)));
     if (!m) return;
-    update({ verdict: decide(m, x as Declaration) });
+    const r = decideSafely(m, x as Declaration);
+    if ("error" in r) return setInvalid(r.error);
+    setInvalid(null);
+    update({ verdict: r.verdict });
     go(1);
   }
 
@@ -557,6 +571,7 @@ export function DeclareStep(p: StepProps) {
         <p className="mb-2 text-ink-2">{t(locale, "j.declare.stonesHint")}</p>
         {yesNo("hasStones")}
       </fieldset>
+      {invalid && <Note tone="bad">{t(locale, "j.declare.invalid", { error: invalid })}</Note>}
     </StepFrame>
   );
 }

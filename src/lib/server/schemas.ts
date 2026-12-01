@@ -12,7 +12,7 @@ const outcome = z.enum(["consistent", "plated", "hollow", "not_gold", "abstain"]
 const provenance = z.enum(["read", "typed", "read+typed", "measured", "computed", "simulated", "assumed"]);
 
 // Every stored number carries its provenance (PRD P0-5): a reading without one is rejected.
-const reading = z.object({ value: z.number(), unit: z.enum(["g", "degC", "g/cm3", "index"]), provenance, at: iso });
+const reading = z.object({ value: z.number(), unit: z.enum(["g", "degC", "g/cm3", "index", "INR/g"]), provenance, at: iso });
 
 const payload = z.object({
   recordId: idSchema,

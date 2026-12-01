@@ -1,6 +1,9 @@
 // Kasauti service worker. App shell works offline; hashed static files, fonts, icons and OpenCV
 // are cache-first; pages are network-first with a cached fallback; /api/ is never cached.
-const VERSION = "kasauti-v1";
+// OpenCV (/opencv/opencv-5.0.0.js, 13 MB) and the fingerprint worker chunk
+// (/_next/static/chunks/…, loaded by new Worker()) are cached on first use: the capture screens
+// call fingerprintClient.warmUp(), so one online visit to a capture screen makes them offline-safe.
+const VERSION = "kasauti-v2";
 const SHELL = ["/", "/test/new", "/records", "/settings", "/onboard", "/manifest.webmanifest", "/icons/icon-192.png", "/icons/icon-512.png"];
 const ASSET = /^\/(_next\/static|opencv|icons)\//;
 const NAV_TIMEOUT_MS = 4000;

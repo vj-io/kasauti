@@ -4,7 +4,7 @@
 // quality gate before it is accepted.
 import { useEffect, useRef, useState } from "react";
 import { Note } from "@/components/jeweller/bits";
-import { assessQuality, t } from "@/components/jeweller/deps";
+import { assessQuality, fingerprintClient, t } from "@/components/jeweller/deps";
 import { hasLiveCamera, useCapability } from "@/components/jeweller/prefs";
 import type { Locale } from "@/lib/types";
 
@@ -55,6 +55,12 @@ export function Camera({ shape, locale, onAccepted }: { shape: "round" | "displa
   const live = canLive ? started : "off";
   const [busy, setBusy] = useState(false);
   const [issue, setIssue] = useState<Issue | null>(null);
+
+  // Load OpenCV in the worker while the operator frames the shot, so issuing the record (and an
+  // offline test later) does not wait for the 13 MB file. The service worker keeps it.
+  useEffect(() => {
+    if (shape === "round") fingerprintClient.warmUp().catch(() => {});
+  }, [shape]);
 
   useEffect(() => {
     let stream: MediaStream | null = null;
