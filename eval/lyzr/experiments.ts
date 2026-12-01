@@ -146,8 +146,28 @@ async function record() {
   for (const o of out) console.log(JSON.stringify({ kind: o.kind, piece: o.piece, locale: o.locale, ok: o.ok ?? o.accepted ?? o.turn2Mentions75, guard: o.turn2Guard, introduced: o.introduced }));
 }
 
+/** A scratch copy of a vision reader on another model, for the A/B in eval/lyzr/run.ts.
+ *  argv: vision-arm <scale-reader|huid-reader> <provider_id> <model> <llm_credential_id> */
+async function visionArm() {
+  const [key, provider, model, credential] = process.argv.slice(3);
+  if (!["scale-reader", "huid-reader"].includes(key) || !provider || !model || !credential) throw new Error("vision-arm <scale-reader|huid-reader> <provider_id> <model> <llm_credential_id>");
+  const def = JSON.parse(readFileSync(join(import.meta.dirname, "../../lyzr/agents", `${key}.json`), "utf8"));
+  const body = Object.fromEntries(Object.entries(def).filter(([k]) => !k.startsWith("_")));
+  Object.assign(body, { name: `kasauti-r3-${key}-${model.replace(/\W+/g, "-")} (eval only, safe to delete)`, provider_id: provider, model, llm_credential_id: credential, features: [] });
+  const file = join(import.meta.dirname, "out/vision-arms.json");
+  const arms: Record<string, string> = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : {};
+  const name = `${key}@${model}`;
+  const r = arms[name]
+    ? await lyzr(`vision arm update ${name}`, "meta", `${AGENT_API}/v3/agents/${arms[name]}`, { method: "PUT", body: JSON.stringify(body) }, key)
+    : await lyzr(`vision arm create ${name}`, "meta", `${AGENT_API}/v3/agents/`, { method: "POST", body: JSON.stringify(body) }, key);
+  if (!r.ok) throw new Error(`vision arm ${name}: HTTP ${r.status} ${JSON.stringify(r.body).slice(0, 300)}`);
+  arms[name] ??= (r.body as { agent_id: string }).agent_id;
+  writeFileSync(file, JSON.stringify(arms, null, 2) + "\n");
+  console.log(name, arms[name]);
+}
+
 const cmd = process.argv[2];
-const fns: Record<string, () => Promise<unknown>> = { scratch, memory, injection, record };
+const fns: Record<string, () => Promise<unknown>> = { scratch, memory, injection, record, "vision-arm": visionArm };
 if (!fns[cmd]) {
   console.error("usage: experiments.ts <scratch|memory [off|store|feature]|injection [wrapped]|record [agentId]>");
   process.exit(1);

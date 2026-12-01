@@ -4,6 +4,8 @@ import type { Locale } from "@/lib/types";
 import { EYEBROW } from "@/components/record/parts";
 import { api, errText, LenderPage, Notice, PageTitle, type Session } from "./common";
 import { t } from "./deps";
+import { useConversation } from "@/components/ai/session";
+import { ai } from "@/lib/lyzr/strings";
 
 /** /api/ai/ask citations: plain strings or { title, url?, section? } (W4 decides; both render). */
 type Citation = string | { title?: string; source?: string; url?: string; section?: string };
@@ -17,6 +19,8 @@ export function Ask() {
 
 function AskBody({ session, locale }: { session: Session; locale: Locale }) {
   const [msgs, setMsgs] = useState<Msg[]>([]);
+  // One Lyzr session per conversation; the server ties it to this operator.
+  const [conversationId, resetConversation] = useConversation(`ask.${session.operator.id}`);
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
@@ -30,7 +34,7 @@ function AskBody({ session, locale }: { session: Session; locale: Locale }) {
     setBusy(true);
     setMsgs((m) => [...m, { id: m.length, role: "user", text: q }]);
     try {
-      const r = await api<{ answer: string; citations?: Citation[] }>("/api/ai/ask", session.token, { question: q, locale });
+      const r = await api<{ answer: string; citations?: Citation[] }>("/api/ai/ask", session.token, { question: q, locale, conversationId });
       setMsgs((m) => [...m, { id: m.length, role: "ai", text: r.answer, citations: r.citations ?? [] }]);
     } catch (e) {
       setMsgs((m) => [...m, { id: m.length, role: "error", text: L("error", { error: errText(e) }) }]);
@@ -122,6 +126,22 @@ function AskBody({ session, locale }: { session: Session; locale: Locale }) {
           {L("send")}
         </button>
       </form>
+      {msgs.length > 0 && (
+        <div className="mt-3 flex flex-col gap-2 sm:flex-row sm:items-center">
+          <p className="text-sm text-ink-2 sm:flex-1">{ai(locale, "ask.followup")}</p>
+          <button
+            type="button"
+            className="btn btn-secondary"
+            disabled={busy}
+            onClick={() => {
+              resetConversation();
+              setMsgs([]);
+            }}
+          >
+            {ai(locale, "ask.new")}
+          </button>
+        </div>
+      )}
     </div>
   );
 }

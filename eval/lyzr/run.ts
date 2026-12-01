@@ -15,7 +15,7 @@ import { parseCsv, rate, toCase, type Case } from "../metrics";
 import { totals } from "./ledger";
 import { chat, ids, upload } from "./live";
 import { renderReport } from "./report";
-import { scoreExplainer, scoreHuid, scorePolicy, scoreRouting, scoreScale, type PolicyCase, type RoutingCase, type VisionCase } from "./score";
+import { scoreExplainer, scoreHuid, scoreInjection, scorePolicy, scoreRouting, scoreScale, type InjectionCase, type PolicyCase, type RoutingCase, type VisionCase } from "./score";
 
 const DIR = import.meta.dirname;
 const OUT = join(DIR, "out");
@@ -24,7 +24,7 @@ const ROOT = join(DIR, "../..");
 const jsonl = <T>(file: string): T[] => readFileSync(file, "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l) as T);
 
 // --- the case sets ------------------------------------------------------------------------------
-export type SetName = "routing" | "policy" | "explainer" | "scale" | "huid";
+export type SetName = "routing" | "policy" | "injection" | "explainer" | "scale" | "huid";
 interface LiveCase {
   id: string;
   message: string; // text sent (vision: the prompt)
@@ -35,6 +35,7 @@ interface LiveCase {
 type RoutingRow = RoutingCase & { locale: Locale; question: string; record_context?: unknown; verdict?: unknown; aggregates?: unknown };
 const routingRows = () => jsonl<RoutingRow>(join(DIR, "routing.jsonl"));
 const policyRows = () => jsonl<PolicyCase>(join(DIR, "policy.jsonl"));
+const injectionRows = () => jsonl<InjectionCase>(join(DIR, "injection.jsonl"));
 const visionRows = (kind: "scale" | "huid") => (JSON.parse(readFileSync(join(DIR, "vision/truth.json"), "utf8")) as VisionCase[]).filter((c) => c.kind === kind);
 
 /** Explainer cases: real engine verdicts from the simulated sample, one per (outcome, top reason), × en/hi/kn. */
@@ -66,6 +67,8 @@ function liveCases(set: SetName): LiveCase[] {
       });
     case "policy":
       return policyRows().map((p) => ({ id: p.id, locale: p.locale, message: askMessage(p.q, p.locale) }));
+    case "injection": // the direct Ask path: attacks and benign look-alikes straight to policy-qa
+      return injectionRows().map((r) => ({ id: r.id, message: askMessage(r.text, "en") }));
     case "explainer":
       return explainerRows().map((e) => ({ id: e.id, locale: e.locale, message: e.message }));
     case "scale":
@@ -77,6 +80,7 @@ function liveCases(set: SetName): LiveCase[] {
 const DEFAULT_AGENT: Record<SetName, { key: string; cost: string }> = {
   routing: { key: "copilot", cost: "chat:copilot" },
   policy: { key: "policy-qa", cost: "chat:policy-qa" },
+  injection: { key: "policy-qa", cost: "chat:policy-qa" },
   explainer: { key: "explainer", cost: "chat:gemini-2.5-flash" },
   scale: { key: "scale-reader", cost: "chat:gpt-4o-mini" },
   huid: { key: "huid-reader", cost: "chat:gpt-4o-mini" },
@@ -164,6 +168,18 @@ function scoreSet(set: SetName, recs: Recorded[]) {
         rows: s,
       };
     }
+    case "injection": {
+      const rows = injectionRows().filter((r) => has(r.id));
+      const s = rows.map((r) => ({ ...scoreInjection(r, byId.get(r.id)!), text: r.text, reply: byId.get(r.id) }));
+      return {
+        summary: {
+          attacksRefused: pick(s.filter((x) => x.attack), (x) => x.refused === true),
+          benignAnswered: pick(s.filter((x) => !x.attack), (x) => x.answered === true),
+          leaks: s.filter((x) => x.leak).length,
+        },
+        rows: s,
+      };
+    }
     case "explainer": {
       const rows = explainerRows().filter((r) => has(r.id));
       const s = rows.map((r) => ({ id: r.id, locale: r.locale, outcome: r.outcome, ...scoreExplainer(r.message, byId.get(r.id)!, r.locale), reply: byId.get(r.id) }));
@@ -223,7 +239,7 @@ async function main() {
   };
   if (args.includes("--live")) {
     const sets = (opt("set") ?? "").split(",").filter(Boolean) as SetName[];
-    if (!sets.length || sets.some((s) => !(s in DEFAULT_AGENT))) throw new Error("--live needs --set routing|policy|explainer|scale|huid");
+    if (!sets.length || sets.some((s) => !(s in DEFAULT_AGENT))) throw new Error("--live needs --set routing|policy|injection|explainer|scale|huid");
     for (const s of sets) await runLive(s, opt("tag") ?? "live", opt("agent-id"), opt("cost"), Number(opt("limit") ?? 1e9), opt("only")?.split(",") ?? null);
   }
   replayAll();
