@@ -6,11 +6,13 @@ import { common } from "./common";
 import { reasons } from "./reasons";
 import { uiJeweller } from "./ui-jeweller";
 import { uiLender } from "./ui-lender";
+import { uiDemo } from "./ui-demo";
+import { uiExtra } from "./ui-extra";
 
 export type Dict = Record<string, string>;
 export type Dicts = Record<Locale, Dict>;
 
-const sources: Dicts[] = [common, reasons, uiJeweller, uiLender];
+const sources: Dicts[] = [common, reasons, uiJeweller, uiLender, uiDemo, uiExtra];
 
 const merged: Dicts = { en: {}, hi: {}, kn: {} };
 for (const src of sources) {
