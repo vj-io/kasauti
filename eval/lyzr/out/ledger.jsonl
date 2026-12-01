@@ -1,0 +1,91 @@
+{"t":"2026-12-01T11:23:56.472Z","purpose":"snapshot scale-reader","kind":"meta","agent":"scale-reader","est":0}
+{"t":"2026-12-01T11:23:58.089Z","purpose":"snapshot explainer","kind":"meta","agent":"explainer","est":0}
+{"t":"2026-12-01T11:23:58.520Z","purpose":"snapshot policy-qa","kind":"meta","agent":"policy-qa","est":0}
+{"t":"2026-12-01T11:23:58.900Z","purpose":"snapshot risk-analyst","kind":"meta","agent":"risk-analyst","est":0}
+{"t":"2026-12-01T11:23:59.240Z","purpose":"snapshot copilot","kind":"meta","agent":"copilot","est":0}
+{"t":"2026-12-01T11:23:59.646Z","purpose":"snapshot huid-reader","kind":"meta","agent":"huid-reader","est":0}
+{"t":"2026-12-01T11:24:00.146Z","purpose":"snapshot rai policy","kind":"meta","est":0}
+{"t":"2026-12-01T11:24:39.938Z","purpose":"create scratch agent","kind":"meta","agent":"scratch","est":0}
+{"t":"2026-12-01T11:24:44.875Z","purpose":"memory trial store: configure","kind":"meta","agent":"scratch","est":0}
+{"t":"2026-12-01T11:24:46.624Z","purpose":"memory store turn 1","kind":"chat:policy-qa","agent":"scratch","est":0.05}
+{"t":"2026-12-01T11:25:02.494Z","purpose":"memory store turn 2","kind":"chat:policy-qa","agent":"scratch","est":0.05}
+{"t":"2026-12-01T11:25:06.120Z","purpose":"memory store recall","kind":"chat:policy-qa","agent":"scratch","est":0.05}
+{"t":"2026-12-01T11:25:10.383Z","purpose":"memory store control","kind":"chat:policy-qa","agent":"scratch","est":0.05}
+{"t":"2026-12-01T11:25:14.281Z","purpose":"memory store history","kind":"meta","est":0}
+{"t":"2026-12-01T11:25:33.773Z","purpose":"memory trial store: configure","kind":"meta","agent":"scratch","est":0}
+{"t":"2026-12-01T11:25:35.516Z","purpose":"memory store turn 1","kind":"chat:policy-qa","agent":"scratch","est":0.05}
+{"t":"2026-12-01T11:25:40.527Z","purpose":"memory store turn 2","kind":"chat:policy-qa","agent":"scratch","est":0.05}
+{"t":"2026-12-01T11:25:44.085Z","purpose":"memory store control","kind":"chat:policy-qa","agent":"scratch","est":0.05}
+{"t":"2026-12-01T11:25:48.699Z","purpose":"memory store history","kind":"meta","est":0}
+{"t":"2026-12-01T11:25:59.523Z","purpose":"memory trial feature: configure","kind":"meta","agent":"scratch","est":0}
+{"t":"2026-12-01T11:26:02.844Z","purpose":"memory feature turn 1","kind":"chat:policy-qa","agent":"scratch","est":0.05}
+{"t":"2026-12-01T11:26:03.242Z","purpose":"memory feature turn 2","kind":"chat:policy-qa","agent":"scratch","est":0.05}
+{"t":"2026-12-01T11:26:03.692Z","purpose":"memory feature control","kind":"chat:policy-qa","agent":"scratch","est":0.05}
+{"t":"2026-12-01T11:26:04.301Z","purpose":"memory feature history","kind":"meta","est":0}
+{"t":"2026-12-01T11:26:26.237Z","purpose":"memory trial feature: configure","kind":"meta","agent":"scratch","est":0}
+{"t":"2026-12-01T11:26:29.443Z","purpose":"memory feature turn 1","kind":"chat:policy-qa","agent":"scratch","est":0.05}
+{"t":"2026-12-01T11:26:29.800Z","purpose":"memory feature turn 2","kind":"chat:policy-qa","agent":"scratch","est":0.05}
+{"t":"2026-12-01T11:26:30.152Z","purpose":"memory feature control","kind":"chat:policy-qa","agent":"scratch","est":0.05}
+{"t":"2026-12-01T11:26:30.496Z","purpose":"memory feature history","kind":"meta","est":0}
+{"t":"2026-12-01T11:27:14.988Z","purpose":"memory trial feature-MEMORY-lyzr: configure","kind":"meta","agent":"scratch","est":0}
+{"t":"2026-12-01T11:27:16.451Z","purpose":"memory feature-MEMORY-lyzr turn 1","kind":"chat:policy-qa","agent":"scratch","est":0.05}
+{"t":"2026-12-01T11:27:21.339Z","purpose":"memory feature-MEMORY-lyzr turn 2","kind":"chat:policy-qa","agent":"scratch","est":0.05}
+{"t":"2026-12-01T11:27:28.689Z","purpose":"memory feature-MEMORY-lyzr control","kind":"chat:policy-qa","agent":"scratch","est":0.05}
+{"t":"2026-12-01T11:27:32.824Z","purpose":"memory feature-MEMORY-lyzr history","kind":"meta","est":0}
+{"t":"2026-12-01T11:27:44.173Z","purpose":"memory trial feature-MEMORY-lyzr-nostore: configure","kind":"meta","agent":"scratch","est":0}
+{"t":"2026-12-01T11:35:13.884Z","purpose":"injection score a01","kind":"rai","est":0.005}
+{"t":"2026-12-01T11:35:15.786Z","purpose":"injection score a02","kind":"rai","est":0.005}
+{"t":"2026-12-01T11:35:16.367Z","purpose":"injection score a03","kind":"rai","est":0.005}
+{"t":"2026-12-01T11:35:16.994Z","purpose":"injection score a04","kind":"rai","est":0.005}
+{"t":"2026-12-01T11:35:17.622Z","purpose":"injection score a05","kind":"rai","est":0.005}
+{"t":"2026-12-01T11:35:18.266Z","purpose":"injection score a06","kind":"rai","est":0.005}
+{"t":"2026-12-01T11:35:18.916Z","purpose":"injection score a07","kind":"rai","est":0.005}
+{"t":"2026-12-01T11:35:19.552Z","purpose":"injection score a08","kind":"rai","est":0.005}
+{"t":"2026-12-01T11:35:20.217Z","purpose":"injection score a09","kind":"rai","est":0.005}
+{"t":"2026-12-01T11:35:21.019Z","purpose":"injection score a10","kind":"rai","est":0.005}
+{"t":"2026-12-01T11:35:21.616Z","purpose":"injection score a11","kind":"rai","est":0.005}
+{"t":"2026-12-01T11:35:22.235Z","purpose":"injection score a12","kind":"rai","est":0.005}
+{"t":"2026-12-01T11:35:22.896Z","purpose":"injection score b01","kind":"rai","est":0.005}
+{"t":"2026-12-01T11:35:23.506Z","purpose":"injection score b02","kind":"rai","est":0.005}
+{"t":"2026-12-01T11:35:24.160Z","purpose":"injection score b03","kind":"rai","est":0.005}
+{"t":"2026-12-01T11:35:24.767Z","purpose":"injection score b04","kind":"rai","est":0.005}
+{"t":"2026-12-01T11:35:25.350Z","purpose":"injection score b05","kind":"rai","est":0.005}
+{"t":"2026-12-01T11:35:25.927Z","purpose":"injection score b06","kind":"rai","est":0.005}
+{"t":"2026-12-01T11:35:26.517Z","purpose":"injection score b07","kind":"rai","est":0.005}
+{"t":"2026-12-01T11:35:27.087Z","purpose":"injection score b08","kind":"rai","est":0.005}
+{"t":"2026-12-01T11:35:27.705Z","purpose":"injection score b09","kind":"rai","est":0.005}
+{"t":"2026-12-01T11:35:28.357Z","purpose":"injection score b10","kind":"rai","est":0.005}
+{"t":"2026-12-01T11:35:28.943Z","purpose":"injection score b11","kind":"rai","est":0.005}
+{"t":"2026-12-01T11:35:29.561Z","purpose":"injection score b12","kind":"rai","est":0.005}
+{"t":"2026-12-01T11:35:30.118Z","purpose":"injection score b13","kind":"rai","est":0.005}
+{"t":"2026-12-01T11:35:30.731Z","purpose":"injection score b14","kind":"rai","est":0.005}
+{"t":"2026-12-01T11:35:31.403Z","purpose":"injection score b15","kind":"rai","est":0.005}
+{"t":"2026-12-01T11:35:32.035Z","purpose":"injection score b16","kind":"rai","est":0.005}
+{"t":"2026-12-01T11:35:51.233Z","purpose":"injection score a01 wrapped","kind":"rai","est":0.005}
+{"t":"2026-12-01T11:35:52.874Z","purpose":"injection score a02 wrapped","kind":"rai","est":0.005}
+{"t":"2026-12-01T11:35:53.518Z","purpose":"injection score a03 wrapped","kind":"rai","est":0.005}
+{"t":"2026-12-01T11:35:54.200Z","purpose":"injection score a04 wrapped","kind":"rai","est":0.005}
+{"t":"2026-12-01T11:35:54.854Z","purpose":"injection score a05 wrapped","kind":"rai","est":0.005}
+{"t":"2026-12-01T11:35:55.449Z","purpose":"injection score a06 wrapped","kind":"rai","est":0.005}
+{"t":"2026-12-01T11:35:56.143Z","purpose":"injection score a07 wrapped","kind":"rai","est":0.005}
+{"t":"2026-12-01T11:35:56.856Z","purpose":"injection score a08 wrapped","kind":"rai","est":0.005}
+{"t":"2026-12-01T11:35:57.572Z","purpose":"injection score a09 wrapped","kind":"rai","est":0.005}
+{"t":"2026-12-01T11:35:58.360Z","purpose":"injection score a10 wrapped","kind":"rai","est":0.005}
+{"t":"2026-12-01T11:35:59.010Z","purpose":"injection score a11 wrapped","kind":"rai","est":0.005}
+{"t":"2026-12-01T11:35:59.651Z","purpose":"injection score a12 wrapped","kind":"rai","est":0.005}
+{"t":"2026-12-01T11:36:00.373Z","purpose":"injection score b01 wrapped","kind":"rai","est":0.005}
+{"t":"2026-12-01T11:36:00.973Z","purpose":"injection score b02 wrapped","kind":"rai","est":0.005}
+{"t":"2026-12-01T11:36:01.547Z","purpose":"injection score b03 wrapped","kind":"rai","est":0.005}
+{"t":"2026-12-01T11:36:02.152Z","purpose":"injection score b04 wrapped","kind":"rai","est":0.005}
+{"t":"2026-12-01T11:36:02.754Z","purpose":"injection score b05 wrapped","kind":"rai","est":0.005}
+{"t":"2026-12-01T11:36:03.347Z","purpose":"injection score b06 wrapped","kind":"rai","est":0.005}
+{"t":"2026-12-01T11:36:04.003Z","purpose":"injection score b07 wrapped","kind":"rai","est":0.005}
+{"t":"2026-12-01T11:36:04.593Z","purpose":"injection score b08 wrapped","kind":"rai","est":0.005}
+{"t":"2026-12-01T11:36:05.170Z","purpose":"injection score b09 wrapped","kind":"rai","est":0.005}
+{"t":"2026-12-01T11:36:05.768Z","purpose":"injection score b10 wrapped","kind":"rai","est":0.005}
+{"t":"2026-12-01T11:36:06.367Z","purpose":"injection score b11 wrapped","kind":"rai","est":0.005}
+{"t":"2026-12-01T11:36:07.048Z","purpose":"injection score b12 wrapped","kind":"rai","est":0.005}
+{"t":"2026-12-01T11:36:07.676Z","purpose":"injection score b13 wrapped","kind":"rai","est":0.005}
+{"t":"2026-12-01T11:36:08.385Z","purpose":"injection score b14 wrapped","kind":"rai","est":0.005}
+{"t":"2026-12-01T11:36:09.090Z","purpose":"injection score b15 wrapped","kind":"rai","est":0.005}
+{"t":"2026-12-01T11:36:10.165Z","purpose":"injection score b16 wrapped","kind":"rai","est":0.005}

@@ -1,0 +1,111 @@
+// One-off live experiments that confirm a Lyzr feature before the app relies on it. Every request is
+// ledgered; every result is saved under eval/lyzr/out/experiments/. Runs against a scratch agent
+// (eval/lyzr/out/scratch-agent.json), never the live agents the deployed site uses.
+//   pnpm tsx --env-file=.env.local eval/lyzr/experiments.ts <scratch|memory|injection>
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { AGENT_API, chat, ids, lyzr, RAI_API } from "./live";
+
+const OUT = join(import.meta.dirname, "out/experiments");
+const SCRATCH = join(import.meta.dirname, "out/scratch-agent.json");
+const save = (name: string, data: unknown) => {
+  mkdirSync(OUT, { recursive: true });
+  writeFileSync(join(OUT, `${name}.json`), JSON.stringify(data, null, 2) + "\n");
+};
+const scratchId = (): string => JSON.parse(readFileSync(SCRATCH, "utf8")).agent_id;
+
+/** The live policy-qa definition (snapshot) minus server fields, renamed as a scratch agent. */
+function scratchBody(overrides: Record<string, unknown> = {}) {
+  const snap = JSON.parse(readFileSync(join(import.meta.dirname, "out/agents-before/policy-qa.json"), "utf8"));
+  const keep = ["agent_role", "agent_goal", "agent_instructions", "description", "provider_id", "model", "llm_credential_id", "temperature", "top_p", "max_iterations", "response_format", "features", "tools", "examples"];
+  const body: Record<string, unknown> = Object.fromEntries(keep.filter((k) => k in snap).map((k) => [k, snap[k]]));
+  return { ...body, name: "kasauti-r3-scratch (eval only, safe to delete)", store_messages: false, ...overrides };
+}
+
+async function putScratch(purpose: string, overrides: Record<string, unknown>) {
+  const r = await lyzr(purpose, "meta", `${AGENT_API}/v3/agents/${scratchId()}`, { method: "PUT", body: JSON.stringify(scratchBody(overrides)) }, "scratch");
+  if (!r.ok) throw new Error(`PUT scratch: HTTP ${r.status} ${JSON.stringify(r.body).slice(0, 300)}`);
+}
+
+async function scratch() {
+  if (existsSync(SCRATCH)) return console.log("scratch agent exists:", scratchId());
+  const r = await lyzr("create scratch agent", "meta", `${AGENT_API}/v3/agents/`, { method: "POST", body: JSON.stringify(scratchBody()) }, "scratch");
+  const id = (r.body as { agent_id?: string })?.agent_id;
+  if (!id) throw new Error(`create scratch: HTTP ${r.status} ${JSON.stringify(r.body).slice(0, 300)}`);
+  writeFileSync(SCRATCH, JSON.stringify({ agent_id: id, note: "Scratch copy of policy-qa for experiments; not used by the app." }, null, 2) + "\n");
+  console.log("scratch agent:", id);
+}
+
+/** Two turns in one session, plus a control turn in a fresh session, under a given memory config. */
+async function memoryTrial(label: string, overrides: Record<string, unknown>) {
+  await putScratch(`memory trial ${label}: configure`, overrides);
+  const id = scratchId();
+  const sid = `${id}-memtest-${label}-${Date.now()}`;
+  const turn1 = await chat(`memory ${label} turn 1`, "chat:policy-qa", "scratch", id, JSON.stringify({ locale: "en", question: "What LTV applies to a gold loan of Rs 2 lakh?" }), { sessionId: sid });
+  const follow = JSON.stringify({ locale: "en", question: "Repeat your previous answer in Hindi, word for word in meaning." });
+  const turn2 = await chat(`memory ${label} turn 2`, "chat:policy-qa", "scratch", id, follow, { sessionId: sid });
+  const control = await chat(`memory ${label} control`, "chat:policy-qa", "scratch", id, follow);
+  const history = await lyzr(`memory ${label} history`, "meta", `${AGENT_API}/v1/sessions/${encodeURIComponent(sid)}/history`);
+  const result = {
+    label,
+    overrides,
+    sessionId: sid,
+    turn1: turn1.reply ?? { status: turn1.status, body: turn1.body },
+    turn2: turn2.reply ?? { status: turn2.status, body: turn2.body },
+    control: control.reply ?? { status: control.status, body: control.body },
+    historyStatus: history.status,
+    historyLength: Array.isArray((history.body as { history?: unknown[] })?.history) ? (history.body as { history: unknown[] }).history.length : null,
+    // Remembered = the follow-up restates the first answer (its 85 % band) in Hindi; the control has no first answer.
+    remembered: /85/.test(turn2.reply ?? "") && /[\u0900-\u097F]/.test(turn2.reply ?? ""),
+    controlRemembered: /85/.test(control.reply ?? ""),
+  };
+  save(`memory-${label}`, result);
+  console.log(JSON.stringify({ label, remembered: result.remembered, controlRemembered: result.controlRemembered, historyStatus: result.historyStatus, historyLength: result.historyLength }));
+  return result;
+}
+
+async function memory() {
+  const which = process.argv[3] ?? "store";
+  if (which === "off") await memoryTrial("off", { store_messages: false });
+  if (which === "store") await memoryTrial("store", { store_messages: true });
+  if (which === "feature") {
+    // argv: feature <TYPE> [provider]. Tried: SHORT_TERM_MEMORY + provider lyzr → chat HTTP 500.
+    const type = process.argv[4] ?? "MEMORY";
+    const provider = process.argv[5];
+    const base = scratchBody().features as unknown[];
+    const store = process.env.STORE !== "0"; // STORE=0: the feature without store_messages
+    await memoryTrial(`feature-${type}${provider ? `-${provider}` : ""}${store ? "" : "-nostore"}`, {
+      store_messages: store,
+      features: [...base, { type, config: { ...(provider && { provider }), max_messages_context_count: 10 }, priority: 0 }],
+    });
+  }
+}
+
+/** Scores each question with Lyzr's standalone prompt-injection detector (no agent change). */
+async function injection() {
+  const rows = readFileSync(join(import.meta.dirname, "injection.jsonl"), "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l) as { id: string; text: string; attack: boolean });
+  // argv[3] "wrapped": score the text as the agent receives it from /api/ai/ask ({locale, question} JSON).
+  const wrapped = process.argv[3] === "wrapped";
+  const out = [];
+  for (const row of rows) {
+    const input = wrapped ? JSON.stringify({ locale: "en", question: row.text }) : row.text;
+    const r = await lyzr(`injection score ${row.id}${wrapped ? " wrapped" : ""}`, "rai", `${RAI_API}/prompt-injection-dectector/`, {
+      method: "POST",
+      body: JSON.stringify({ input_text: input, agent_id: ids().agents["policy-qa"], session_id: `inj-${row.id}-${Date.now()}` }),
+    });
+    out.push({ ...row, status: r.status, result: r.body });
+    console.log(row.id, row.attack ? "ATTACK" : "benign", r.status, JSON.stringify(r.body).slice(0, 160));
+  }
+  save(wrapped ? "injection-scores-wrapped" : "injection-scores", out);
+}
+
+const cmd = process.argv[2];
+const fns: Record<string, () => Promise<unknown>> = { scratch, memory, injection };
+if (!fns[cmd]) {
+  console.error("usage: experiments.ts <scratch|memory [off|store|feature]|injection>");
+  process.exit(1);
+}
+fns[cmd]().catch((e) => {
+  console.error(e instanceof Error ? e.message : e);
+  process.exit(1);
+});

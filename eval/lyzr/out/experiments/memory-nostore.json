@@ -1,0 +1,6 @@
+{
+  "label": "feature-MEMORY-lyzr-nostore",
+  "request": "PUT /v3/agents/{scratch} with store_messages:false and features + {type: MEMORY, config: {provider: lyzr, max_messages_context_count: 10}}",
+  "result": "HTTP 422: Value error, When store_messages is False, features cannot contain memory-related features: ['memory']",
+  "conclusion": "Session memory needs store_messages:true AND the MEMORY feature. store_messages:true alone did not remember (memory-store.json); SHORT_TERM_MEMORY made chat return HTTP 500 (memory-feature.json)."
+}

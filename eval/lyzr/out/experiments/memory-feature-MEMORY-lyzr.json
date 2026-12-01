@@ -1,0 +1,49 @@
+{
+  "label": "feature-MEMORY-lyzr",
+  "overrides": {
+    "store_messages": true,
+    "features": [
+      {
+        "type": "KNOWLEDGE_BASE",
+        "config": {
+          "lyzr_rag": {
+            "base_url": "https://rag-prod.studio.lyzr.ai",
+            "rag_id": "6b0e50c036bf09a702360797",
+            "rag_name": "kasauti_policy_293669f1395c",
+            "params": {
+              "top_k": 5,
+              "retrieval_type": "basic",
+              "score_threshold": 0
+            }
+          }
+        },
+        "priority": 0
+      },
+      {
+        "type": "RAI",
+        "config": {
+          "endpoint": "https://rai-prod.studio.lyzr.ai/v1/rai/inference",
+          "policy_id": "6b0e5157278147531fac5426",
+          "policy_name": "kasauti-guard"
+        },
+        "priority": 0
+      },
+      {
+        "type": "MEMORY",
+        "config": {
+          "provider": "lyzr",
+          "max_messages_context_count": 10
+        },
+        "priority": 0
+      }
+    ]
+  },
+  "sessionId": "6b0eae79e5901001bf4bf572-memtest-feature-MEMORY-lyzr-1796124436450",
+  "turn1": "{\n \"answer\": \"For a gold loan of up to Rs 2.5 lakh, including a loan of Rs 2 lakh, the Loan-to-Value (LTV) limit is up to 85%. These rules are from the Reserve Bank of India (Lending Against Gold and Silver Collateral) Directions, 2025, and rules can change so always check the latest RBI notice and your lender's policy.\",\n \"citations\": [\n  \"https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859\"\n ]\n}",
+  "turn2": "{\n \"answer\": \"2.5 लाख रुपये तक के गोल्ड लोन के लिए, जिसमें 2 लाख रुपये का लोन भी शामिल है, लोन-टू-वैल्यू (LTV) सीमा 85% तक है। ये नियम भारतीय रिजर्व बैंक (सोने और चांदी के गिरवी पर ऋण) दिशानिर्देश, 2025 से हैं, और नियम बदल सकते हैं, इसलिए हमेशा नवीनतम आरबीआई नोटिस और अपने ऋणदाता की नीति की जांच करें।\",\n \"citations\": [\n  \"https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12859\"\n ]\n}",
+  "control": "{\n  \"answer\": \"मुझे पिछली बार दिए गए किसी भी उत्तर की जानकारी नहीं है, इसलिए मैं उसे दोहरा नहीं सकता।\",\n  \"citations\": []\n}",
+  "historyStatus": 405,
+  "historyLength": null,
+  "remembered": true,
+  "controlRemembered": false
+}
