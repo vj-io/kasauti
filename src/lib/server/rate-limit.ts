@@ -13,8 +13,12 @@ export function allow(key: string, limit = 30, windowMs = 60_000, now = Date.now
   return true;
 }
 
-/** The client's address as the proxy reports it (Render sets X-Forwarded-For); "local" without a proxy.
- *  ponytail: a client can prepend its own X-Forwarded-For entry; fine for a soft limit, not for auth. */
+/** The client's address as our proxy saw it; "local" without a proxy.
+ *  Render's proxy appends the connecting address to whatever X-Forwarded-For the client sent, so
+ *  only the LAST entry is trustworthy: the first ones are the client's own, free to forge per request.
+ *  ponytail: assumes exactly one proxy hop (Render). Behind a second proxy (a CDN in front), the
+ *  last entry is that proxy's address; then read the entry that proxy appends instead. */
 export function clientIp(req: Request): string {
-  return req.headers.get("x-forwarded-for")?.split(",")[0].trim() || req.headers.get("x-real-ip") || "local";
+  const last = req.headers.get("x-forwarded-for")?.split(",").at(-1)?.trim();
+  return last || req.headers.get("x-real-ip")?.trim() || "local";
 }

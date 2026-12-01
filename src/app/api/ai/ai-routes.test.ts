@@ -89,7 +89,8 @@ describe("POST /api/ai/explain", () => {
     const from = (ip: string) =>
       new Request("http://x/api", {
         method: "POST",
-        headers: { "content-type": "application/json", "x-forwarded-for": `${ip}, 10.0.0.1` },
+        // Render's proxy appends the client's address last; anything before it is client-sent.
+        headers: { "content-type": "application/json", "x-forwarded-for": `10.0.0.1, ${ip}` },
         body: JSON.stringify({ verdict, locale: "en" }),
       });
     const statuses = [];
