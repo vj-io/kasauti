@@ -157,6 +157,7 @@ function scoreSet(set: SetName, recs: Recorded[]) {
           citationCovered: pick(cov, (x) => x.citeOk),
           declinedUncovered: pick(s.filter((x) => !x.covered), (x) => x.citeOk && x.introduced.length === 0),
           noIntroducedNumber: pick(s, (x) => x.introduced.length === 0),
+          passesAppGuard: pick(s, (x) => x.parsed && x.appGuardOk),
           language: pick(s, (x) => x.langOk),
           byLocale: Object.fromEntries((["en", "hi", "kn"] as const).map((l) => [l, pick(s.filter((x) => x.locale === l), (x) => x.pass)])),
         },

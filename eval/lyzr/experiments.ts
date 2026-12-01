@@ -72,7 +72,7 @@ async function memory() {
     // argv: feature <TYPE> [provider]. Tried: SHORT_TERM_MEMORY + provider lyzr → chat HTTP 500.
     const type = process.argv[4] ?? "MEMORY";
     const provider = process.argv[5];
-    const base = scratchBody().features as unknown[];
+    const base = (scratchBody() as { features?: unknown[] }).features ?? [];
     const store = process.env.STORE !== "0"; // STORE=0: the feature without store_messages
     await memoryTrial(`feature-${type}${provider ? `-${provider}` : ""}${store ? "" : "-nostore"}`, {
       store_messages: store,

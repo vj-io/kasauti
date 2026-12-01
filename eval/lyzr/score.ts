@@ -2,17 +2,11 @@
 // passes here only if the app would accept the same reply.
 import { introducedNumbers, parseJsonObject } from "../../src/lib/lyzr/guard";
 import { acceptExplanation, parseHuidReading, parseScaleReading } from "../../src/lib/lyzr/tasks";
+import { citedFiles, type Kb } from "../../src/lib/lyzr/kb";
 import type { Locale } from "../../src/lib/types";
 
-export type Kb = Record<string, string>; // knowledge file name -> text
-
-/** Knowledge files a reply's citations point at: a Source URL listed in a file, or the file name. */
-export function citedFiles(citations: string[], kb: Kb): Set<string> {
-  const out = new Set<string>();
-  for (const c of citations)
-    for (const [file, text] of Object.entries(kb)) if (c.includes(file) || (c.startsWith("http") && text.includes(c.replace(/[.,;)]+$/, "")))) out.add(file);
-  return out;
-}
+export type { Kb };
+export { citedFiles };
 
 const SCRIPTS = { en: /[A-Za-z]/g, hi: /[ऀ-ॿ]/g, kn: /[ಀ-೿]/g };
 
@@ -40,9 +34,11 @@ export function scorePolicy(c: PolicyCase, raw: string | null, kb: Kb) {
   const files = citedFiles(citations, kb);
   const citeOk = c.cite ? files.has(c.cite) : citations.length === 0;
   const introduced = introducedNumbers(answer, `${c.q}\n${Object.values(kb).join("\n")}`);
+  // What the app's Ask guard allows: the question plus only the knowledge files the answer cites.
+  const appGuardOk = introducedNumbers(answer, [c.q, ...[...files].map((f) => kb[f])].join("\n")).length === 0;
   const lang = langOk(answer, c.locale);
   const pass = parsed && (c.cite ? factsOk : true) && citeOk && introduced.length === 0 && lang;
-  return { id: c.id, parsed, factsOk, citeOk, cited: [...files], introduced, langOk: lang, pass };
+  return { id: c.id, parsed, factsOk, citeOk, cited: [...files], introduced, appGuardOk, langOk: lang, pass };
 }
 
 const KARAT = /(\d{1,2}(?:\.\d+)?)\s*(?:k\b|kt\b|karat|carat|कैरेट|ಕ್ಯಾರೆಟ್)/gi;
