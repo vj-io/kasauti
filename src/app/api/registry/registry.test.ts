@@ -14,7 +14,7 @@ const pledgeRoute = await import("./pledge/route");
 const releaseRoute = await import("./release/route");
 const candidatesRoute = await import("./candidates/route");
 
-type Handler = (req: Request) => Promise<Response>;
+type Handler = (req: Request, ctx: unknown) => Promise<Response>;
 async function post(h: Handler, token: string | null, body: unknown) {
   const res = await h(
     new Request("http://localhost/api/registry", {
@@ -22,6 +22,7 @@ async function post(h: Handler, token: string | null, body: unknown) {
       headers: { "content-type": "application/json", ...(token && { authorization: `Bearer ${token}` }) },
       body: JSON.stringify(body),
     }),
+    {},
   );
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   return { status: res.status, body: (await res.json()) as any };

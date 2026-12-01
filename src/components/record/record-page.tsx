@@ -6,7 +6,7 @@ import { Card } from "@/components/ui";
 import { LOCALES } from "@/lib/i18n";
 import type { Locale } from "@/lib/types";
 import { t, useLocale } from "@/components/lender/deps";
-import { Chip, Eyebrow, fmtDate, OutcomeChip, PhotoGrid, ReadingsTable, SealPanel, SectionTitle, ValuationTable, VerdictBlock } from "./parts";
+import { ChangeList, Chip, Eyebrow, fmtDate, OutcomeChip, PhotoGrid, ReadingsTable, SealPanel, SectionTitle, ValuationTable, VerdictBlock } from "./parts";
 import { usePhotos, useRecord } from "./use-record";
 import "./print.css";
 
@@ -22,6 +22,7 @@ export function RecordPage({ id }: { id: string }) {
   const versions = state.status === "ready" ? state.versions : [];
   const current = versions.find((v) => v.record.payload.version === shown) ?? versions[0];
   const payload = current?.record.payload ?? null;
+  const before = current ? versions[versions.indexOf(current) + 1]?.record.payload : undefined;
   const photos = usePhotos(payload, key);
 
   return (
@@ -78,6 +79,14 @@ export function RecordPage({ id }: { id: string }) {
                 </button>
               </div>
             )}
+            {before && (
+              <section className="rounded-sm border-2 border-ink bg-cream p-3">
+                <h2 className="mb-1 font-bold">
+                  {t(locale, "x.change.corrected", { n: payload.version, total: versions[0].record.payload.version })} · {fmtDate(payload.createdAt, locale)}
+                </h2>
+                <ChangeList prev={before} next={payload} locale={locale} />
+              </section>
+            )}
             <div className="grid gap-5 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] print:block print:space-y-3">
               <div className="space-y-5 print:space-y-3">
                 <VerdictBlock payload={payload} locale={locale} untrusted={state.seal === "tampered"} />
@@ -90,7 +99,7 @@ export function RecordPage({ id }: { id: string }) {
                   <p className="text-lg font-bold">{payload.shop.name}</p>
                   <p>{L("testedBy", { name: payload.shop.operatorName })}</p>
                   <p className="text-ink-2">{fmtDate(payload.createdAt, locale)}</p>
-                  {payload.note && <p className="mt-2 border-t-[1.5px] border-ink/25 pt-2">{payload.note}</p>}
+                  {payload.note && !before && <p className="mt-2 border-t-[1.5px] border-ink/25 pt-2">{payload.note}</p>}
                 </Card>
                 <PhotoGrid payload={payload} photos={photos} hasKey={!!key} locale={locale} />
                 <Versions versions={versions} shown={payload.version} onShow={setShown} locale={locale} />
@@ -123,7 +132,13 @@ function Versions({ versions, shown, onShow, locale }: { versions: import("./ver
               <p className="text-sm text-ink-2">
                 {fmtDate(p.createdAt, locale)} · <span className="tnum font-mono">{v.record.payloadHash.slice(0, 12)}</span>
               </p>
-              {p.note && <p className="text-sm">{p.note}</p>}
+              {versions[i + 1] ? (
+                <div className="mt-1 text-sm">
+                  <ChangeList prev={versions[i + 1].record.payload} next={p} locale={locale} />
+                </div>
+              ) : (
+                p.note && <p className="text-sm">{p.note}</p>
+              )}
               <div className="mt-1 flex flex-wrap items-center gap-2">
               <OutcomeChip outcome={p.verdict.outcome} locale={locale} />
               <Chip tone={ok ? (v.server === null ? "neutral" : "consistent") : "not_gold"} glyph={ok ? (v.server === null ? "◌" : "✓") : "✕"}>

@@ -8,6 +8,7 @@ import { buildMeasurement, isSimulated } from "@/components/jeweller/logic";
 import { getPref, PREF } from "@/components/jeweller/prefs";
 import { SimulatedLabel, StepFrame, type StepProps } from "@/components/jeweller/steps";
 import { probText } from "@/components/record/format";
+import { HuidPanel } from "@/components/record/parts";
 import { Card, Medallion, OUTCOME_STYLE, ProvenanceBadge } from "@/components/ui";
 import { LOCALES, num } from "@/lib/i18n";
 import type { Locale, Provenance, Reading, Verdict } from "@/lib/types";
@@ -136,6 +137,8 @@ export function VerdictStep(p: StepProps) {
           ))}
         </ol>
       </Card>
+
+      {d.huid && <HuidPanel huid={d.huid} locale={locale} />}
 
       <Card>
         <Kicker>{t(locale, "j.verdict.numbers")}</Kicker>
