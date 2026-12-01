@@ -53,6 +53,14 @@ export function Onboard() {
     });
   }, []);
 
+  // A refusal arrives after Save, with the field below the fold: bring the field to the operator.
+  useEffect(() => {
+    if (!refused) return;
+    const el = document.getElementById("join-code");
+    el?.scrollIntoView({ block: "center" });
+    el?.focus({ preventScroll: true });
+  }, [refused]);
+
   const lender = role !== "jeweller";
   const choices = orgs.filter((o) => o.kind === (lender ? "lender" : "jeweller"));
   const ready = name.trim() && orgName.trim();
@@ -176,6 +184,7 @@ export function Onboard() {
         />
         {(known || refused) && (
           <Field
+            id="join-code"
             label={t(locale, "d.join.label")}
             value={joinCode}
             onChange={(e) => (setJoinCode(e.target.value.toUpperCase()), setRefused(null))}

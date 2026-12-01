@@ -172,6 +172,7 @@ export function Camera({ shape, locale, onAccepted }: { shape: "round" | "displa
 
   return (
     <div className="space-y-3">
+      {demo && <SamplePhotos names={SAMPLE_PHOTOS[shape]} locale={locale} disabled={busy} onPick={accept} />}
       <div className="relative aspect-[4/3] overflow-hidden rounded-md border-[2.5px] border-ink bg-ink">
         <video ref={video} autoPlay playsInline muted hidden={live !== "on"} className="h-full w-full object-cover" />
         <Guide shape={shape} locale={locale} />
@@ -189,7 +190,6 @@ export function Camera({ shape, locale, onAccepted }: { shape: "round" | "displa
         )}
       </div>
       {shape === "round" && <EngineStatus locale={locale} />}
-      {demo && <SamplePhotos names={SAMPLE_PHOTOS[shape]} locale={locale} disabled={busy} onPick={accept} />}
       <input
         ref={file}
         type="file"

@@ -7,7 +7,7 @@ import { DEMO_PROFILES, homeFor, type DemoSlot } from "@/app/demo/samples";
 import { LOCALES } from "@/lib/i18n";
 import { t } from "@/components/jeweller/deps";
 import { useLocale } from "@/lib/locale-context";
-import { listRecords, pendingCount, SYNC_EVENT, syncing, syncNow } from "@/lib/offline/db";
+import { getOperator, listRecords, pendingCount, SYNC_EVENT, syncing, syncNow } from "@/lib/offline/db";
 import { switchProfile, useDemoSlot } from "@/lib/offline/demo";
 import type { Locale } from "@/lib/types";
 
@@ -38,7 +38,7 @@ const TABS: { id: Tab; href: string; icon: ReactNode }[] = [
   },
 ];
 
-type SyncView = { online: boolean; waiting: number; conflicts: number; busy: boolean };
+type SyncView = { online: boolean; waiting: number; conflicts: number; busy: boolean; setUp: boolean };
 
 // Screens remount the shell on every step; keep the last reading so the badge never blinks,
 // and sync once per page load (plus on every `online` event), not once per mount.
@@ -52,10 +52,10 @@ function useSyncView(): SyncView | null {
     const refresh = async () => {
       let next: SyncView;
       try {
-        const [waiting, recs] = await Promise.all([pendingCount(), listRecords()]);
-        next = { online: navigator.onLine, waiting, conflicts: recs.filter((r) => r.sync === "conflict").length, busy: syncing };
+        const [waiting, recs, op] = await Promise.all([pendingCount(), listRecords(), getOperator()]);
+        next = { online: navigator.onLine, waiting, conflicts: recs.filter((r) => r.sync === "conflict").length, busy: syncing, setUp: !!op };
       } catch {
-        next = { online: navigator.onLine, waiting: 0, conflicts: 0, busy: false };
+        next = { online: navigator.onLine, waiting: 0, conflicts: 0, busy: false, setUp: false };
       }
       lastView = next;
       if (live) setV(next);
@@ -83,7 +83,7 @@ function useSyncView(): SyncView | null {
 }
 
 function SyncBadge({ v, locale }: { v: SyncView | null; locale: Locale }) {
-  if (!v) return null;
+  if (!v?.setUp) return null; // a phone never set up has nothing to sync: "Synced" would be untrue
   const [glyph, label] = v.conflicts
     ? ["!", t(locale, "j.sync.conflicts", { n: v.conflicts })]
     : v.busy
@@ -120,8 +120,8 @@ function DemoBand({ slot, locale }: { slot: DemoSlot; locale: Locale }) {
   }
   return (
     <div className="border-t-[2px] border-dashed border-ink bg-sand">
-      <div className="mx-auto flex max-w-md items-center gap-2 px-[16px] py-[4px]">
-        <span className="shrink-0 rounded-full border-[2px] border-ink bg-cream px-[8px] text-[13px] font-bold leading-[22px] tracking-[0.14em]">{t(locale, "d.band.label")}</span>
+      <div className="mx-auto flex max-w-md items-center gap-[6px] px-[16px] py-[4px]">
+        <span className="shrink-0 rounded-full border-[2px] border-ink bg-cream px-[6px] text-[13px] font-bold leading-[22px] tracking-[0.08em]">{t(locale, "d.band.label")}</span>
         <label className="sr-only" htmlFor={id}>
           {t(locale, "d.band.switch")}
         </label>
@@ -130,7 +130,7 @@ function DemoBand({ slot, locale }: { slot: DemoSlot; locale: Locale }) {
           value={slot}
           disabled={busy}
           onChange={(e) => change(e.target.value as DemoSlot)}
-          className="min-h-[48px] min-w-0 flex-1 truncate rounded-md border-[2px] border-ink bg-cream px-[8px] text-[16px] font-semibold"
+          className="min-h-[48px] min-w-0 flex-1 truncate rounded-md border-[2px] border-ink bg-cream pl-[8px] pr-[4px] text-[16px] font-semibold"
         >
           {DEMO_PROFILES.map((p) => (
             <option key={p.slot} value={p.slot}>
@@ -138,7 +138,7 @@ function DemoBand({ slot, locale }: { slot: DemoSlot; locale: Locale }) {
             </option>
           ))}
         </select>
-        <Link href="/demo" className="inline-flex min-h-[48px] shrink-0 items-center px-[4px] text-[16px] font-semibold underline decoration-2 underline-offset-4">
+        <Link href="/demo" className="inline-flex min-h-[48px] shrink-0 items-center px-[2px] text-[16px] font-semibold underline decoration-2 underline-offset-4">
           {t(locale, "d.band.guide")}
         </Link>
       </div>
@@ -163,7 +163,8 @@ export function AppShell({ tab, actions, bare, children }: { tab?: Tab; actions?
     <div className="flex min-h-dvh flex-col">
       <header className="sticky top-0 z-20 border-b-[2.5px] border-ink bg-paper">
         <div className="mx-auto flex max-w-md flex-wrap items-center gap-x-[8px] gap-y-[4px] px-[16px] py-[6px]">
-          <Link href="/" className="mr-auto flex min-h-[48px] items-center font-display text-[22px] leading-none plate-text">
+          {/* The intro shows the name large; the bar keeps only the language there. */}
+          <Link href="/" className={`mr-auto flex min-h-[48px] items-center font-display text-[22px] leading-none plate-text ${bare ? "invisible" : ""}`} aria-hidden={bare || undefined} tabIndex={bare ? -1 : undefined}>
             Kasauti
           </Link>
           <SyncBadge v={sync} locale={locale} />

@@ -13,10 +13,10 @@ import { randomBytes } from "node:crypto";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { deflateSync } from "node:zlib";
-import { sql } from "drizzle-orm";
+import { and, eq, isNull, sql } from "drizzle-orm";
 import { getDb } from "../src/db";
-import { DEMO_SAMPLE_NOTE, demoPhotoKey, SAMPLE_RECORD_ID, SAMPLE_WEIGHT_G } from "../src/app/demo/samples";
-import { events, operators, photos, pledgeRegistry, records, registry } from "../src/db/schema";
+import { DEMO_PROFILES, DEMO_SAMPLE_NOTE, demoPhotoKey, SAMPLE_RECORD_ID, SAMPLE_WEIGHT_G } from "../src/app/demo/samples";
+import { events, operators, orgs, photos, pledgeRegistry, records, registry } from "../src/db/schema";
 import { extractFingerprint, setOpenCv } from "../src/lib/fingerprint/orb";
 import { loadOpenCvNode } from "../src/lib/fingerprint/opencv-node";
 import { makeTexture, renderView, type RGBAImage } from "../src/lib/fingerprint/synthetic";
@@ -253,6 +253,14 @@ async function main() {
     // Upsert, so a database seeded by an older version gets the corrected events (demo-ev-004).
     .onConflictDoUpdate({ target: events.id, set: { recordId: sql`excluded.record_id`, result: sql`excluded.result`, detail: sql`excluded.detail` } });
 
+  // The demo orgs' public join codes (/demo shows them). Migration 0002 sets the hashes; this only
+  // fills one that is missing, and never replaces a code an org already has.
+  const codes = new Map(DEMO_PROFILES.map((p) => [p.orgName, p.joinCode]));
+  for (const [name, code] of codes) {
+    await db.update(orgs).set({ joinCodeHash: sha256Hex(code.trim().toUpperCase()) }).where(and(eq(orgs.name, name), isNull(orgs.joinCodeHash)));
+  }
+
+  console.log(`Demo join codes: ${[...codes].map(([n, c]) => `${n} = ${c}`).join("; ")}`);
   console.log(`Demo data in ${process.env.DATABASE_URL ? "DATABASE_URL" : ".data/pglite"}. Sample record links:`);
   for (const l of links) console.log("  " + l);
 }

@@ -33,7 +33,7 @@ describe("ui-demo strings", () => {
       ...Object.values(SAMPLE_PHOTOS).flat().map((n) => `d.sample.${n}`),
       ...["loading", "offline-ready", "ready", "unavailable"].map((s) => `d.engine.${s}`),
       ...["join_code_required", "join_code_wrong"].map((e) => `d.join.${e}`),
-      ...[1, 2, 3, 4, 5, 6].flatMap((n) => [`d.step.${n}.title`, `d.step.${n}.body`]),
+      ...[1, 2, 3, 4, 5, 6].flatMap((n) => [`d.step.${n}.title`, `d.step.${n}.body`, `d.step.${n}.go`]),
     ];
     expect([...new Set([...literal, ...built])].filter((k) => !(k in uiDemo.en))).toEqual([]);
   });

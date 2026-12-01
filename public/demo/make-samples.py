@@ -186,7 +186,7 @@ ANGLES = [
     ([(140, 620), (220, 280), (470, 160), (760, 220), (820, 470), (520, 470), (380, 330)], 38, 14),
 ]
 for i, (ctrl, link, seed) in enumerate(ANGLES, 1):
-    base = cloth(100 + i, (44, 30, 36))
+    base = cloth(100 + i, (124, 78, 90))
     layer, al = chain(base, ctrl, link, GOLD_22K, seed)
     out = shadow(base, al, 9, 12, 7, 0.6)
     out = out * (1 - al[..., None]) + layer * al[..., None]
@@ -195,7 +195,7 @@ for i, (ctrl, link, seed) in enumerate(ANGLES, 1):
     save(img, f"angle-{i}.jpg")
 
 # Close-up: links with wear, a lobster clasp and the hallmark tag -----------------------------------
-base = cloth(121, (40, 28, 33), weave=0.55)
+base = cloth(121, (112, 72, 82), weave=0.55)
 layer, al = chain(base, [(-60, 560), (200, 500), (460, 450), (700, 420)], 120, GOLD_22K, 21, scratches=26)
 jump_rgb, jump_al = ring(58, 58, 15, 0, GOLD_22K, 4, np.random.default_rng(23))
 paste(layer, al, jump_rgb, jump_al, 742, 318)
@@ -221,7 +221,7 @@ img = Image.fromarray(np.asarray(img)).filter(ImageFilter.UnsharpMask(2, 60, 2))
 save(img, "closeup.jpg")
 
 # The impostor: a different chain (rope weave, warmer alloy, navy cloth, other clasp) -------------
-base = cloth(131, (24, 30, 46), weave=1.3)
+base = cloth(131, (72, 90, 134), weave=1.3)
 rng = np.random.default_rng(31)
 alpha_acc = np.zeros(base.shape[:2], np.float32)
 layer = base.copy()

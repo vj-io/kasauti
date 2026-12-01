@@ -75,7 +75,7 @@ export function DemoView() {
   }
 
   const start = (
-    <button type="button" className="btn w-full" disabled={state === "busy" || profiles === null} onClick={() => go("jeweller", "/demo")}>
+    <button type="button" className="btn w-full py-2" disabled={state === "busy" || profiles === null} onClick={() => go("jeweller", "/demo")}>
       {state === "busy" ? t(locale, "d.demo.starting") : t(locale, "d.demo.start")}
     </button>
   );
@@ -85,7 +85,7 @@ export function DemoView() {
       <div className="space-y-7">
         <section>
           <p className="mb-2 flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.14em] text-ink-2">
-            <DemoTag label={t(locale, "d.band.label")} />
+            {!active && <DemoTag label={t(locale, "d.band.label")} />}
             {t(locale, "d.demo.kicker")}
           </p>
           <h1 className="font-display text-[min(2.25rem,10vw)] leading-tight">{t(locale, "d.demo.title")}</h1>
@@ -112,8 +112,8 @@ export function DemoView() {
                       {s.slot ? t(locale, "d.demo.as", { who: t(locale, `d.profile.${s.slot}`) }) : t(locale, "d.demo.anyone")}
                     </p>
                     <p className="mt-1">{t(locale, `d.step.${i + 1}.body`)}</p>
-                    <button type="button" className="btn btn-secondary mt-3 w-full" disabled={state === "busy" || profiles === null} onClick={() => go(s.slot, s.href)}>
-                      {t(locale, "d.demo.go")}
+                    <button type="button" className="btn btn-secondary mt-3 w-full py-2" disabled={state === "busy" || profiles === null} onClick={() => go(s.slot, s.href)}>
+                      {t(locale, `d.step.${i + 1}.go`)}
                       <span aria-hidden>→</span>
                     </button>
                   </div>

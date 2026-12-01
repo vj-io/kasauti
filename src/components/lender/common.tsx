@@ -10,7 +10,7 @@ import type { CheckEvent, Locale, Operator, Role } from "@/lib/types";
 import { DISPLAY } from "@/components/record/parts";
 import { parseRecordLink } from "@/components/record/verify";
 import { listRecords } from "@/lib/offline/db";
-import { useDemoSlot } from "@/lib/offline/demo";
+import { switchProfile, useDemoSlot } from "@/lib/offline/demo";
 import { warmUpEngine } from "@/lib/offline/engine";
 import { assessQuality, getOperator, logEvent, t, useLocale } from "./deps";
 
@@ -91,17 +91,26 @@ export function Shell({ children }: { children: ReactNode }) {
   );
 }
 
-/** Shown instead of a lender page to a jeweller's phone, rather than a 403 at the last step. */
+/** Shown instead of a lender page to a jeweller's phone, rather than a 403 at the last step.
+ *  In the judge demo it switches straight to the Lender B appraiser on the page asked for. */
 function RoleGate({ locale }: { locale: Locale }) {
+  const demo = useDemoSlot();
+  const path = usePathname();
   return (
     <Card plate="var(--color-hollow)">
       <h1 className="text-xl font-bold">{t(locale, "d.gate.title")}</h1>
       <p className="mt-2">{t(locale, "d.gate.body")}</p>
       <div className="mt-4 grid gap-3">
-        <Link href="/demo" className="btn">
-          {t(locale, "d.gate.demo")}
-        </Link>
-        <Link href="/onboard" className="btn btn-secondary">
+        {demo ? (
+          <button type="button" className="btn py-2" onClick={() => switchProfile("lenderB").then(() => window.location.assign(path), () => {})}>
+            {t(locale, "d.gate.switch", { who: t(locale, "d.profile.lenderB") })}
+          </button>
+        ) : (
+          <Link href="/demo" className="btn py-2">
+            {t(locale, "d.gate.demo")}
+          </Link>
+        )}
+        <Link href="/onboard" className="btn btn-secondary py-2">
           {t(locale, "d.gate.role")}
         </Link>
       </div>
