@@ -1,0 +1,50 @@
+id,name,category,declared_karat,colour,composition,density_gcm3,density_high_gcm3,value_kind,expected,source_url,notes
+cg-22ctDS,Cooksongold 22ct DS,genuine,22,dark yellow,91.75 Au + Ag + Cu,17.8,,stated,consistent,https://www.cooksongold.com/downloads/files/bullion/22ctDS_properties_sheet.pdf,
+cg-18ctKK,Cooksongold 18ct KK,genuine,18,yellow 3N zinc-free,75.10 Au + Ag + Cu,15.5,,stated,consistent,https://www.cooksongold.com/downloads/files/bullion/18ctKK_properties_sheet.pdf,
+cg-18ctHB,Cooksongold 18ct HB,genuine,18,yellow 2N,75.1 Au + 15.97 Ag + Cu,15.5,,stated,consistent,https://www.cooksongold.com/downloads/files/bullion/18ctHB_properties_sheet.pdf,
+cg-18ctHCB,Cooksongold 18ct HCB,genuine,18,yellow 2N casting,75.1 Au + 15.97 Ag + Cu,15.5,,stated,consistent,https://www.cooksongold.com/downloads/files/bullion/18ctHCB_properties_sheet.pdf,
+cg-18ctRP,Cooksongold 18ct RP,genuine,18,rose 4N,75.1 Au + 8.5 Ag + Cu,15.3,,stated,consistent,https://www.cooksongold.com/downloads/files/bullion/18ctRP_properties_sheet.pdf,
+cg-18ctAA225,Cooksongold 18ct AA225,genuine,18,straw white Pd,"75.1 Au, 10 Ag, 0.5 Pt, 7.4 Pd, Cu, Zn",15.8,,stated,consistent,https://www.cooksongold.com/downloads/files/bullion/18ctAA225_properties_sheet.pdf,
+cg-18ctNF,Cooksongold 18ct NF,genuine,18,white Pd,"75.1 Au, 3 Ag, 13.9 Pd, Cu, Zn",16.0,,stated,consistent,https://www.cooksongold.com/downloads/files/bullion/18ctNF_properties_sheet.pdf,
+cg-18ctMW,Cooksongold 18ct MW,genuine,18,white Pd nickel-free,"75.1 Au, 11.85 Ag, 13 Pd",16.2,,stated,not_fake,https://www.cooksongold.com/downloads/files/bullion/18ctMW_properties_sheet.pdf,palladium white: denser than any Au-Ag-Cu-Zn 18K; abstaining is acceptable
+cg-18ctSW,Cooksongold 18ct SW,genuine,18,white Pd,"75.10 Au, 7.90 Ag, 17.00 Pd",16.3,,stated,not_fake,https://www.cooksongold.com/downloads/files/bullion/18ctSW_properties_sheet.pdf,palladium white: denser than any Au-Ag-Cu-Zn 18K; abstaining is acceptable
+cg-18ctWNC,Cooksongold 18ct WNC,genuine,18,white Ni,"75.1 Au + Ni, Zn, Cu",14.8,,stated,consistent,https://www.cooksongold.com/downloads/files/bullion/18ctWNC_properties_sheet.pdf,nickel white
+cg-14ctAY,Cooksongold 14ct AY,genuine,14,yellow,"58.6 Au, 5.43 Ag + Zn, Cu",13.0,,stated,consistent,https://www.cooksongold.com/downloads/files/bullion/14ctAY_properties_sheet.pdf,sheet prints the unit as g/cm²
+cg-14ctNF,Cooksongold 14ct NF,genuine,14,white Pd nickel-free,"58.6 Au, 18.92 Ag, 15.55 Pd, Cu, Zn",14.5,,stated,not_fake,https://www.cooksongold.com/downloads/files/bullion/14ctNF_properties_sheet.pdf,palladium white
+cg-14ctAW,Cooksongold 14ct AW,genuine,14,white Ni casting,"60.1 Au + Cu, Zn, Ni",12.9,,stated,consistent,https://www.cooksongold.com/downloads/files/bullion/14ctAW_properties_sheet.pdf,nickel white
+cg-14ctNW,Cooksongold 14ct NW,genuine,14,white Ni,"58.7 Au + Ni, Zn, Cu",12.8,,stated,consistent,https://www.cooksongold.com/downloads/files/bullion/14ctNW_properties_sheet.pdf,nickel white
+cg-14ctWM,Cooksongold 14ct WM,genuine,14,white Ni,"58.6 Au + Cu, Zn, Ni",12.9,,stated,consistent,https://www.cooksongold.com/downloads/files/bullion/14ctWM_properties_sheet.pdf,nickel white
+cg-9ctCY-as14,Cooksongold 9ct CY sold as 14K,under_karat,14,yellow casting,"37.6 Au, 10.3 Ag + Zn, Cu",11.1,,stated,not_consistent,https://www.cooksongold.com/downloads/files/bullion/9ctCY_properties_sheet.pdf,a 9K piece passed off as 14K must not read consistent
+cg-9ctDF-as14,Cooksongold 9ct DF sold as 14K,under_karat,14,yellow,"37.6 Au, 10.3 Ag + Cu, Zn",11.2,,stated,not_consistent,https://www.cooksongold.com/downloads/files/bullion/9ctDF_properties_sheet.pdf,
+cg-9ctMR-as14,Cooksongold 9ct MR sold as 14K,under_karat,14,red 5N,"37.6 Au, 2.65 Ag + Zn, Cu",11.1,,stated,not_consistent,https://www.cooksongold.com/downloads/files/bullion/9ctMR_properties_sheet.pdf,
+cg-9ctWM-as14,Cooksongold 9ct WM sold as 14K,under_karat,14,white no Ni,"37.6 Au, 55.47 Ag + Cu, Zn",11.9,,stated,not_consistent,https://www.cooksongold.com/downloads/files/bullion/9ctWM_properties_sheet.pdf,
+cg-9ctSPW-as14,Cooksongold 9ct SPW sold as 14K,under_karat,14,straw white,"37.6 Au, 54.6 Ag + Cu",12.4,,stated,not_consistent,https://www.cooksongold.com/downloads/files/bullion/9ctSPW_properties_sheet.pdf,
+cg-9ctHW-as14,Cooksongold 9ct HW sold as 14K,under_karat,14,white Ni,"37.6 Au + Cu, Zn, Ni",11.0,,stated,not_consistent,https://www.cooksongold.com/downloads/files/bullion/9ctHW_properties_sheet.pdf,
+rg-18k-376,Rio Grande 18K #376,genuine,18,yellow,"Au 75.2, Ag 13.1, rest not printed",15.3,,stated,consistent,https://products.riogrande.com/content/Instruction-Sheets/604700-18K-Yellow-Gold-Alloy-TechSheet-IS.pdf,161.4 dwt/in³
+upmr-821-14,United PMR 821 at 14K,genuine,14,light yellow,"master Cu 83.5, Ag 4.5, Zn 12",12.86,,stated,consistent,https://www.unitedpmr.com/wp-content/uploads/2021/10/821.pdf,
+upmr-821-18,United PMR 821 at 18K,genuine,18,yellow,"master Cu 83.5, Ag 4.5, Zn 12",14.84,,stated,consistent,https://www.unitedpmr.com/wp-content/uploads/2021/10/821.pdf,zinc-bearing 18K
+upmr-821-22,United PMR 821 at 22K,genuine,22,yellow,"master Cu 83.5, Ag 4.5, Zn 12",17.55,,stated,consistent,https://www.unitedpmr.com/wp-content/uploads/2021/10/821.pdf,
+upmr-384-18,United PMR 384 at 18K,genuine,18,dark yellow,"master Cu 60, Ag 20, two 10% elements (uncertain labels)",14.79,,stated,consistent,https://www.unitedpmr.com/wp-content/uploads/2021/10/384.pdf,master composition partly uncertain
+upmr-384-22,United PMR 384 at 22K,genuine,22,dark yellow,"master Cu 60, Ag 20, two 10% elements (uncertain labels)",17.53,,stated,consistent,https://www.unitedpmr.com/wp-content/uploads/2021/10/384.pdf,
+upmr-392-18,United PMR 392 at 18K,genuine,18,fine-gold colour,"master Cu 39, Ag 59, Zn 2",15.48,,stated,consistent,https://www.unitedpmr.com/wp-content/uploads/2021/10/392.pdf,
+upmr-392-22,United PMR 392 at 22K,genuine,22,fine-gold colour,"master Cu 39, Ag 59, Zn 2",17.85,,stated,consistent,https://www.unitedpmr.com/wp-content/uploads/2021/10/392.pdf,
+upmr-394-18,United PMR 394 at 18K,genuine,18,dark yellow casting,"master Cu 59, Ag 39, Zn 2",15.29,,stated,consistent,https://www.unitedpmr.com/wp-content/uploads/2021/10/394.pdf,
+upmr-394-22,United PMR 394 at 22K,genuine,22,dark yellow casting,"master Cu 59, Ag 39, Zn 2",17.76,,stated,consistent,https://www.unitedpmr.com/wp-content/uploads/2021/10/394.pdf,
+upmr-385-22,United PMR 385 at 22K,genuine,22,dark yellow,"master Cu 67, Ag 15, Zn 10, Ni 8",17.62,,stated,consistent,https://www.unitedpmr.com/wp-content/uploads/2021/10/385.pdf,
+upmr-367-22,United PMR 367 at 22K,genuine,22,dark yellow casting,"master Cu 83.2, Ag 7.0, Zn 9.8",17.54,,stated,consistent,https://unitedpmr.com/wp-content/uploads/2024/08/Alloy-367-CAST.pdf,table labelled 22K 366
+lbma-24k,Pure gold (LBMA),genuine,24,yellow,Au 99.99,19.32,,stated,consistent,https://www.lbma.org.uk/wonders-of-gold/items/density-of-gold,
+lbma-18k,18K equal Ag and Cu (LBMA),genuine,18,yellow,"Au 75, Ag 12.5, Cu 12.5",15.4,,stated,consistent,https://www.lbma.org.uk/wonders-of-gold/items/density-of-gold,
+fake-brass-c26000,Cartridge brass C26000 sold as 22K,base_metal,22,yellow,"68.5–71.5 Cu, rest Zn",8.53,,stated,fake,https://www.concast.com/c26000.php,
+fake-brass-c23000,Red brass C23000 sold as 22K,base_metal,22,red-yellow,"84–86 Cu, rest Zn",8.67,,stated,fake,https://www.concast.com/c23000.php,
+fake-brass-c36000,Free-cutting brass C36000 sold as 22K,base_metal,22,yellow,leaded brass,8.49,,snippet,fake,https://www.ezlok.com/brass-properties,search snippet
+fake-nickel-silver,Nickel silver C75200 sold as 22K,base_metal,22,silvery,"63–66.5 Cu, 16.5–19.5 Ni, rest Zn",8.58,8.75,snippet,fake,https://ulbrich.com/alloys/uns-c75200-wire,search snippet; range
+fake-al-bronze,Aluminium bronze C95400 sold as 22K,base_metal,22,gold-coloured,Cu-Al-Fe,7.45,,stated,fake,https://www.nationalbronze.com/pdfs/C95400.pdf,
+fake-copper,Copper sold as 22K,base_metal,22,red,Cu,8.94,,stated,fake,https://assets.stullercloud.com/uploads/cms/media/bencharticle/2016-10-31.png,Stuller metals table
+fake-sterling,Sterling silver 925 gold-plated sold as 22K,base_metal,22,plated,Ag-Cu,10.36,,stated,fake,https://assets.stullercloud.com/uploads/cms/media/bencharticle/2016-10-31.png,
+fake-zamak3,Zamak 3 die-cast sold as 22K,base_metal,22,plated,Zn-4Al,6.6,6.7,snippet,fake,https://dynacast.com/en/knowledge-center/material-information/die-cast-metal-properties,search snippet; Zamak 3 and 5
+fake-steel-316,Stainless steel 316 gold-plated sold as 22K,base_metal,22,plated,Fe-Cr-Ni-Mo,8.0,,snippet,fake,https://portal.powertec.com.au/technical-library/manufacturing/materials/stainless-steel-316,third-party snippet
+fake-lead,Lead core sold as 22K,dense_fake,22,plated,Pb,11.3,,stated,not_consistent,https://periodic-table.rsc.org/element/82,
+fake-w-b777-c1,Tungsten heavy alloy ASTM B777 Class 1 sold as 22K,tungsten_alloy,22,plated,90 W + Ni-Fe/Cu,16.85,17.25,stated,known_limit,https://cdn.standards.iteh.ai/samples/93025/d1c6e88086784e8482bb8a45a091b747/ASTM-B777-15.pdf,needs the probe (magnetic / conductivity)
+fake-w-b777-c2,Tungsten heavy alloy ASTM B777 Class 2 sold as 22K,tungsten_alloy,22,plated,92.5 W + Ni-Fe/Cu,17.15,17.85,stated,known_limit,https://cdn.standards.iteh.ai/samples/93025/d1c6e88086784e8482bb8a45a091b747/ASTM-B777-15.pdf,overlaps the whole 22K band: density cannot see it
+fake-w-b777-c3,Tungsten heavy alloy ASTM B777 Class 3 sold as 22K,tungsten_alloy,22,plated,95 W + Ni-Fe/Cu,17.75,18.35,stated,known_limit,https://cdn.standards.iteh.ai/samples/93025/d1c6e88086784e8482bb8a45a091b747/ASTM-B777-15.pdf,
+fake-w-pure-as24,Pure tungsten sold as 24K,tungsten_alloy,24,plated,W,19.25,,stated,known_limit,https://plansee-group.com/en/company/tungsten,density matches 24K: only the probe or XRF/drilling can tell

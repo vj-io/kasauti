@@ -11,7 +11,8 @@
     "typecheck": "next typegen && tsc --noEmit",
     "eval": "tsx eval/run.ts",
     "seed:demo": "tsx scripts/seed-demo.ts",
-    "postinstall": "node scripts/copy-opencv.mjs"
+    "postinstall": "node scripts/copy-opencv.mjs",
+    "eval:reference": "tsx eval/reference.ts"
   },
   "dependencies": {
     "@electric-sql/pglite": "^0.6.1",

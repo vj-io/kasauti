@@ -10,7 +10,7 @@ Every BIS-registered jeweller keeps a 0.01 g balance. Weigh the piece in air (W_
 
 with ρ_water from the Tanaka (2001) formula at the water temperature. The uncertainty comes from the scale's resolution (each reading ± half a step, propagated through the formula) and, when the temperature is not measured, ±2 °C around 25 °C. Kasauti shows the density as a ±2σ range, never a bare number. Source: `src/lib/physics/density.ts`.
 
-Gold is unusually dense. A gold–silver–copper alloy obeys 1/ρ = Σ wᵢ/ρᵢ (Au 19.32, Ag 10.49, Cu 8.96 g/cm³), so each karat spans a band between its copper-rich and silver-rich mixes: 22K about 17.5–18.2 g/cm³, 18K about 14.9–16.1. Common fakes sit far below: brass 8.4–8.7, copper 8.96, sterling silver about 10.4, zinc alloys 6.6–7.1. The same density can come from different mixes, so density gives a **karat range**, never a karat. Source: `src/lib/physics/karat.ts`.
+Gold is unusually dense. A gold–silver–copper alloy obeys 1/ρ = Σ wᵢ/ρᵢ (Au 19.32, Ag 10.49, Cu 8.96 g/cm³), so each karat spans a band between its copper-rich and silver-rich mixes: 22K about 17.5–18.2 g/cm³, 18K about 14.9–16.1. Common fakes sit far below: brass 8.4–8.7, copper 8.96, sterling silver about 10.4, zinc alloys 6.6–7.1. The same density can come from different mixes, so density gives a **karat range**, never a karat. Real yellow and nickel-white alloys also carry zinc (7.13 g/cm³), so the light bound allows up to 15 % zinc in the non-gold balance; this was set and checked against 26 published alloy datasheets (`pnpm eval:reference`). Palladium white golds can be denser than the silver-rich bound and then get "can't judge", never "fake". Source: `src/lib/physics/karat.ts`.
 
 ## 2. The verdict: a measurement-likelihood model
 

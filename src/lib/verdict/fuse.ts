@@ -3,9 +3,10 @@
 //
 // 1. Hypotheses. Each is a band of true density (g/cm³), uniform inside the band, with a prior
 //    weight, a family (genuine gold or fake) and the outcome it maps to. D = the declared karat's
-//    band: the mixture-model range of expectedDensityRange(karat) (copper-rich to silver-rich
-//    balance) widened by ±0.10 for solder joints, porosity and non-ideal mixing.
-//    22K → 17.52–18.15, 18K → 14.89–16.06, 20K → 16.10–17.04, 14K → 12.94–14.40, 24K → 19.22–19.42.
+//    band: the mixture-model range of expectedDensityRange(karat) (copper balance with up to 15 %
+//    zinc, to silver-rich balance) widened by ±0.10 for solder joints, porosity and non-ideal mixing.
+//    22K → 17.41–18.15, 18K → 14.65–16.06, 20K → 15.91–17.04, 14K → 12.64–14.40, 24K → 19.22–19.42.
+//    Checked against published alloy datasheets: pnpm eval:reference.
 //
 //    | hypothesis | band            | prior | family                       | outcome                        |
 //    |------------|-----------------|-------|------------------------------|--------------------------------|
@@ -45,7 +46,7 @@ import type { Declaration, Measurement, Outcome, PieceType, Reason, Verdict } fr
 import { computeDensity } from "../physics/density";
 import { expectedDensityRange, karatRangeFromDensity } from "../physics/karat";
 
-export const ENGINE_VERSION = "kasauti-engine@1.0.0";
+export const ENGINE_VERSION = "kasauti-engine@1.1.0"; // 1.1.0: zinc in the light alloy bound (published datasheets)
 export const CONFIDENCE_THRESHOLD = 0.9;
 export const MIN_WEIGHT_G = 1.0;
 export const HOLLOW_PRONE: readonly PieceType[] = ["bangle", "chain", "earring", "pendant"];

@@ -57,6 +57,8 @@ Deploy: [render.yaml](render.yaml) (one web service + Postgres).
 
 `pnpm eval` runs the app's own verdict engine on `eval/data/pieces.csv` (real weighings, captured with [docs/DATA-CAPTURE.md](docs/DATA-CAPTURE.md)) and reports the confusion matrix, fake recall, genuine false-alarm rate, abstention rate and a reliability diagram. Until real data is in, it uses `eval/data/sample-simulated.csv` and the report says **SIMULATED** in red.
 
+`pnpm eval:reference` checks the engine against **published** densities: 26 gold-alloy datasheets (Cooksongold, United PMR, Rio Grande, LBMA), 11 base metals and 7 tungsten heavy-alloy grades (ASTM B777), every row linked to its source in `eval/data/reference-alloys.csv`. Result with engine 1.1.0: 26/26 genuine alloys read consistent with their karat, 11/11 base-metal fakes caught, 7/7 under-karat or dense fakes never read consistent, 3/3 palladium white golds never called fake, and 4/7 tungsten-alloy grades already rejected by density alone (the rest need the probe). These are computed weighings of published densities, not field measurements. The check found that real yellow and nickel-white golds carry zinc, which the first model ignored (16/26 before the fix).
+
 ## Honest limits
 
 - Density cannot see a density-matched tungsten core; that is what the probe is for.
