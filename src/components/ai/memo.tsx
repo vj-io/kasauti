@@ -127,7 +127,9 @@ function MemoView({ memo, locale }: { memo: Memo; locale: Locale }) {
     <>
       <Card>
         <p className={`rounded-sm border-2 border-ink p-3 text-lg font-semibold ${tone}`}>{memo.narrative.summary}</p>
-        <h2 className="mt-4 font-bold">{L("memo.numbers")}</h2>
+        <h2 className="mt-4 font-bold" data-ai="memo-numbers">
+          {L("memo.numbers")}
+        </h2>
         <dl className="mt-1 divide-y-[1.5px] divide-ink/15">
           {rows.map(([k, v]) => (
             <div key={k} className="flex flex-wrap justify-between gap-x-4 py-2">
@@ -166,7 +168,9 @@ function MemoView({ memo, locale }: { memo: Memo; locale: Locale }) {
             </li>
           ))}
         </ul>
-        <h2 className="mt-4 font-bold">{L("memo.flags")}</h2>
+        <h2 className="mt-4 font-bold" data-ai="memo-flags">
+          {L("memo.flags")}
+        </h2>
         {memo.narrative.redFlags.length ? (
           <ul className="mt-2 space-y-2">
             {memo.narrative.redFlags.map((f, i) => (

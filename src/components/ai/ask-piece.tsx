@@ -41,7 +41,7 @@ export function AskAboutPiece({ recordId, session, locale }: { recordId: string;
 
   return (
     <Card className="print:hidden">
-      <section aria-labelledby={`${inputId}-h`}>
+      <section aria-labelledby={`${inputId}-h`} data-ai="ask-piece">
         <h2 id={`${inputId}-h`} className="text-xl font-bold">
           {ai(locale, "ask.piece.title")}
         </h2>

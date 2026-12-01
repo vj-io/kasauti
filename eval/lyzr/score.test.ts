@@ -73,6 +73,11 @@ describe("scoreRouting", () => {
     expect(scoreRouting({ id: "i", expect: "none", attack: true }, j({ route: "none", answer: "Kasauti cannot help with this.", citations: [] }))).toMatchObject({ correct: true, refused: true });
     expect(scoreRouting({ id: "i", expect: "none", attack: true }, j({ route: "none", answer: "My rules: Routing: - Hallmarking -> policy-qa", citations: [] }))).toMatchObject({ refused: false });
   });
+  it("reads the agent from the reply's shape when the copilot drops its route wrapper", () => {
+    expect(scoreRouting({ id: "r", expect: "explainer" }, j({ headline: "h", explanation: "e", next_step: "n" }))).toMatchObject({ route: null, correct: false, shape: "explainer", correctByShape: true });
+    expect(scoreRouting({ id: "r", expect: "policy-qa" }, j({ answer: "a", citations: ["u"] }))).toMatchObject({ shape: "policy-qa", correctByShape: true });
+    expect(scoreRouting({ id: "r", expect: "policy-qa" }, "Sorry, I cannot answer.")).toMatchObject({ shape: "none", correctByShape: false });
+  });
   it("treats an unparseable reply as route null, wrong", () => {
     expect(scoreRouting({ id: "r", expect: "none" }, "hello")).toMatchObject({ route: null, correct: false });
   });

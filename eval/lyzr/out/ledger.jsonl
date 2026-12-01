@@ -467,3 +467,8 @@
 {"t":"2026-12-01T12:19:00.066Z","purpose":"smoke after-huid-flash ask record turn 3 (memory)","kind":"chat:policy-qa","est":0.05}
 {"t":"2026-12-01T12:19:37.210Z","purpose":"smoke after-huid-flash memo","kind":"chat:policy-qa","est":0.05}
 {"t":"2026-12-01T12:20:02.588Z","purpose":"smoke after-huid-flash ask record turn 3: 37 s route time means a 20 s client timeout + retry, so likely a second Lyzr call","kind":"chat:policy-qa","est":0.05}
+{"t":"2026-12-01T12:22:33.903Z","purpose":"playwright screenshots /api/ai/ask What is the maximum loan-to-value for a gold loan?","kind":"chat:policy-qa","est":0.05}
+{"t":"2026-12-01T12:23:36.302Z","purpose":"playwright screenshots /api/ai/ask What is the maximum loan-to-value for a gold loan?","kind":"chat:policy-qa","est":0.05}
+{"t":"2026-12-01T12:24:12.642Z","purpose":"playwright screenshots /api/ai/ask And for a loan of Rs 6 lakh?","kind":"chat:policy-qa","est":0.05}
+{"t":"2026-12-01T12:24:43.097Z","purpose":"playwright screenshots /api/ai/ask Can we lend on this?","kind":"chat:policy-qa","est":0.05}
+{"t":"2026-12-01T12:28:54.072Z","purpose":"playwright screenshots /api/ai/memo memo","kind":"chat:policy-qa","est":0.05}

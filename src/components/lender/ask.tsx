@@ -69,7 +69,7 @@ function AskBody({ session, locale }: { session: Session; locale: Locale }) {
                 {m.citations && m.citations.length > 0 ? (
                   <ol className="mt-1 list-decimal space-y-1 pl-6">
                     {m.citations.map((c, i) => (
-                      <li key={i}>{typeof c === "string" ? c : <CitationLine c={c} />}</li>
+                      <li key={i} className="[overflow-wrap:anywhere]">{typeof c === "string" ? c : <CitationLine c={c} />}</li>
                     ))}
                   </ol>
                 ) : (
