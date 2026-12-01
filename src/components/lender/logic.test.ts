@@ -5,7 +5,7 @@ import { pledgeOutcome, releaseOutcome, weightCheck } from "./logic";
 const same: MatchResult = { score: 0.82, inliers: 120, decision: "same" };
 const diff: MatchResult = { score: 0.05, inliers: 4, decision: "different" };
 const unsure: MatchResult = { score: 0.45, inliers: 30, decision: "uncertain" };
-const cand = (match: MatchResult, recordId = "other") => ({ recordId, orgName: "Lender A", createdAt: "2026-11-30T10:00:00Z", match });
+const cand = (match: MatchResult, recordId = "other", orgKind: "jeweller" | "lender" = "lender") => ({ recordId, orgName: "Lender A", orgKind, createdAt: "2026-11-30T10:00:00Z", match });
 
 describe("weightCheck: ±max(0.02 g, 0.2 %)", () => {
   it("small piece uses the 0.02 g floor", () => {
@@ -47,6 +47,16 @@ describe("pledgeOutcome", () => {
   it("no fingerprint on the record and nothing similar → new piece", () => {
     expect(pledgeOutcome(null, [cand(diff)]).kind).toBe("new");
     expect(pledgeOutcome(null, []).kind).toBe("new");
+  });
+  it("a jeweller's test record matching is a known piece, not a flag", () => {
+    const out = pledgeOutcome(null, [cand(same, "j", "jeweller")]);
+    expect(out.kind).toBe("known");
+    expect(out.result).toBe("pass");
+  });
+  it("a lender record outranks a jeweller record and raises the flag", () => {
+    const out = pledgeOutcome(null, [cand(same, "j", "jeweller"), cand(same, "l", "lender")]);
+    expect(out.kind).toBe("flag");
+    if (out.kind === "flag") expect(out.hit.recordId).toBe("l");
   });
   it("maps to the event result", () => {
     expect(pledgeOutcome(same, [cand(same)]).result).toBe("flag");

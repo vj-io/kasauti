@@ -11,7 +11,7 @@ import { fingerprintClient, t } from "./deps";
 import { pledgeOutcome, type CandidateMatch, type PledgeOutcome } from "./logic";
 
 type Pick = { id: string; key?: string };
-type Candidate = { recordId: string; version: number; orgName: string; createdAt: string; fingerprint: Fingerprint };
+type Candidate = { recordId: string; version: number; orgName: string; orgKind: "jeweller" | "lender"; createdAt: string; fingerprint: Fingerprint };
 type Result = { outcome: PledgeOutcome; self: MatchResult | null; compared: number; logged: true | "queued" | string };
 
 export function Pledge() {
@@ -172,6 +172,7 @@ const RESULT_LOOK: Record<PledgeOutcome["kind"], { tint: string; plate: string; 
   mismatch: { tint: "var(--color-notgold-tint)", plate: "var(--color-notgold)", glyph: "✕" },
   match: { tint: "var(--color-ok-tint)", plate: "var(--color-ok)", glyph: "✓" },
   new: { tint: "var(--color-ok-tint)", plate: "var(--color-ok)", glyph: "+" },
+  known: { tint: "var(--color-ok-tint)", plate: "var(--color-ok)", glyph: "◉" },
   uncertain: { tint: "var(--color-abstain-tint)", plate: "var(--color-abstain)", glyph: "?" },
 };
 
@@ -199,10 +200,12 @@ function PledgeResultView({
   const L = (k: string, p?: Record<string, string | number>) => t(locale, `lender.pledge.${k}`, p);
   const score = (s: number) => num(s, 2);
   const title =
-    o.kind === "flag" ? L("result.flag", { org: o.hit.orgName, date: fmtDate(o.hit.createdAt, locale, false) }) : L(`result.${o.kind}`);
+    o.kind === "flag" || o.kind === "known"
+      ? L(`result.${o.kind}`, { org: o.hit.orgName, date: fmtDate(o.hit.createdAt, locale, false) })
+      : L(`result.${o.kind}`);
   const body =
-    o.kind === "flag"
-      ? L("result.flag.body", { score: score(o.hit.match.score) })
+    o.kind === "flag" || o.kind === "known"
+      ? L(`result.${o.kind}.body`, { score: score(o.hit.match.score) })
       : o.kind === "mismatch" || o.kind === "match"
         ? L(`result.${o.kind}.body`, { score: score(o.score) })
         : L(`result.${o.kind}.body`);
@@ -223,7 +226,7 @@ function PledgeResultView({
 
       <div className="grid grid-cols-2 gap-3">
         <PhotoFigure caption={t(locale, "lender.capture.yours")} state={{ status: "ok", url: capture.url }} />
-        {o.kind === "flag" ? (
+        {o.kind === "flag" || o.kind === "known" ? (
           <PhotoFigure caption={L("otherPhoto", { org: o.hit.orgName })} empty={L("otherPrivate")} />
         ) : (
           <PhotoFigure caption={L("recordPhoto")} state={recordPhoto} empty={recordEmpty} />

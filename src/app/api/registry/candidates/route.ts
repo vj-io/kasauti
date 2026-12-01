@@ -18,6 +18,7 @@ export const POST = route(async (req) => {
       recordId: registry.recordId,
       version: registry.version,
       orgName: orgs.name,
+      orgKind: orgs.kind,
       createdAt: registry.createdAt,
       fingerprint: registry.fingerprint,
     })

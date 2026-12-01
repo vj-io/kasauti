@@ -18,12 +18,15 @@ export function weightCheck(recordedG: number, nowG: number): WeightCheck {
 export interface CandidateMatch {
   recordId: string;
   orgName: string;
+  /** A jeweller's test record is not a pledge; only a lender's record raises a flag. */
+  orgKind: "jeweller" | "lender";
   createdAt: string;
   match: MatchResult;
 }
 
 export type PledgeOutcome = { result: CheckEvent["result"] } & (
   | { kind: "flag"; hit: CandidateMatch }
+  | { kind: "known"; hit: CandidateMatch }
   | { kind: "mismatch"; score: number }
   | { kind: "match"; score: number }
   | { kind: "uncertain" }
@@ -31,16 +34,21 @@ export type PledgeOutcome = { result: CheckEvent["result"] } & (
 );
 
 /**
- * Pledge 1:N. Priority: another record matches (double record) > the piece is not this record's piece >
- * matches this record > anything uncertain > new piece.
+ * Pledge 1:N. Priority: a record at a lender matches (possible double pledge) > the piece is not this
+ * record's piece > matches this record > a jeweller's test record matches (known piece, not a pledge) >
+ * anything uncertain > new piece.
  */
 export function pledgeOutcome(self: MatchResult | null, candidates: CandidateMatch[]): PledgeOutcome {
-  const best = (d: MatchResult["decision"]) =>
-    candidates.filter((c) => c.match.decision === d).sort((a, b) => b.match.score - a.match.score)[0];
-  const hit = best("same");
-  if (hit) return { kind: "flag", hit, result: "flag" };
+  const best = (d: MatchResult["decision"], kind?: CandidateMatch["orgKind"]) =>
+    candidates
+      .filter((c) => c.match.decision === d && (!kind || c.orgKind === kind))
+      .sort((a, b) => b.match.score - a.match.score)[0];
+  const lenderHit = best("same", "lender");
+  if (lenderHit) return { kind: "flag", hit: lenderHit, result: "flag" };
   if (self?.decision === "different") return { kind: "mismatch", score: self.score, result: "flag" };
   if (self?.decision === "same") return { kind: "match", score: self.score, result: "pass" };
+  const jewellerHit = best("same", "jeweller");
+  if (jewellerHit) return { kind: "known", hit: jewellerHit, result: "pass" };
   if (self?.decision === "uncertain" || best("uncertain")) return { kind: "uncertain", result: "uncertain" };
   return { kind: "new", result: "pass" };
 }
