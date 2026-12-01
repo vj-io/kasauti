@@ -147,6 +147,8 @@ export interface RecordPayload {
   fingerprint?: Fingerprint;
   photos: { id: string; kind: PhotoKind; sha256: string }[]; // sha256 of the ciphertext
   consent: { at: string; method: "tap" | "voice"; locale: Locale; registry: boolean };
+  /** BIS hallmark HUID read from the close-up (6 uppercase letters/digits); never proof of purity by itself. */
+  huid?: { value: string; provenance: Provenance; photoId?: string };
   note?: string;
 }
 

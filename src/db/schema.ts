@@ -14,6 +14,8 @@ export const orgs = pgTable("orgs", {
   id: text("id").primaryKey(),
   name: text("name").notNull().unique(),
   kind: text("kind", { enum: ["jeweller", "lender"] }).notNull(),
+  /** sha256 hex of the org's join code; null = open org (anyone may join by name). */
+  joinCodeHash: text("join_code_hash"),
   createdAt: createdAt(),
 });
 
@@ -74,6 +76,24 @@ export const registry = pgTable(
     createdAt: text("created_at").notNull(), // payload.createdAt of the first registered version
   },
   (t) => [index("registry_type_weight_idx").on(t.pieceType, t.weightG)],
+);
+
+/** Pieces a lender registered at pledge (customer consent), for 1:N matching alongside `registry`. */
+export const pledgeRegistry = pgTable(
+  "pledge_registry",
+  {
+    id: text("id").primaryKey(),
+    orgId: text("org_id").notNull().references(() => orgs.id),
+    operatorId: text("operator_id").notNull().references(() => operators.id),
+    recordId: text("record_id"), // the Kasauti record shown at pledge, if any
+    weightG: doublePrecision("weight_g").notNull(),
+    pieceType: text("piece_type").notNull(),
+    fingerprint: jsonb("fingerprint").$type<Fingerprint>().notNull(),
+    consent: boolean("consent").notNull(),
+    releasedAt: timestamp("released_at", { withTimezone: true }),
+    createdAt: createdAt(),
+  },
+  (t) => [index("pledge_registry_type_weight_idx").on(t.pieceType, t.weightG)],
 );
 
 export const events = pgTable(

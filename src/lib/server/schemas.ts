@@ -47,6 +47,7 @@ const payload = z.object({
     .optional(),
   photos: z.array(z.object({ id: idSchema, kind: photoKindSchema, sha256: hex64 })).max(20),
   consent: z.object({ at: iso, method: z.enum(["tap", "voice"]), locale: z.enum(["en", "hi", "kn"]), registry: z.boolean() }),
+  huid: z.object({ value: z.string().regex(/^[A-Z0-9]{6}$/), provenance, photoId: idSchema.optional() }).optional(),
   note: z.string().max(2000).optional(),
 });
 
